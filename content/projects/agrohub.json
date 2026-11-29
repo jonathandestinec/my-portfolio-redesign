@@ -1,6 +1,6 @@
 {
   "name": "AgroHub",
-  "order": 2,
+  "order": 1,
   "blurb": "where farmer cooperatives in Nigeria sell together and get paid on delivery",
   "tagline": "farmer cooperatives sell together and get paid on delivery",
   "context": "In progress",
@@ -90,7 +90,7 @@
     "automation"
   ],
   "film": {
-    "video": "/work/agrohub/film/film.mp4",
+    "video": "/work/agrohub/film/video.mp4",
     "poster": "/work/agrohub/film/poster.jpg"
   }
 }
