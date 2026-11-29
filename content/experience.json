@@ -50,34 +50,12 @@
       ]
     },
     {
-      "title": "Frontend Developer",
-      "company": "JoeNadiv Concepts",
-      "slug": "joenadiv-concepts",
-      "logo": {
-        "initials": "JN"
-      },
-      "start": "2024",
-      "end": "2025",
-      "summary": "Responsive business web app; SEO and page-load improvements.",
-      "details": "Built a responsive web app for the business, then made it easier to find and quicker to open: cleaner metadata and structure for search engines, lighter images and less JavaScript on first load.",
-      "highlights": [
-        "Built the responsive web app from scratch",
-        "Improved SEO: metadata, page structure and sitemap",
-        "Cut page-load time with image and bundle work"
-      ],
-      "stack": [
-        "Next.js",
-        "React",
-        "Tailwind CSS"
-      ]
-    },
-    {
       "title": "Front-End Developer",
       "company": "Nexorra Studio",
       "slug": "nexorra-studio",
       "companyUrl": "https://www.nexorrastudio.com",
       "logo": {
-        "image": "/logos/roles/3/logo/image.png"
+        "image": "/logos/roles/2/logo/image.png"
       },
       "start": "Aug 2024",
       "end": "Present",
@@ -98,6 +76,28 @@
         "Zustand",
         "Redux",
         "Socket.io"
+      ]
+    },
+    {
+      "title": "Frontend Developer",
+      "company": "JoeNadiv Concepts",
+      "slug": "joenadiv-concepts",
+      "logo": {
+        "initials": "JN"
+      },
+      "start": "2024",
+      "end": "2025",
+      "summary": "Responsive business web app; SEO and page-load improvements.",
+      "details": "Built a responsive web app for the business, then made it easier to find and quicker to open: cleaner metadata and structure for search engines, lighter images and less JavaScript on first load.",
+      "highlights": [
+        "Built the responsive web app from scratch",
+        "Improved SEO: metadata, page structure and sitemap",
+        "Cut page-load time with image and bundle work"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS"
       ]
     },
     {
