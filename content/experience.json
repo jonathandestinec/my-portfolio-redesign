@@ -1,18 +1,16 @@
 {
   "roles": [
     {
-      "slug": "welup-digital",
       "title": "Software Development Intern",
       "company": "Welup Digital",
+      "slug": "welup-digital",
       "companyUrl": "https://www.welupdigital.com",
       "logo": {
-        "image": "/logos/welup.png",
-        "initials": ""
+        "image": "/logos/roles/0/logo/image.png"
       },
       "start": "Aug 2026",
       "end": "Present",
       "type": "Internship",
-      "location": "",
       "summary": "Ongoing software development internship.",
       "details": "Working inside a small product team on Welup’s web platform for tech training and consulting. I pick up features end to end, from the UI to the API it talks to, and ship them through code review.",
       "highlights": [
@@ -27,18 +25,16 @@
       ]
     },
     {
-      "slug": "giz",
       "title": "AI & Automations Engineering",
       "company": "GIZ",
+      "slug": "giz",
       "companyUrl": "https://www.giz.de",
       "logo": {
-        "image": "/logos/giz.png",
-        "initials": ""
+        "image": "/logos/roles/1/logo/image.png"
       },
       "start": "Aug 2026",
       "end": "Present",
       "type": "Programme",
-      "location": "",
       "summary": "Ongoing AI and automation engineering programme.",
       "details": "A structured programme on applying AI and workflow automation to real business problems: connecting tools, moving data between systems, and putting language models to work where they actually save time.",
       "highlights": [
@@ -54,13 +50,34 @@
       ]
     },
     {
-      "slug": "nexorra-studio",
+      "title": "Frontend Developer",
+      "company": "JoeNadiv Concepts",
+      "slug": "joenadiv-concepts",
+      "logo": {
+        "initials": "JN"
+      },
+      "start": "2024",
+      "end": "2025",
+      "summary": "Responsive business web app; SEO and page-load improvements.",
+      "details": "Built a responsive web app for the business, then made it easier to find and quicker to open: cleaner metadata and structure for search engines, lighter images and less JavaScript on first load.",
+      "highlights": [
+        "Built the responsive web app from scratch",
+        "Improved SEO: metadata, page structure and sitemap",
+        "Cut page-load time with image and bundle work"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS"
+      ]
+    },
+    {
       "title": "Front-End Developer",
       "company": "Nexorra Studio",
+      "slug": "nexorra-studio",
       "companyUrl": "https://www.nexorrastudio.com",
       "logo": {
-        "image": "/logos/nexorra.png",
-        "initials": ""
+        "image": "/logos/roles/3/logo/image.png"
       },
       "start": "Aug 2024",
       "end": "Present",
@@ -84,12 +101,10 @@
       ]
     },
     {
-      "slug": "caretrax",
       "title": "Frontend Developer",
       "company": "Caretrax",
-      "companyUrl": null,
+      "slug": "caretrax",
       "logo": {
-        "image": null,
         "initials": "CT"
       },
       "start": "2025",
@@ -107,32 +122,6 @@
         "React",
         "TypeScript",
         "REST APIs"
-      ]
-    },
-    {
-      "slug": "joenadiv-concepts",
-      "title": "Frontend Developer",
-      "company": "JoeNadiv Concepts",
-      "companyUrl": null,
-      "logo": {
-        "image": null,
-        "initials": "JN"
-      },
-      "start": "2024",
-      "end": "2025",
-      "type": "",
-      "location": "",
-      "summary": "Responsive business web app; SEO and page-load improvements.",
-      "details": "Built a responsive web app for the business, then made it easier to find and quicker to open: cleaner metadata and structure for search engines, lighter images and less JavaScript on first load.",
-      "highlights": [
-        "Built the responsive web app from scratch",
-        "Improved SEO: metadata, page structure and sitemap",
-        "Cut page-load time with image and bundle work"
-      ],
-      "stack": [
-        "Next.js",
-        "React",
-        "Tailwind CSS"
       ]
     }
   ]
