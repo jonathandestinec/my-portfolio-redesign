@@ -1,6 +1,23 @@
 {
   "items": [
     {
+      "name": "Rossyz (TailorFlow)",
+      "group": "experiment",
+      "role": "Solo",
+      "summary": "Bespoke fashion atelier site + private desk; AI chat intake on n8n.",
+      "stack": [
+        "Next.js",
+        "n8n"
+      ],
+      "url": "https://tailorflow-theta.vercel.app",
+      "tags": [
+        "ai",
+        "automation",
+        "dashboard",
+        "content-site"
+      ]
+    },
+    {
       "name": "Chip Anna Putt",
       "group": "client",
       "role": "Built end-to-end (fullstack)",
@@ -15,6 +32,26 @@
         "ecommerce",
         "auth",
         "content-site"
+      ]
+    },
+    {
+      "name": "RefillRx",
+      "group": "experiment",
+      "role": "Solo",
+      "summary": "Pharmacy refill reminders, pharmacist chat, pickup status.",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Paystack",
+        "Web Push",
+        "Resend"
+      ],
+      "url": "https://refillrx.vercel.app",
+      "repo": "https://github.com/jonathandestinec/refillrx",
+      "tags": [
+        "realtime",
+        "dashboard",
+        "mobile-first"
       ]
     },
     {
@@ -73,43 +110,6 @@
       "tags": [
         "landing-page",
         "content-site"
-      ]
-    },
-    {
-      "name": "Rossyz (TailorFlow)",
-      "group": "experiment",
-      "role": "Solo",
-      "summary": "Bespoke fashion atelier site + private desk; AI chat intake on n8n.",
-      "stack": [
-        "Next.js",
-        "n8n"
-      ],
-      "url": "https://tailorflow-theta.vercel.app",
-      "tags": [
-        "ai",
-        "automation",
-        "dashboard",
-        "content-site"
-      ]
-    },
-    {
-      "name": "RefillRx",
-      "group": "experiment",
-      "role": "Solo",
-      "summary": "Pharmacy refill reminders, pharmacist chat, pickup status.",
-      "stack": [
-        "Next.js",
-        "Supabase",
-        "Paystack",
-        "Web Push",
-        "Resend"
-      ],
-      "url": "https://refillrx.vercel.app",
-      "repo": "https://github.com/jonathandestinec/refillrx",
-      "tags": [
-        "realtime",
-        "dashboard",
-        "mobile-first"
       ]
     },
     {
