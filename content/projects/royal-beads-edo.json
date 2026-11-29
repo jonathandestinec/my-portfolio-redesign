@@ -1,6 +1,6 @@
 {
   "name": "Royal Beads Edo",
-  "order": 0,
+  "order": 2,
   "blurb": "where a Benin City coral bead shop lets brides try a set on before they buy",
   "tagline": "coral beads, tried on before they’re bought",
   "context": "Live",
@@ -117,7 +117,7 @@
     "content-site"
   ],
   "film": {
-    "video": "/work/royal-beads-edo/film/film.mp4",
+    "video": "/work/royal-beads-edo/film/video.mp4",
     "poster": "/work/royal-beads-edo/film/poster.jpg"
   }
 }
