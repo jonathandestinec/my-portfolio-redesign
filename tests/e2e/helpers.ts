@@ -16,3 +16,15 @@ export async function scrollThrough(page: Page) {
     await page.waitForTimeout(40);
   }
 }
+
+/** Featured projects in the order set in the admin panel (each project's Order). */
+export function featured(): { slug: string; name: string }[] {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const fs = require("node:fs") as typeof import("node:fs");
+  return fs
+    .readdirSync("content/projects")
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => ({ slug: f.replace(/\.json$/, ""), ...JSON.parse(fs.readFileSync(`content/projects/${f}`, "utf8")) }))
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
+    .map(({ slug, name }) => ({ slug, name }));
+}

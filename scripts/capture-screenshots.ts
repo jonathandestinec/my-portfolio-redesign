@@ -12,11 +12,45 @@ const WIDTHS = [2160, 1800, 1600]
 /**
  * `scrollTo`: a #id, or the exact text of an element, to scroll to the top of the screen before the shot.
  * `upload`: a photo (path on the same site) to give the page's file input, e.g. for a try-on demo.
+ * `steps`: clicks (by accessible name) and typing, in order, before the shot, e.g. to open a chat and ask it something.
  */
-type Shot = { name: string; route: string; phone?: boolean; scrollTo?: string; upload?: { photo: string; openWith?: string } }
+type Step = { click: string } | { type: string; into: string; enter?: boolean } | { wait: number }
+type Shot = {
+  name: string
+  route: string
+  phone?: boolean
+  scrollTo?: string
+  upload?: { photo: string; openWith?: string }
+  steps?: Step[]
+}
 
 /** `jpg`: photo-heavy sites, where PNG screenshots are several MB. */
 const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> = {
+  'melissa-branded': {
+    base: 'https://melissa-branded.vercel.app',
+    jpg: true,
+    shots: [
+      { name: 'landing', route: '/' },
+      { name: 'work', route: '/', scrollTo: '#work' },
+      { name: 'packages', route: '/', scrollTo: '#packages' },
+      { name: 'compare', route: '/', scrollTo: '#packages', steps: [{ click: 'Compare every' }, { wait: 800 }] },
+      { name: 'faq', route: '/', scrollTo: '#faq' },
+      { name: 'enquire', route: '/enquire' },
+      {
+        name: 'advisor',
+        route: '/',
+        steps: [{ click: 'Find my package' }, { wait: 1500 }, { click: 'Fashion brand' }, { wait: 1200 }, { click: 'Small team' }, { wait: 1200 }, { type: '200,000', into: '#advisor-chat-input', enter: true }, { wait: 12000 }],
+      },
+      { name: 'landing-phone', route: '/', phone: true },
+      { name: 'packages-phone', route: '/', phone: true, scrollTo: '#packages' },
+      {
+        name: 'advisor-phone',
+        route: '/',
+        phone: true,
+        steps: [{ click: 'Find my package' }, { wait: 1500 }, { click: 'Bakery' }, { wait: 1200 }, { click: 'Just me' }, { wait: 1200 }, { type: '20,000', into: '#advisor-chat-input', enter: true }, { wait: 12000 }],
+      },
+    ],
+  },
   'royal-beads-edo': {
     base: 'https://royal-beads-edo.vercel.app',
     jpg: true,
@@ -61,7 +95,7 @@ const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> =
   },
 }
 
-// Usage: bun scripts/capture-screenshots.ts <project>   (royal-beads-edo | agrohub | huddle)
+// Usage: bun scripts/capture-screenshots.ts <project>   (melissa-branded | royal-beads-edo | agrohub | huddle)
 const project = process.argv[2] ?? 'royal-beads-edo'
 if (!projects[project]) throw new Error(`unknown project "${project}"; use one of ${Object.keys(projects).join(', ')}`)
 const { base: BASE, shots, jpg: JPG } = projects[project]
@@ -95,6 +129,18 @@ async function main() {
         }
         await page.waitForTimeout(1500)
         await page.addStyleTag({ content: HIDE_CSS })
+        for (const step of shot.steps ?? []) {
+          if ('click' in step) {
+            const byRole = page.getByRole('button', { name: step.click })
+            const target = (await byRole.count()) ? byRole.first() : page.getByText(step.click).first()
+            await target.click()
+          } else if ('type' in step) {
+            await page.locator(step.into).fill(step.type)
+            if (step.enter) await page.locator(step.into).press('Enter')
+          } else {
+            await page.waitForTimeout(step.wait)
+          }
+        }
         if (shot.upload) {
           const photo = path.join(work, path.basename(shot.upload.photo))
           const res = await fetch(BASE + shot.upload.photo)

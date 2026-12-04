@@ -6,17 +6,19 @@ import { site } from '@/content/site'
 import { stack } from '@/content/stack'
 import { rangeLabel, filterStack, getNextProject, getProject, groupPlayground, hasCustomDomain, heroStatements, homeSlides } from '@/lib/content'
 
-test('carousel shows one cover per project, newest (Royal Beads Edo) first', () => {
+// The order is set in the admin panel (each project's Order), so these follow the content.
+test('projects are sorted by their Order, and the carousel shows one cover each in that order', async () => {
+  const { readFileSync } = await import('node:fs')
+  const orders = projects.map((p) => JSON.parse(readFileSync(`content/projects/${p.slug}.json`, 'utf8')).order as number)
+  expect(orders).toEqual([...orders].sort((a, b) => a - b))
   const s = homeSlides()
   expect(s.map((x) => x.tag)).toEqual(projects.map((p) => p.name))
-  expect(s[0]).toMatchObject({ tag: 'Royal Beads Edo', href: '/work/royal-beads-edo', image: projects[0].cover })
-  expect(s[1]).toMatchObject({ tag: 'Huddle', href: '/work/huddle' })
-  expect(s[2]).toMatchObject({ tag: 'AgroHub', href: '/work/agrohub' })
+  s.forEach((x, i) => expect(x).toMatchObject({ href: `/work/${projects[i].slug}`, image: projects[i].cover }))
+  expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(['royal-beads-edo', 'huddle', 'agrohub', 'melissa-branded']))
+  expect(projects.at(-1)?.slug).toBe('melissa-branded')
 })
 test('next project wraps around', () => {
-  expect(getNextProject('royal-beads-edo')?.slug).toBe('huddle')
-  expect(getNextProject('huddle')?.slug).toBe('agrohub')
-  expect(getNextProject('agrohub')?.slug).toBe('royal-beads-edo')
+  projects.forEach((p, i) => expect(getNextProject(p.slug)?.slug).toBe(projects[(i + 1) % projects.length].slug))
 })
 test('every project image file exists', async () => {
   const { existsSync } = await import('node:fs')
@@ -83,14 +85,11 @@ test('every role and course has a unique slug, a logo and drafted details', asyn
   }
 })
 
-test('hero names and links the two newest projects, then points at all work', () => {
+test('hero names and links the first two projects, then points at all work', () => {
   const [intro, lately, more] = heroStatements()
   expect(intro).toEqual([site.hero.intro])
   const links = lately.filter((x) => typeof x === 'object')
-  expect(links).toEqual([
-    { text: 'Royal Beads Edo', href: '/work/royal-beads-edo' },
-    { text: 'Huddle', href: '/work/huddle' },
-  ])
+  expect(links).toEqual(projects.slice(0, 2).map((p) => ({ text: p.name, href: `/work/${p.slug}` })))
   expect(lately.join('')).not.toContain('undefined')
   expect(more.at(-1)).toMatchObject({ href: '/works', note: 'check this out :)' })
   for (const p of projects) expect(p.blurb.length).toBeGreaterThan(10)

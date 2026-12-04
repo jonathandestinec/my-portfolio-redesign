@@ -1,0 +1,117 @@
+{
+  "name": "Melissa Branded",
+  "order": 3,
+  "blurb": "where a branding and print studio shows clients what branding costs before they name a budget",
+  "tagline": "branding prices, before the budget talk",
+  "context": "Live",
+  "summary": "A site for a branding, printing and creative studio. Clients see three packages with starting prices, ask an AI advisor which one fits their business and budget, and send an enquiry that lands in the owner’s dashboard with a Telegram alert. The owner sets the prices herself.",
+  "cover": {
+    "image": "/work/melissa-branded/cover/image.jpg",
+    "alt": "Melissa Branded home page: One studio. Every surface. Branding, printing and creative solutions, packages from ₦50,000"
+  },
+  "story": [
+    "Melissa Branded designs and prints for small businesses: logos, packaging, fans, towels, hoodies, framed prints. Clients kept asking the same question before anything else: what does branding cost? Melissa didn’t want to quote fixed prices, and clients didn’t want to name a budget first.",
+    "The site answers it honestly. Three packages, each including the one below, show only what they start from. An advisor asks about the business and the budget and suggests a package, and says so kindly when a budget is below the cheapest one. Enquiries arrive with the package, the budget and how ready the client is, and Melissa changes her starting prices herself.",
+    "It was a three-person group project. I led the build: the site, the database, the packages and comparison, the enquiry form, the AI advisor and the owner’s dashboard, and I merged the team’s work. My teammates built the Telegram alert and the design system."
+  ],
+  "chapters": [
+    {
+      "title": "Packages, with starting prices only",
+      "id": "packages",
+      "text": "Starter, Growth and Premium are a deck of cards, each including everything in the one below, with a side-by-side comparison of every item. Prices are only ever “starts from”, read from the database, never typed into the page, so the owner’s changes show up everywhere at once.",
+      "images": [
+        {
+          "image": "/work/melissa-branded/chapters/0/images/0/image.jpg",
+          "alt": "The packages section: the Growth card, starting from ₦150,000, with Starter and Premium tabs",
+          "phone": false
+        },
+        {
+          "image": "/work/melissa-branded/chapters/0/images/1/image.jpg",
+          "alt": "The packages on a phone, with the Starter, Growth and Premium tabs",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "title": "An advisor that’s honest about budgets",
+      "id": "advisor",
+      "text": "The package advisor asks what the business does, how big it is and roughly what it wants to spend, then suggests a package and says why. It reads the live starting prices, never quotes a final price, and when a budget is below Starter it says so kindly and suggests saving towards it. If the AI is slow or down, a rule-based answer takes over, so it always replies.",
+      "images": [
+        {
+          "image": "/work/melissa-branded/chapters/1/images/0/image.jpg",
+          "alt": "The package advisor suggesting Growth for a fashion brand with a ₦200,000 budget, then asking how ready the client is",
+          "phone": false
+        },
+        {
+          "image": "/work/melissa-branded/chapters/1/images/1/image.jpg",
+          "alt": "The advisor on a phone, telling a bakery that ₦20,000 is below Starter and suggesting saving towards it",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "title": "Enquiries that arrive ready to act on",
+      "id": "enquiries",
+      "text": "The enquiry form opens with the package and readiness the advisor picked, checks the budget against the package, and saves it to the database. Melissa gets a Telegram alert that starts with how urgent it is, and a password-protected dashboard lists every enquiry and lets her change her starting prices.",
+      "images": [
+        {
+          "image": "/work/melissa-branded/chapters/2/images/0/image.jpg",
+          "alt": "The enquiry form: name, phone, package with its starting price, budget and how ready the client is",
+          "phone": false
+        }
+      ]
+    },
+    {
+      "title": "The work, up close",
+      "id": "work",
+      "text": "Real pieces from the studio, fans, gift boxes, towels, hoodies and framed prints, sit on a corkboard you can tap through, so clients see what they’re paying for before they ask.",
+      "images": [
+        {
+          "image": "/work/melissa-branded/chapters/3/images/0/image.jpg",
+          "alt": "Our works: real printed pieces from the studio on a corkboard",
+          "phone": false
+        }
+      ]
+    },
+    {
+      "title": "Answers before they ask",
+      "id": "faq",
+      "text": "The questions clients ask on WhatsApp are answered on the page: what branding costs, the difference between packages, what they get at the end, how long it takes and what “starts from” means.",
+      "images": [
+        {
+          "image": "/work/melissa-branded/chapters/4/images/0/image.jpg",
+          "alt": "Questions people ask: how much branding costs, the difference between packages, and more",
+          "phone": false
+        }
+      ]
+    }
+  ],
+  "role": "Lead developer · group project",
+  "stack": [
+    "Next.js 15",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Neon Postgres",
+    "OpenRouter (Gemini) with a rule-based fallback",
+    "Telegram Bot API",
+    "Motion",
+    "Vercel"
+  ],
+  "year": "2026",
+  "status": "shipped",
+  "links": {
+    "live": "https://melissa-branded.vercel.app",
+    "repo": "https://github.com/jonathandestinec/melissa-branded"
+  },
+  "tags": [
+    "ai",
+    "automation",
+    "dashboard",
+    "landing-page",
+    "content-site"
+  ],
+  "film": {
+    "video": "/work/melissa-branded/film/video.mp4",
+    "poster": "/work/melissa-branded/film/poster.jpg"
+  }
+}
