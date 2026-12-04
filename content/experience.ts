@@ -4,12 +4,12 @@ import type { Education, Logo, Role } from './types'
 
 /**
  * Logo as stored by the admin panel: an uploaded image, or initials when there is none.
- * The panel leaves out whichever field is empty, so both are optional.
+ * The admin panel leaves out empty fields when it saves, so either may be missing.
  */
-type StoredLogo = { image?: string | null; initials?: string }
+type StoredLogo = { image?: string | null; initials?: string | null }
 
 const toLogo = (l: StoredLogo): Logo =>
-  l.image ? { src: l.image } : { initials: (l.initials ?? '').trim() || '?' }
+  l.image ? { src: l.image } : { initials: l.initials?.trim() || '?' }
 
 /** Empty strings from the admin panel mean "not set". */
 const opt = (s: string | null | undefined) => (s ? s : undefined)
