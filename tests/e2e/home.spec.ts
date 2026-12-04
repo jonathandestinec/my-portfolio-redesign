@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { waitForHydration } from "./helpers";
+import { featured, waitForHydration } from "./helpers";
 
 test("home sections render in order", async ({ page }) => {
   await page.goto("/");
@@ -19,8 +19,8 @@ test("hero type matches the reference: weight 400 display, no bold", async ({ pa
 test("hero links both projects and the note hangs off 'See all my work'", async ({ page }) => {
   await page.goto("/");
   const lead = page.locator("header.intro .lead");
-  await expect(lead.getByRole("link", { name: "Royal Beads Edo", exact: true })).toHaveAttribute("href", "/work/royal-beads-edo");
-  await expect(lead.getByRole("link", { name: "Huddle", exact: true })).toHaveAttribute("href", "/work/huddle");
+  for (const p of featured().slice(0, 2))
+    await expect(lead.getByRole("link", { name: p.name, exact: true })).toHaveAttribute("href", `/work/${p.slug}`);
   const link = page.locator("a.note__link");
   await expect(link).toHaveAttribute("href", "/works");
   await expect(link.locator(".note__text")).toHaveText("check this out :)");

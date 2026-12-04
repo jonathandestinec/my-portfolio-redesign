@@ -41,3 +41,9 @@ test('NEXT_PUBLIC_SITE_URL overrides the default, without a trailing slash', () 
     else process.env.NEXT_PUBLIC_SITE_URL = before
   }
 })
+
+test('lists the first three projects by Order, so it stays one page', async () => {
+  const { resumeData, RESUME_PROJECTS } = await import('@/lib/resume/build')
+  const { projects } = await import('@/content/projects')
+  expect(resumeData().projects.map((p) => p.slug)).toEqual(projects.slice(0, RESUME_PROJECTS).map((p) => p.slug))
+})
