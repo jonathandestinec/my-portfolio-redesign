@@ -62,4 +62,24 @@ window.FILM_PROJECTS = {
       { image: "../public/work/agrohub/chapters/1/images/0/image.png", pill: "Weekly", title: "Prices" },
     ],
   },
+  "melissa-branded": {
+    name: "Melissa Branded",
+    pill: "branding & print",
+    host: "melissa-branded.vercel.app",
+    icon: "../public/work/melissa-branded/film/icon.png",
+    mark: "mb",
+    palette: {
+      page: "#F2EEE6", haze: "#E9E3D8", ice: "#FDF1E8", floor: "#EFE4D3",
+      deepA: "#08394A", deepB: "#0E5A73", navy: "#1F1D1B",
+      a1: "#EF6C1A", a2: "#0E5A73", a3: "#1F1D1B",
+    },
+    windowCard: { image: "../public/work/melissa-branded/cover/image.jpg", title: "Melissa Branded", sub: "Live · branding, printing, creative" },
+    prompt: "Which package fits my bakery?",
+    answer: { image: "../public/work/melissa-branded/chapters/0/images/0/image.jpg", cursor: [450, 591] },
+    card: { image: "../public/work/melissa-branded/chapters/1/images/1/image.jpg", caption: "Package advisor", sub: "Honest about every budget" },
+    cards: [
+      { image: "../public/work/melissa-branded/chapters/0/images/0/image.jpg", pill: "Starts from", title: "Packages" },
+      { image: "../public/work/melissa-branded/chapters/2/images/0/image.jpg", pill: "Telegram alert", title: "Enquire" },
+    ],
+  },
 };

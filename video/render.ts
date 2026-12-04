@@ -2,7 +2,7 @@
  * Renders a project film from video/sting.html.
  *
  *   bun video/render.ts stills <project> [frames...]   → video/out/<project>/still-fNNN.png
- *   bun video/render.ts film <project>                 → public/work/<project>/film/film.mp4 (+ poster.jpg)
+ *   bun video/render.ts film <project>                 → public/work/<project>/film/video.mp4 (+ poster.jpg), the names Studio uses
  *
  * Every frame is drawn by seek(f) and screenshotted once fonts and images have
  * loaded. The master steps half a frame at a time (59.94 fps from a 29.97 fps
@@ -65,11 +65,11 @@ async function main() {
       '-af', 'afade=t=out:st=11.952:d=0.06',
       '-c:a', 'aac', '-b:a', '160k',
       '-shortest', '-movflags', '+faststart',
-      path.join(dest, 'film.mp4'),
+      path.join(dest, 'video.mp4'),
     ], { stdio: 'inherit' })
     // Poster: f40, the header in the window over the real site (shown before playback and with reduced motion).
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(frames, `${String(80).padStart(4, '0')}.png`), '-q:v', '3', path.join(dest, 'poster.jpg')])
-    console.log(`wrote ${path.join(dest, 'film.mp4')}`)
+    console.log(`wrote ${path.join(dest, 'video.mp4')}`)
   }
   if (errors.length) console.error('page errors:', errors)
   await browser.close()
