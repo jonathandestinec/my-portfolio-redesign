@@ -4,13 +4,13 @@
   "blurb": "where communities run events and get paid for them",
   "tagline": "where organisations bring their people together",
   "context": "Live",
-  "summary": "A modular event platform for churches, community groups, schools and NGOs in Nigeria and Ghana. Organisers create an event, attach Functions (Number Picker, RSVP & Seats, Extra Content) and share one link. Each Function can be free, paid through Paystack, or unlocked with an access code, and the money settles straight to the organisation’s bank.",
+  "summary": "A modular event platform for community groups, organisations, schools and NGOs in Nigeria and Ghana. Organisers create an event, attach Functions (Number Picker, RSVP & Seats, Extra Content) and share one link. Each Function can be free, paid through Paystack, or unlocked with an access code, and the money settles straight to the organisation’s bank.",
   "cover": {
     "image": "/work/huddle/cover/image.png",
     "alt": "Huddle landing page: Join the huddle. Connect, monetize your communities."
   },
   "story": [
-    "Huddle is for the people who run church services, community meetings and classes. They already meet on Zoom, Google Meet, Teams or in a room. Huddle runs alongside that meeting and adds the parts those tools lack: numbered turns, seats, recordings and notes behind a payment, and the payment itself.",
+    "Huddle is for the people who run gatherings, community meetings and classes. They already meet on Zoom, Google Meet, Teams or in a room. Huddle runs alongside that meeting and adds the parts those tools lack: numbered turns, seats, recordings and notes behind a payment, and the payment itself.",
     "An organiser creates an event, picks the Functions it needs from the Function Store, and shares one link, usually on WhatsApp. Attendees open it on their phones and join with just a name and an email. There are no passwords anywhere.",
     "I built it end to end: the product, the event and dashboard flows, the database, payments and the tests. The first organisation is already running its events on it."
   ],
