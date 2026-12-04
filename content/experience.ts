@@ -2,11 +2,14 @@ import educationData from './education.json'
 import experienceData from './experience.json'
 import type { Education, Logo, Role } from './types'
 
-/** Logo as stored by the admin panel: an uploaded image, or initials when there is none. */
-type StoredLogo = { image: string | null; initials: string }
+/**
+ * Logo as stored by the admin panel: an uploaded image, or initials when there is none.
+ * The admin panel leaves out empty fields when it saves, so either may be missing.
+ */
+type StoredLogo = { image?: string | null; initials?: string | null }
 
 const toLogo = (l: StoredLogo): Logo =>
-  l.image ? { src: l.image } : { initials: l.initials.trim() || '?' }
+  l.image ? { src: l.image } : { initials: l.initials?.trim() || '?' }
 
 /** Empty strings from the admin panel mean "not set". */
 const opt = (s: string | null | undefined) => (s ? s : undefined)
