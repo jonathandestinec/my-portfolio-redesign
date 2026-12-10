@@ -1,0 +1,128 @@
+{
+  "name": "Skyflo Café",
+  "order": 4,
+  "blurb": "where a new café in Osogbo takes orders on WhatsApp straight from its menu",
+  "tagline": "a café menu that turns into a WhatsApp order",
+  "context": "Live",
+  "summary": "A website and admin dashboard for a café that opened in Osogbo in December 2026: a menu the café updates itself, a cart that sends the order to the café on WhatsApp, reviews that wait for approval, and an admin built to run from a phone.",
+  "cover": {
+    "image": "/work/skyflo-cafe/cover/image.jpg",
+    "alt": "Skyflo Café home page: The art of taking a moment, with Explore the menu and Get directions buttons above a row of food and drink photos"
+  },
+  "story": [
+    "Skyflo Café opened its first branch at the former Terminus Hotel in Ajegunle, Osogbo, on 5 December 2026, as a space to eat, work and unwind. It already took orders on WhatsApp, so the site had to feed that chat, not replace it with a payment gateway.",
+    "Customers browse the menu, build an order and send it to the café on WhatsApp, already written out with quantities, prices, pickup or delivery and their name. The café changes prices, photos, sold-out items, opening hours and reviews from its own admin, without touching code.",
+    "I designed and built it end to end as a client project: the landing page, the admin dashboard, the database and the deployment. The photos on the site come from the café’s launch footage for now, and will be swapped for a proper shoot."
+  ],
+  "chapters": [
+    {
+      "title": "A menu the café runs itself",
+      "id": "menu",
+      "text": "Every item, price and category comes from the database. Each category shows its three most ordered items on a ticket-style panel, and the full menu opens in a sheet with search. When something runs out, the café flips a switch in the admin and the item shows as sold out instead of disappearing.",
+      "images": [
+        {
+          "image": "/work/skyflo-cafe/chapters/0/images/0/image.jpg",
+          "alt": "The menu section: Eat, sip & unwind, with category tabs and the three most ordered coffees on an espresso ticket panel",
+          "phone": false
+        },
+        {
+          "image": "/work/skyflo-cafe/chapters/0/images/1/image.jpg",
+          "alt": "The menu on a phone, with two coffees added and the order bar at the bottom",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "title": "Most loved, with the story behind it",
+      "id": "most-loved",
+      "text": "The café picks up to three signature items in the admin and writes a line about each one. They get their own section near the top of the page, with a price and an Add to cart button, so the first thing a visitor meets is what the café is proudest of.",
+      "images": [
+        {
+          "image": "/work/skyflo-cafe/chapters/1/images/0/image.jpg",
+          "alt": "Most loved: the Skyflo latte with its story, price and Add to cart button",
+          "phone": false
+        }
+      ]
+    },
+    {
+      "title": "Orders land in WhatsApp, ready to send",
+      "id": "order",
+      "text": "There is no online payment, on purpose. The cart lives only in the page for that visit, and Send order on WhatsApp opens the café’s chat with the whole order written out in the format the café asked for. Delivery fees and payment are settled in the chat, the way the café already works.",
+      "images": [
+        {
+          "image": "/work/skyflo-cafe/chapters/2/images/0/image.jpg",
+          "alt": "Your order: two items with quantities, pickup or delivery, name and note fields, the total and a Send order on WhatsApp button",
+          "phone": false
+        },
+        {
+          "image": "/work/skyflo-cafe/chapters/2/images/1/image.jpg",
+          "alt": "The order sheet on a phone, sliding up from the bottom",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "title": "Phone first, in the café’s own colours",
+      "id": "design",
+      "text": "Every screen was laid out for a phone first, then given more room on tablets and laptops. The palette is the café’s espresso and gold, the copy uses the café’s own phrases, and the gentle scroll animations switch off for anyone who prefers reduced motion.",
+      "images": [
+        {
+          "image": "/work/skyflo-cafe/chapters/3/images/0/image.jpg",
+          "alt": "How to order: three cards for picking favourites, adding them to the cart and sending the order on WhatsApp",
+          "phone": false
+        },
+        {
+          "image": "/work/skyflo-cafe/chapters/3/images/1/image.jpg",
+          "alt": "The Skyflo Café home page on a phone",
+          "phone": true
+        }
+      ]
+    },
+    {
+      "title": "Reviews, approved before they show",
+      "id": "reviews",
+      "text": "Anyone can leave a review with a star rating and the item they had. Nothing goes live until the café approves it in the admin, and a hidden honeypot field and a daily limit per visitor keep spam out. The rating shown on the page is worked out from approved reviews only.",
+      "images": [
+        {
+          "image": "/work/skyflo-cafe/chapters/4/images/0/image.jpg",
+          "alt": "Reviews: Tell a friend to tell a friend, a 5.0 rating and three approved review cards",
+          "phone": false
+        },
+        {
+          "image": "/work/skyflo-cafe/chapters/4/images/1/image.jpg",
+          "alt": "The Leave a review form with stars, name, item and review fields",
+          "phone": false
+        }
+      ]
+    },
+    {
+      "title": "An admin made for the owner’s phone",
+      "id": "admin",
+      "text": "The admin has a queue for reviews, a menu manager with drag-to-reorder categories and items, a photo picker that crops and compresses photos in the browser before upload, sold-out and Most loved switches, opening hours, contact and ordering settings, a dated notice banner, and admin accounts. Passwords are hashed with scrypt, sessions are signed cookies, and the public pages are cached and refreshed only when the café changes something.",
+      "images": []
+    }
+  ],
+  "role": "Design and build · client project",
+  "stack": [
+    "Next.js 16",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Drizzle + Neon Postgres",
+    "Vercel Blob",
+    "WhatsApp ordering",
+    "Vercel"
+  ],
+  "year": "2026",
+  "status": "shipped",
+  "links": {
+    "live": "https://skyflo-cafe.vercel.app",
+    "repo": null
+  },
+  "tags": [
+    "dashboard",
+    "mobile-first",
+    "auth",
+    "content-site",
+    "landing-page"
+  ]
+}

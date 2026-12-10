@@ -14,7 +14,7 @@ test('projects are sorted by their Order, and the carousel shows one cover each 
   const s = homeSlides()
   expect(s.map((x) => x.tag)).toEqual(projects.map((p) => p.name))
   s.forEach((x, i) => expect(x).toMatchObject({ href: `/work/${projects[i].slug}`, image: projects[i].cover }))
-  expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(['royal-beads-edo', 'huddle', 'agrohub', 'melissa-branded']))
+  expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(['royal-beads-edo', 'huddle', 'agrohub', 'melissa-branded', 'skyflo-cafe']))
   expect(projects.at(-1)?.slug).toBe('melissa-branded')
 })
 test('next project wraps around', () => {

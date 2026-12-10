@@ -30,6 +30,15 @@ test("royal beads edo case study", async ({ page }) => {
   await expect(page.getByRole("link", { name: `Next project: ${nextOf("royal-beads-edo").name} →` })).toHaveAttribute("href", `/work/${nextOf("royal-beads-edo").slug}`);
 });
 
+test("skyflo cafe case study", async ({ page }) => {
+  await page.goto("/work/skyflo-cafe");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Skyflo Café: a café menu that turns into a WhatsApp order/);
+  await expect(page.getByRole("link", { name: "skyflo-cafe.vercel.app" })).toHaveAttribute("href", "https://skyflo-cafe.vercel.app");
+  for (const t of ["A menu the café runs itself", "Orders land in WhatsApp, ready to send", "Reviews, approved before they show", "An admin made for the owner’s phone"])
+    await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
+  await expect(page.getByRole("link", { name: `Next project: ${nextOf("skyflo-cafe").name} →` })).toHaveAttribute("href", `/work/${nextOf("skyflo-cafe").slug}`);
+});
+
 test("melissa branded case study", async ({ page }) => {
   await page.goto("/work/melissa-branded");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Melissa Branded: branding prices, before the budget talk/);

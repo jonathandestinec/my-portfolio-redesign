@@ -93,9 +93,25 @@ const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> =
       { name: 'picker-phone', route: '/the-watcher-s-voice/in-god-s-presence-2', phone: true, scrollTo: 'Number Picker' },
     ],
   },
+  'skyflo-cafe': {
+    base: 'https://skyflo-cafe.vercel.app',
+    jpg: true,
+    shots: [
+      { name: 'landing', route: '/' },
+      { name: 'menu', route: '/', scrollTo: '#menu', steps: [{ click: 'Add Skyflo latte to cart' }, { click: 'Add Iced mocha shake to cart' }] },
+      { name: 'most-loved', route: '/', scrollTo: '#loved-panel' },
+      { name: 'order', route: '/', steps: [{ click: 'Add Skyflo latte to cart' }, { click: 'Add Iced mocha shake to cart' }, { click: 'View order' }, { wait: 800 }] },
+      { name: 'how-to-order', route: '/', scrollTo: 'Ordering is easy.' },
+      { name: 'reviews', route: '/', scrollTo: '#reviews' },
+      { name: 'review-form', route: '/', scrollTo: '#reviews', steps: [{ click: 'Leave a review' }, { wait: 800 }] },
+      { name: 'landing-phone', route: '/', phone: true },
+      { name: 'menu-phone', route: '/', phone: true, scrollTo: '#menu', steps: [{ click: 'Add Skyflo latte to cart' }, { click: 'Add Iced mocha shake to cart' }] },
+      { name: 'order-phone', route: '/', phone: true, steps: [{ click: 'Add Skyflo latte to cart' }, { click: 'Add Iced mocha shake to cart' }, { click: 'View order' }, { wait: 800 }] },
+    ],
+  },
 }
 
-// Usage: bun scripts/capture-screenshots.ts <project>   (melissa-branded | royal-beads-edo | agrohub | huddle)
+// Usage: bun scripts/capture-screenshots.ts <project>   (melissa-branded | royal-beads-edo | agrohub | huddle | skyflo-cafe)
 const project = process.argv[2] ?? 'royal-beads-edo'
 if (!projects[project]) throw new Error(`unknown project "${project}"; use one of ${Object.keys(projects).join(', ')}`)
 const { base: BASE, shots, jpg: JPG } = projects[project]
