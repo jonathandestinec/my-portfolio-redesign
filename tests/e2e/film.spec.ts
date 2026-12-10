@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { featured } from "./helpers";
 
 const film = (page: import("@playwright/test").Page) => page.locator("figure.case-film video[data-film]");
 const playing = (v: import("@playwright/test").Locator) => v.evaluate((el: HTMLVideoElement) => !el.paused && el.currentTime > 0);
@@ -31,5 +32,5 @@ test("the home carousel shows still covers, not films", async ({ page }) => {
   const region = page.getByRole("region", { name: "Selected work" });
   await region.scrollIntoViewIfNeeded();
   await expect(region.locator("video")).toHaveCount(0);
-  await expect(region.locator(".slide__cover img")).toHaveCount(4);
+  await expect(region.locator(".slide__cover img")).toHaveCount(featured().length);
 });
