@@ -15,7 +15,7 @@ test('projects are sorted by their Order, and the carousel shows one cover each 
   expect(s.map((x) => x.tag)).toEqual(projects.map((p) => p.name))
   s.forEach((x, i) => expect(x).toMatchObject({ href: `/work/${projects[i].slug}`, image: projects[i].cover }))
   expect(projects.map((p) => p.slug)).toEqual(expect.arrayContaining(['royal-beads-edo', 'huddle', 'agrohub', 'melissa-branded', 'skyflo-cafe']))
-  expect(projects.at(-1)?.slug).toBe('melissa-branded')
+  expect(projects.at(-1)?.slug).toBe('skyflo-cafe')
 })
 test('next project wraps around', () => {
   projects.forEach((p, i) => expect(getNextProject(p.slug)?.slug).toBe(projects[(i + 1) % projects.length].slug))
@@ -74,9 +74,9 @@ test('rangeLabel collapses identical start and end', () => {
   expect(rangeLabel('Aug 2024', 'Present')).toBe('Aug 2024 – Present')
 })
 
-test('every role and course has a unique slug, a logo and drafted details', async () => {
-  const { education } = await import('@/content/experience')
-  const all = [...experience, ...education]
+test('every role, course and achievement has a unique slug, a logo and drafted details', async () => {
+  const { achievements, education } = await import('@/content/experience')
+  const all = [...experience, ...education, ...achievements]
   expect(new Set(all.map((e) => e.slug)).size).toBe(all.length)
   for (const e of all) {
     expect(e.logo).toBeTruthy()
@@ -97,8 +97,18 @@ test('hero names and links the first two projects, then points at all work', () 
 
 test('logo files exist for every logo src', async () => {
   const { existsSync } = await import('node:fs')
-  const { education } = await import('@/content/experience')
-  for (const e of [...experience, ...education]) {
+  const { achievements, education } = await import('@/content/experience')
+  for (const e of [...experience, ...education, ...achievements]) {
     if ('src' in e.logo) expect(existsSync(`public${e.logo.src}`)).toBe(true)
+  }
+})
+
+test('certificates carry a credential ID, and related links point at real case studies', async () => {
+  const { achievements, certificates } = await import('@/content/experience')
+  expect(certificates.length).toBeGreaterThan(0)
+  for (const c of certificates) expect(c.credentialId).toBeTruthy()
+  for (const a of achievements) {
+    if (!a.related?.startsWith('/work/')) continue
+    expect(getProject(a.related.slice('/work/'.length)), a.related).toBeTruthy()
   }
 })

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { EducationList } from "@/components/blocks/Entries";
+import { AchievementList, EducationList } from "@/components/blocks/Entries";
 import { Section } from "@/components/blocks/Section";
 import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { education } from "@/content/experience";
+import { certificates, education } from "@/content/experience";
 
 export const metadata: Metadata = {
   title: "Education",
-  description: "Courses and studies behind my work as a developer.",
+  description: "Courses, studies and certifications behind my work as a developer.",
 };
 
 export default function EducationPage() {
@@ -31,6 +31,12 @@ export default function EducationPage() {
       >
         <EducationList items={education} full />
       </Section>
+
+      {certificates.length > 0 ? (
+        <Section id="certifications" title="Certifications" label>
+          <AchievementList items={certificates} full />
+        </Section>
+      ) : null}
     </SiteShell>
   );
 }

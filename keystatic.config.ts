@@ -49,7 +49,7 @@ export default config({
     navigation: {
       Home: ["site"],
       Work: ["projects", "playground"],
-      About: ["experience", "education", "stack"],
+      About: ["experience", "achievements", "education", "stack"],
       Writing: ["posts"],
       Proposals: ["proposalDefaults", "contracts"],
     },
@@ -115,6 +115,43 @@ export default config({
             label: "Roles",
             description: "In display order; drag to reorder.",
             itemLabel: (p) => `${p.fields.title.value} · ${p.fields.company.value}`,
+          },
+        ),
+      },
+    }),
+
+    achievements: singleton({
+      label: "Achievements",
+      path: "content/achievements",
+      format: { data: "json" },
+      schema: {
+        items: fields.array(
+          fields.object({
+            title: text("Title", "e.g. Overall top student"),
+            issuer: text("Issued by", "Who gave it, or the project it was for."),
+            slug: text("Anchor", "Short id for links, lowercase with dashes. Must be unique."),
+            kind: fields.select({
+              label: "Kind",
+              description: "Certificates are also listed on the Education page.",
+              options: [
+                { label: "Award", value: "award" },
+                { label: "Certificate", value: "certificate" },
+              ],
+              defaultValue: "award",
+            }),
+            issuerUrl: fields.url({ label: "Issuer website" }),
+            logo: logo("Shown on the card."),
+            date: text("Date", "e.g. Dec 2026"),
+            summary: paragraph("Summary", "One line, shown on the closed card."),
+            details: paragraph("Details", "Shown when the card is opened."),
+            highlights: list("Highlights", "Highlight"),
+            credentialId: optionalText("Credential ID", "For certificates, e.g. DTC/NG/ISY/00309."),
+            related: optionalText("Related page", "A page on this site, e.g. /work/royal-beads-edo."),
+          }),
+          {
+            label: "Awards and certificates",
+            description: "In display order; drag to reorder.",
+            itemLabel: (p) => `${p.fields.title.value} · ${p.fields.issuer.value}`,
           },
         ),
       },

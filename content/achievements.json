@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "slug": "tech4youth-top-student",
+      "kind": "award",
+      "title": "Overall top student",
+      "issuer": "GIZ Tech4Youth",
+      "issuerUrl": "https://www.giz.de",
+      "logo": {
+        "image": "/logos/roles/1/logo/image.png"
+      },
+      "date": "Dec 2026",
+      "summary": "Named the overall top performing student at graduation, across every class.",
+      "details": "At graduation on 11 December 2026 I was named the overall top performing student of the GIZ / Digital Transformation Center Nigeria Tech4Youth ICT Skills training in Edo State, across every class, not only the AI track I took.",
+      "highlights": [
+        "Top of all four classes: AI, Cybersecurity, Software and Data Analytics",
+        "Both AI capstones scored 98/100 or higher"
+      ],
+      "credentialId": "",
+      "related": ""
+    },
+    {
+      "slug": "tech4youth-ai-certificate",
+      "kind": "certificate",
+      "title": "Tech4Youth ICT Skills: Artificial Intelligence",
+      "issuer": "GIZ / Digital Transformation Center Nigeria",
+      "issuerUrl": "https://www.giz.de",
+      "logo": {
+        "image": "/logos/roles/1/logo/image.png"
+      },
+      "date": "Dec 2026",
+      "summary": "Four-month AI training, September to December 2026, delivered by AG Southern Limited.",
+      "details": "Completed the GIZ / Digital Transformation Center Nigeria ICT Skills (Tech4Youth) training on Artificial Intelligence, September to December 2026, delivered by AG Southern Limited and funded by German Cooperation, the European Union and the Ministry of Foreign Affairs of Denmark.",
+      "highlights": [
+        "Applied AI and workflow automation to real small-business problems",
+        "Built and shipped two capstone projects, one solo and one as a team"
+      ],
+      "credentialId": "DTC/NG/ISY/00309",
+      "related": ""
+    },
+    {
+      "slug": "capstone-royal-beads-edo",
+      "kind": "award",
+      "title": "AI capstone, 100/100",
+      "issuer": "Royal Beads Edo",
+      "issuerUrl": "",
+      "logo": {
+        "image": null,
+        "initials": "RB"
+      },
+      "date": "Dec 2026",
+      "summary": "Full marks for my individual capstone: a coral bead shop site with an in-browser try-on.",
+      "details": "My individual capstone for the Tech4Youth AI class: a site for a Benin City coral bead shop with an in-browser try-on, a wedding set builder, and enquiries sorted by AI and sent to the owner’s phone. It scored 100 out of 100.",
+      "highlights": [
+        "Built solo, end to end",
+        "In-browser try-on with MediaPipe, enquiry automation in n8n"
+      ],
+      "credentialId": "",
+      "related": "/work/royal-beads-edo"
+    },
+    {
+      "slug": "capstone-melissa-branded",
+      "kind": "award",
+      "title": "Group capstone, 98/100",
+      "issuer": "Melissa Branded",
+      "issuerUrl": "",
+      "logo": {
+        "image": null,
+        "initials": "MB"
+      },
+      "date": "Dec 2026",
+      "summary": "Our three-person team’s capstone, which I led: a branding studio site with an AI package advisor.",
+      "details": "The group capstone for the Tech4Youth AI class: a site for a branding and print studio where clients compare packages, ask an AI advisor which one fits, and send enquiries to the owner’s dashboard. I led the build and merged the team’s work. It scored 98 out of 100.",
+      "highlights": [
+        "Lead developer on a team of three",
+        "AI advisor with a rule-based fallback, owner dashboard, Telegram alerts"
+      ],
+      "credentialId": "",
+      "related": "/work/melissa-branded"
+    }
+  ]
+}

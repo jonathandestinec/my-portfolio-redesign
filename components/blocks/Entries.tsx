@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Education, Logo, Role } from "@/content/types";
+import type { Achievement, Education, Logo, Role } from "@/content/types";
 import { rangeLabel } from "@/lib/content";
 import { EntryAnchor } from "./EntryAnchor";
 
@@ -156,6 +156,60 @@ export function EducationList({ items, full }: { items: Education[]; full?: bool
                 </Link>
               </p>
             )}
+          </Entry>
+        ))}
+      </ul>
+      {full ? <EntryAnchor /> : null}
+    </>
+  );
+}
+
+const KIND_LABEL: Record<Achievement["kind"], string> = { award: "Award", certificate: "Certificate" };
+
+export function AchievementList({
+  items,
+  full,
+}: {
+  items: Achievement[];
+  /** On the Education page every detail is shown, with ids for links. */
+  full?: boolean;
+}) {
+  return (
+    <>
+      <ul className="list">
+        {items.map((a) => (
+          <Entry
+            key={a.slug}
+            id={full ? a.slug : undefined}
+            logo={a.logo}
+            title={`${a.title} · ${a.issuer}`}
+            meta={`${a.date} · ${KIND_LABEL[a.kind]}`}
+            summary={a.summary}
+          >
+            <p className="entry__text">{a.details}</p>
+            {a.highlights.length > 0 ? (
+              <ul className="features">
+                {a.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            ) : null}
+            {a.credentialId ? (
+              <p className="entry__text">
+                Certificate ID: <span className="whitespace-nowrap">{a.credentialId}</span>
+              </p>
+            ) : null}
+            {a.related ? (
+              <p>
+                <Link href={a.related} className="text-link">
+                  See the project →
+                </Link>
+              </p>
+            ) : a.issuerUrl ? (
+              <p>
+                <Org name={a.issuer} url={a.issuerUrl} />
+              </p>
+            ) : null}
           </Entry>
         ))}
       </ul>

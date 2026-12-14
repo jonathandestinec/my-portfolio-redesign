@@ -84,6 +84,24 @@ export type Education = {
   highlights: string[]
 }
 
+/** An award, or a certificate with its credential ID. */
+export type Achievement = {
+  slug: string
+  kind: 'award' | 'certificate'
+  title: string
+  issuer: string
+  issuerUrl?: string
+  logo: Logo
+  /** e.g. Dec 2026 */
+  date: string
+  summary: string
+  details: string
+  highlights: string[]
+  credentialId?: string
+  /** A page on this site it relates to, e.g. /work/royal-beads-edo. */
+  related?: string
+}
+
 export type StackCategory = 'frontend' | 'backend' | 'tools' | 'design'
 
 /** icon = simple-icons slug, or a built-in: 'terminal' | 'key' | 'card' | 'check' */
