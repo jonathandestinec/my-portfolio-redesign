@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Actions } from "@/components/cta/Actions";
+import { FooterSticker } from "@/components/hero/HeroSticker";
 import { Reveal } from "@/components/motion/Reveal";
 import { MobileNav } from "./MobileNav";
 import { SideNav, type ShellNav } from "./SideNav";
@@ -33,7 +34,10 @@ export function SiteShell({
       </main>
       <footer className="col footer" data-reveal>
         <div className="footer__legal">
-          <span>© 2026 Destine Jonathan</span>
+          <FooterSticker />
+          <span>
+            © 2026 Destine Jonathan · <span lang="ig">Daalụ</span> for stopping by.
+          </span>
           <div className="footer__links">
             <Link href="/works">Works</Link>
             <Link href="/blog">Writing</Link>

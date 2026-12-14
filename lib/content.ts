@@ -45,7 +45,7 @@ export function heroStatements(): RichText[] {
   return [
     [site.hero.intro],
     lately,
-    ['More on the way. ', { text: 'See all my work', href: '/works', note: 'check this out :)' }],
+    ['More on the way. ', { text: 'See all my work', href: '/works', note: 'my favourite bits :)' }],
   ]
 }
 

@@ -242,12 +242,14 @@ body {
   letter-spacing: -0.04em;
   color: var(--ink);
 }
-.wordmark sup {
-  margin-left: 1px;
-  font-size: 0.32em;
-  font-weight: 400;
-  vertical-align: top;
-  line-height: 1;
+/* My sign-off: a small accent dot after the last name. */
+.wordmark__dot {
+  display: inline-block;
+  width: 0.27em;
+  height: 0.27em;
+  margin-left: 0.12em;
+  border-radius: 50%;
+  background: var(--accent);
 }
 .wordmark--side {
   opacity: 0.6;
@@ -348,7 +350,7 @@ body {
   display: block;
 }
 
-/* Handwritten note hanging off a link: "check this out :)". */
+/* Handwritten note hanging off a link: "my favourite bits :)". */
 .note__link {
   position: relative;
   white-space: nowrap;
@@ -472,6 +474,23 @@ body {
   font-size: 14px;
   line-height: 20px;
   text-wrap: pretty;
+}
+/* Soft "I'm available" dot before the first status line. */
+.cta__live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+  animation: live-breathe 2.4s ease-in-out infinite;
+}
+@keyframes live-breathe {
+  50% {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
 }
 
 .button {
@@ -1058,6 +1077,7 @@ body {
   padding: 112px 0 64px;
 }
 .footer__legal {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1073,6 +1093,18 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 20px;
+}
+/* The hero's dog again, small, sitting on the footer line. */
+.footer-sticker {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% - 3px);
+  width: 40px;
+  height: 45px;
+  transform: rotate(6deg);
+}
+.footer-sticker > svg {
+  display: block;
 }
 @media (hover: hover) {
   .footer__links a:hover {
@@ -1162,6 +1194,9 @@ body {
   }
   .note__text {
     opacity: 1;
+    animation: none;
+  }
+  .cta__live {
     animation: none;
   }
   .entry[open] .entry__more,

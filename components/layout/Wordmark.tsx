@@ -19,7 +19,7 @@ export function Wordmark({
       <span className="block">{site.firstName}</span>
       <span className="block">
         {site.lastName}
-        <sup>®</sup>
+        <span className="wordmark__dot" aria-hidden="true" />
       </span>
     </Link>
   );

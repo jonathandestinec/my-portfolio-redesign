@@ -18,3 +18,12 @@ export function HeroSticker() {
     </span>
   );
 }
+
+/** The same dog, small, sitting on the footer line. */
+export function FooterSticker() {
+  return (
+    <span className="footer-sticker" aria-hidden="true">
+      <DogSticker size="100%" peel focusable="false" />
+    </span>
+  );
+}

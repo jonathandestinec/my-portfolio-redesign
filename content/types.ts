@@ -1,6 +1,6 @@
 export type Img = { src: string; alt: string; width?: number; height?: number }
 
-/** A link inside display text; `note` hangs a handwritten "check this out" under it. */
+/** A link inside display text; `note` hangs a handwritten note (e.g. "my favourite bits :)") under it. */
 export type RichLink = { text: string; href: string; note?: string }
 
 export type RichText = Array<string | RichLink>
