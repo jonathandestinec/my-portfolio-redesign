@@ -23,7 +23,7 @@ test("hero links both projects and the note hangs off 'See all my work'", async 
     await expect(lead.getByRole("link", { name: p.name, exact: true })).toHaveAttribute("href", `/work/${p.slug}`);
   const link = page.locator("a.note__link");
   await expect(link).toHaveAttribute("href", "/works");
-  await expect(link.locator(".note__text")).toHaveText("check this out :)");
+  await expect(link.locator(".note__text")).toHaveText("my favourite bits :)");
   const l = (await link.boundingBox())!;
   const n = (await link.locator(".note").boundingBox())!;
   expect(n.y).toBeGreaterThan(l.y + l.height / 2);

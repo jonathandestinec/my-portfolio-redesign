@@ -91,7 +91,7 @@ test('hero names and links the first two projects, then points at all work', () 
   const links = lately.filter((x) => typeof x === 'object')
   expect(links).toEqual(projects.slice(0, 2).map((p) => ({ text: p.name, href: `/work/${p.slug}` })))
   expect(lately.join('')).not.toContain('undefined')
-  expect(more.at(-1)).toMatchObject({ href: '/works', note: 'check this out :)' })
+  expect(more.at(-1)).toMatchObject({ href: '/works', note: 'my favourite bits :)' })
   for (const p of projects) expect(p.blurb.length).toBeGreaterThan(10)
 })
 
