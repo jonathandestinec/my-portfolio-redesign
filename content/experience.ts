@@ -1,6 +1,7 @@
+import achievementsData from './achievements.json'
 import educationData from './education.json'
 import experienceData from './experience.json'
-import type { Education, Logo, Role } from './types'
+import type { Achievement, Education, Logo, Role } from './types'
 
 /**
  * Logo as stored by the admin panel: an uploaded image, or initials when there is none.
@@ -44,3 +45,21 @@ export const education: Education[] = educationData.items.map((e) => ({
   details: e.details,
   highlights: e.highlights,
 }))
+
+/** Awards and certificates, in display order. Edited in the admin panel ("Achievements"), stored in content/achievements.json. */
+export const achievements: Achievement[] = achievementsData.items.map((a) => ({
+  slug: a.slug,
+  kind: a.kind === 'certificate' ? 'certificate' : 'award',
+  title: a.title,
+  issuer: a.issuer,
+  issuerUrl: opt(a.issuerUrl),
+  logo: toLogo(a.logo),
+  date: a.date,
+  summary: a.summary,
+  details: a.details,
+  highlights: a.highlights,
+  credentialId: opt(a.credentialId),
+  related: opt(a.related),
+}))
+
+export const certificates: Achievement[] = achievements.filter((a) => a.kind === 'certificate')

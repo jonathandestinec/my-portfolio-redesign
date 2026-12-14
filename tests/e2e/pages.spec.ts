@@ -86,7 +86,9 @@ test("experience page opens the card named in the hash", async ({ page }) => {
 
 test("education, stack and contact pages render", async ({ page }) => {
   await page.goto("/education");
-  await expect(page.locator("details.entry")).toHaveCount(2);
+  await expect(page.locator("#studies details.entry")).toHaveCount(2);
+  await expect(page.locator("#certifications details.entry")).toHaveCount(1);
+  await expect(page.locator("#certifications")).toContainText("DTC/NG/ISY/00309");
   await page.goto("/stack");
   await expect(page.getByRole("heading", { name: "How I use them" })).toBeVisible();
   await expect(page.locator(".facts")).toContainText("Frontend");

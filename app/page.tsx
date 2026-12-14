@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EducationList, RoleList } from "@/components/blocks/Entries";
+import { AchievementList, EducationList, RoleList } from "@/components/blocks/Entries";
 import { Bleed, Section } from "@/components/blocks/Section";
 import { PostRows } from "@/components/blog/PostRow";
 import { Cta } from "@/components/cta/Actions";
@@ -9,7 +9,7 @@ import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { StackGrid } from "@/components/stack/StackGrid";
 import { WorkCarousel } from "@/components/work/WorkCarousel";
-import { education, experience } from "@/content/experience";
+import { achievements, education, experience } from "@/content/experience";
 import { site } from "@/content/site";
 import { stack } from "@/content/stack";
 import { heroStatements, homeSlides } from "@/lib/content";
@@ -51,6 +51,15 @@ export default async function Home() {
         more={{ href: "/experience", label: "More on my experience" }}
       >
         <RoleList roles={experience} />
+      </Section>
+
+      <Section
+        id="achievements"
+        title="Achievements"
+        label
+        more={{ href: "/education#certifications", label: "Certifications" }}
+      >
+        <AchievementList items={achievements} />
       </Section>
 
       <Section

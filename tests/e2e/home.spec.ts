@@ -4,7 +4,7 @@ import { featured, waitForHydration } from "./helpers";
 test("home sections render in order", async ({ page }) => {
   await page.goto("/");
   const ids = await page.$$eval("main section[id]", (s) => s.map((e) => e.id));
-  expect(ids).toEqual(["works", "experience", "education", "stack", "writing"]);
+  expect(ids).toEqual(["works", "experience", "achievements", "education", "stack", "writing"]);
 });
 
 test("hero type matches the reference: weight 400 display, no bold", async ({ page }) => {

@@ -32,15 +32,16 @@
       "logo": {
         "image": "/logos/roles/1/logo/image.png"
       },
-      "start": "Aug 2026",
-      "end": "Present",
+      "start": "Sep 2026",
+      "end": "Dec 2026",
       "type": "Programme",
-      "summary": "Ongoing AI and automation engineering programme.",
-      "details": "A structured programme on applying AI and workflow automation to real business problems: connecting tools, moving data between systems, and putting language models to work where they actually save time.",
+      "summary": "AI and automation training; graduated as the overall top student.",
+      "details": "GIZ’s Tech4Youth ICT Skills training on Artificial Intelligence, delivered by AG Southern Limited: applying AI and workflow automation to real business problems, connecting tools, moving data between systems, and putting language models to work where they actually save time. I graduated in December 2026 as the overall top student across the AI, Cybersecurity, Software and Data Analytics classes.",
       "highlights": [
         "Design automation workflows that connect forms, CRMs, email and databases",
         "Use language models for intake, classification and drafting steps",
-        "Ship small working projects as part of the programme"
+        "Individual capstone, Royal Beads Edo, scored 100/100; group capstone, Melissa Branded, 98/100",
+        "Graduated as the overall top student across all four tracks"
       ],
       "stack": [
         "n8n",
