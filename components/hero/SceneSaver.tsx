@@ -139,6 +139,7 @@ export function SceneSaver({
     const root = document.documentElement;
     const before = root.style.overflow;
     root.style.overflow = "hidden";
+    window.dispatchEvent(new Event("dotcursor:reset"));
     let raf = requestAnimationFrame(() => {
       raf = requestAnimationFrame(() => setBox(fullBox()));
     });

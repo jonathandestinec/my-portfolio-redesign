@@ -61,6 +61,10 @@ export function DotCursor() {
     const leave = () => {
       el.dataset.shown = "false";
     };
+    // Something new covered the page (the full-screen scene): drop any label.
+    const reset = () => {
+      el.dataset.state = "dot";
+    };
     const down = () => {
       if (!still.matches) el.dataset.down = "true";
     };
@@ -69,6 +73,7 @@ export function DotCursor() {
     };
 
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("dotcursor:reset", reset);
     document.addEventListener("pointerleave", leave);
     window.addEventListener("blur", leave);
     window.addEventListener("pointerdown", down);
@@ -77,6 +82,7 @@ export function DotCursor() {
       cancelAnimationFrame(frame);
       root.classList.remove("dot-cursor");
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("dotcursor:reset", reset);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("blur", leave);
       window.removeEventListener("pointerdown", down);
