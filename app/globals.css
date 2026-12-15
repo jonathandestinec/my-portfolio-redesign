@@ -340,6 +340,152 @@ body {
   }
 }
 
+/* ---------- Pixel header (home) ---------- */
+
+/* A 150 x 30 pixel scene that follows the visitor's time of day, season and
+   holidays (lib/pixel). It is drawn in the browser; a plain tile holds the
+   space until then, so nothing below it moves. */
+.pixel-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+@media (width >= 680px) {
+  .pixel-head {
+    margin-top: var(--space-48);
+  }
+}
+@media (width >= 1120px) {
+  .pixel-head {
+    margin-top: 0;
+  }
+}
+.pixel-head + .lead > h1:first-of-type {
+  margin-top: 0;
+}
+.pixel {
+  aspect-ratio: 5 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--well);
+}
+.pixel > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: pixel-in 0.5s ease both;
+}
+@keyframes pixel-in {
+  from {
+    opacity: 0;
+  }
+}
+.pixel-head__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-24);
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.pixel-head__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.pixel-head__icon {
+  width: 14px;
+  height: 14px;
+  margin-right: var(--space-8);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pixel-head__item .cta__live {
+  margin: 0 var(--space-8) 0 0;
+}
+
+/* The scene's moving parts. Each group is a class set by lib/pixel/scene. */
+.px-tw1 {
+  animation: px-twinkle 3.2s steps(1) infinite;
+}
+.px-tw2 {
+  animation: px-twinkle 3.2s steps(1) -1.1s infinite;
+}
+.px-tw3 {
+  animation: px-twinkle 3.2s steps(1) -2.2s infinite;
+}
+@keyframes px-twinkle {
+  40% {
+    opacity: 0.25;
+  }
+  70% {
+    opacity: 0.8;
+  }
+}
+.px-f1 {
+  animation: px-swap 1.6s steps(1) infinite;
+}
+.px-f2 {
+  animation: px-swap 1.6s steps(1) -0.8s infinite;
+}
+@keyframes px-swap {
+  50% {
+    opacity: 0;
+  }
+}
+.px-rip {
+  animation: px-drift 6s ease-in-out infinite alternate;
+}
+@keyframes px-drift {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+.px-cloud {
+  animation: px-cloud 40s linear infinite alternate;
+}
+@keyframes px-cloud {
+  to {
+    transform: translateX(20px);
+  }
+}
+.px-ff {
+  animation: px-twinkle 2.6s steps(1) -0.6s infinite;
+}
+.px-fall {
+  animation: px-rain 0.5s steps(2) infinite;
+}
+.px-fall--slow {
+  animation: px-snow 3s steps(6) infinite;
+}
+@keyframes px-rain {
+  from {
+    transform: translate(1px, -2px);
+  }
+  to {
+    transform: translate(-1px, 2px);
+  }
+}
+@keyframes px-snow {
+  from {
+    transform: translate(0, -2px);
+  }
+  50% {
+    transform: translate(1px, 0);
+  }
+  to {
+    transform: translate(0, 2px);
+  }
+}
+
 /* Sticker beside the hero greeting: a one-line-tall inline box, so the heading's
    line height and the gaps around it stay exactly as they are. */
 .hero-sticker {
@@ -1209,7 +1355,9 @@ body {
     opacity: 1;
     animation: none;
   }
-  .cta__live {
+  .cta__live,
+  .pixel > svg,
+  .pixel [class*="px-"] {
     animation: none;
   }
   .entry[open] .entry__more,

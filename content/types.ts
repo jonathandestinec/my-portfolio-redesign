@@ -14,7 +14,14 @@ export type Site = {
   githubUsername: string
   socials: { github: string; linkedin: string; x: string }
   /** Hero statements are built from the projects list (lib/content heroStatements). */
-  hero: { lead: string; intro: string; status: string[] }
+  hero: {
+    lead: string
+    intro: string
+    /** Status lines under the buttons (contact page). */
+    status: string[]
+    /** One line under the pixel scene on the home page: open to work, place, remote. */
+    caption: string[]
+  }
 }
 
 export type Chapter = {

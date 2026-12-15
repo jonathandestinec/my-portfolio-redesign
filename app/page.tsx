@@ -5,6 +5,7 @@ import { PostRows } from "@/components/blog/PostRow";
 import { Cta } from "@/components/cta/Actions";
 import { ContribGrid } from "@/components/github/ContribGrid";
 import { HeroSticker } from "@/components/hero/HeroSticker";
+import { PixelHeader } from "@/components/hero/PixelHeader";
 import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { StackGrid } from "@/components/stack/StackGrid";
@@ -22,6 +23,7 @@ export default async function Home() {
   return (
     <SiteShell current="/">
       <Intro narrow>
+        <PixelHeader status={site.hero.caption} />
         <Lead
           title={
             <>
@@ -31,7 +33,7 @@ export default async function Home() {
           }
           statements={heroStatements()}
         >
-          <Cta notes={site.hero.status} />
+          <Cta />
         </Lead>
       </Intro>
 

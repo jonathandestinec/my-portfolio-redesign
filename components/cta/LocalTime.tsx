@@ -16,15 +16,17 @@ function nowInNigeria() {
 }
 
 /**
- * ", 5:25 pm there now": my local time, shown only in the browser so the
- * server-rendered (and cached) page never carries a stale time.
+ * ", 5:25 pm there now" (or just ", 5:25 pm" when short): my local time, shown
+ * only in the browser so the server-rendered (and cached) page never carries a
+ * stale time.
  */
-export function LocalTime() {
+export function LocalTime({ short = false }: { short?: boolean }) {
   const time = useSyncExternalStore<string | null>(subscribe, nowInNigeria, () => null);
   if (!time) return null;
   return (
     <>
-      , <time>{time}</time> there now
+      , <time>{time}</time>
+      {short ? null : " there now"}
     </>
   );
 }

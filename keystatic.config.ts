@@ -79,7 +79,12 @@ export default config({
           {
             lead: text("Greeting", "The first, bold line, e.g. Hi, I’m Destine."),
             intro: paragraph("Intro line"),
-            status: list("Status lines", "Line", "Small grey lines under the buttons."),
+            status: list("Status lines", "Line", "Small grey lines under the buttons (contact page)."),
+            caption: list(
+              "Line under the pixel scene",
+              "Part",
+              "Home page, in this order: open to work, place (my local time follows it), remote.",
+            ),
           },
           {
             label: "Hero",

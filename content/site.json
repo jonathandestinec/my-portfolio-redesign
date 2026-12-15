@@ -2,7 +2,7 @@
   "firstName": "destine",
   "lastName": "jonathan",
   "role": "FullStack Developer & Automation Engineer",
-  "email": "jonathandestinec@gmail.com",
+  "email": "hello@destine.dev",
   "calendarUrl": "https://cal.com/destine-jonathan-cvcewa/15min",
   "githubUsername": "jonathandestinec",
   "socials": {
@@ -16,6 +16,7 @@
     "status": [
       "Open to fullstack roles.",
       "Based in Nigeria · remote friendly."
-    ]
+    ],
+    "caption": ["Open to fullstack roles", "Nigeria", "Remote friendly"]
   }
 }
