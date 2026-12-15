@@ -883,23 +883,22 @@ body {
   padding: 0;
 }
 
+/* The small "→" links: the blue of "See all my work", dotted the same way. */
 .text-link {
-  color: var(--ink-muted);
-  text-decoration: underline var(--line-strong);
-  text-underline-offset: 3px;
+  color: var(--accent);
+  text-decoration: underline 0.1em dotted color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 0.2em;
   white-space: nowrap;
   transition:
     color 0.12s,
     text-decoration-color 0.12s;
 }
 .text-link:active {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--accent);
 }
 @media (hover: hover) {
   .text-link:hover {
-    color: var(--ink);
-    text-decoration-color: var(--ink);
+    text-decoration-color: var(--accent);
   }
 }
 
@@ -1418,6 +1417,10 @@ body {
 }
 .footer {
   padding: var(--space-80) 0 var(--space-80);
+}
+/* The hero's scene again, closing the page; the dog sits in the gap below it. */
+.pixel--footer {
+  margin-bottom: var(--space-48);
 }
 .footer__legal {
   position: relative;

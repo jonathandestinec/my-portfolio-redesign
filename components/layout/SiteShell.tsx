@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Actions } from "@/components/cta/Actions";
 import { FooterSticker } from "@/components/hero/HeroSticker";
+import { PixelScene } from "@/components/hero/PixelScene";
 import { Reveal } from "@/components/motion/Reveal";
 import { DotCursor } from "./DotCursor";
 import { MobileNav } from "./MobileNav";
@@ -34,6 +35,7 @@ export function SiteShell({
         ) : null}
       </main>
       <footer className="col footer" data-reveal>
+        <PixelScene className="pixel--footer" decorative />
         <div className="footer__legal">
           <FooterSticker />
           <span>

@@ -8,7 +8,7 @@ import { WorkCarousel } from "@/components/work/WorkCarousel";
 import { playground } from "@/content/playground";
 import { projects } from "@/content/projects";
 import type { PlaygroundItem } from "@/content/types";
-import { groupPlayground, homeSlides } from "@/lib/content";
+import { groupPlayground, homeSlides, worksStatements } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Works",
@@ -61,10 +61,7 @@ export default function WorksPage() {
       <Intro narrow>
         <Lead
           title="Works."
-          statements={[
-            ["Two products I built end to end, and the smaller things around them."],
-            ["Drag through the screens, or open the case study."],
-          ]}
+          statements={worksStatements()}
         />
       </Intro>
 
