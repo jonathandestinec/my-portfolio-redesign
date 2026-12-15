@@ -31,11 +31,11 @@ test('résumé links to the live site, not the old placeholder domain', () => {
   }
 })
 
-test('NEXT_PUBLIC_SITE_URL overrides the default, without a trailing slash', () => {
+test('résumé keeps destine.dev even when the environment names another address', () => {
   const before = process.env.NEXT_PUBLIC_SITE_URL
-  process.env.NEXT_PUBLIC_SITE_URL = 'https://example.org/'
+  process.env.NEXT_PUBLIC_SITE_URL = 'https://destinejc.vercel.app'
   try {
-    expect(resumeData().siteUrl).toBe('https://example.org')
+    expect(resumeData().siteUrl).toBe('https://www.destine.dev')
   } finally {
     if (before === undefined) delete process.env.NEXT_PUBLIC_SITE_URL
     else process.env.NEXT_PUBLIC_SITE_URL = before
