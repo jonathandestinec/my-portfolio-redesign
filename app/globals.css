@@ -340,78 +340,6 @@ body {
   }
 }
 
-/* ---------- Cursor (mouse only) ---------- */
-
-/* A blue dot in place of the arrow. Off on touch screens, where the class is
-   never added; text fields keep their normal cursor. */
-.cursor {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-.dot-cursor .cursor {
-  display: block;
-}
-.dot-cursor body,
-.dot-cursor body *:not(input, textarea, select, [contenteditable]) {
-  cursor: none !important;
-}
-.cursor__shape {
-  --squeeze: 1;
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  transform: translate(-50%, -50%) scale(var(--squeeze));
-  transition:
-    width 0.18s ease,
-    height 0.18s ease,
-    padding 0.18s ease,
-    background-color 0.18s ease,
-    box-shadow 0.18s ease,
-    opacity 0.18s ease,
-    transform 0.1s ease;
-}
-.cursor[data-shown="false"] .cursor__shape,
-.cursor[data-state="hidden"] .cursor__shape {
-  opacity: 0;
-}
-.cursor[data-state="ring"] .cursor__shape {
-  width: 36px;
-  height: 36px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-.cursor[data-state="project"] .cursor__shape {
-  width: auto;
-  height: 32px;
-  padding: 0 var(--space-12);
-  background: var(--pill);
-}
-.cursor[data-down="true"] .cursor__shape {
-  --squeeze: 0.8;
-}
-.cursor__label {
-  display: none;
-  color: var(--pill-ink);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-}
-.cursor[data-state="project"] .cursor__label {
-  display: inline;
-}
-
 /* ---------- Pixel header (home) ---------- */
 
 /* A 150 x 30 pixel scene that follows the visitor's time of day, season and
@@ -469,6 +397,45 @@ body {
 .pixel-tile__open:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+/* "Step inside": a small pill that rides on the mouse over the scene, in place
+   of the pointer, and sits in the middle when the scene has keyboard focus. */
+.pixel-tile__hint {
+  position: absolute;
+  top: var(--hint-y, 50%);
+  left: var(--hint-x, 50%);
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--pill);
+  color: var(--pill-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pixel-tile__open:hover {
+    cursor: none;
+  }
+  .pixel-tile__open:hover .pixel-tile__hint {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.pixel-tile__open:focus-visible .pixel-tile__hint {
+  --hint-x: 50%;
+  --hint-y: 50%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 .pixel-tile[data-open] .pixel {
   visibility: hidden;
@@ -1715,7 +1682,7 @@ body {
     animation: none;
   }
   .lead__peek,
-  .cursor__shape {
+  .pixel-tile__hint {
     transition: none;
   }
   .entry[open] .entry__more,

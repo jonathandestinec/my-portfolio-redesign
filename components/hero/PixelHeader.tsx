@@ -28,11 +28,20 @@ export function PixelHeader({ status, saver }: { status: string[]; saver: Site["
             ref={trigger}
             type="button"
             className="pixel-tile__open"
-            data-cursor="project"
-            data-cursor-label="Step inside"
             aria-label="Open the pixel scene full screen"
             onClick={() => setOpen(true)}
-          />
+            onPointerMove={(e) => {
+              if (e.pointerType !== "mouse") return;
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--hint-x", `${e.clientX - r.left}px`);
+              e.currentTarget.style.setProperty("--hint-y", `${e.clientY - r.top}px`);
+            }}
+          >
+            {/* Follows the mouse over the scene, so people know it opens. */}
+            <span className="pixel-tile__hint" aria-hidden="true">
+              Step inside
+            </span>
+          </button>
         ) : null}
       </div>
       {open && key ? (
