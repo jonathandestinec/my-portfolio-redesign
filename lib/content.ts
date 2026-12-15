@@ -55,21 +55,6 @@ export function heroStatements(): RichText[] {
   ]
 }
 
-/** Works page intro: the same two products as the home page, in the same colours, with their peeks. */
-export function worksStatements(): RichText[] {
-  const [a, b] = projects.slice(0, 2)
-  const link = (p: (typeof projects)[number], i: number): RichText[number] => ({
-    text: p.name,
-    href: `/work/${p.slug}`,
-    tone: PROJECT_TONES[i],
-    preview: p.cover,
-  })
-  return [
-    ['Two products I built end to end, ', link(a, 0), ' and ', link(b, 1), ', and the smaller things around them.'],
-    ['Drag through the screens, or open the case study.'],
-  ]
-}
-
 export { filterStack } from '@/content/stack'
 
 export function rangeLabel(start: string, end: string): string {

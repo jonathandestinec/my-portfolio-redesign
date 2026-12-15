@@ -662,12 +662,10 @@ body {
   border-radius: 50%;
   background: var(--line-strong);
 }
+/* Outside the hero the site keeps to one accent: Live gets it, the rest stay grey. */
 .state--live .state__dot {
-  background: #16a34a;
-  box-shadow: 0 0 0 3px #16a34a26;
-}
-.state--progress .state__dot {
   background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 /* Sticker beside the hero greeting: a one-line-tall inline box, so the heading's
@@ -883,22 +881,23 @@ body {
   padding: 0;
 }
 
-/* The small "→" links: the blue of "See all my work", dotted the same way. */
 .text-link {
-  color: var(--accent);
-  text-decoration: underline 0.1em dotted color-mix(in srgb, var(--accent) 45%, transparent);
-  text-underline-offset: 0.2em;
+  color: var(--ink-muted);
+  text-decoration: underline var(--line-strong);
+  text-underline-offset: 3px;
   white-space: nowrap;
   transition:
     color 0.12s,
     text-decoration-color 0.12s;
 }
 .text-link:active {
-  text-decoration-color: var(--accent);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 @media (hover: hover) {
   .text-link:hover {
-    text-decoration-color: var(--accent);
+    color: var(--ink);
+    text-decoration-color: var(--ink);
   }
 }
 

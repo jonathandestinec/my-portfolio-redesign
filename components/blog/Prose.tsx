@@ -7,7 +7,7 @@ const cls = [
   "[&_p]:my-[24px] [&_p]:text-pretty",
   "[&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-[15px] [&_h2]:font-medium [&_h2]:text-ink",
   "[&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-[15px] [&_h3]:font-medium [&_h3]:text-ink-muted",
-  "[&_a]:text-accent [&_a]:underline [&_a]:decoration-dotted [&_a]:decoration-accent/45 [&_a]:underline-offset-[0.2em] [&_a:hover]:decoration-accent",
+  "[&_a]:text-ink [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-[0.2em]",
   "[&_strong]:font-medium [&_strong]:text-ink",
   "[&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1.5",
   "[&_blockquote]:my-6 [&_blockquote]:border-l [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:text-ink-faint",
