@@ -32,7 +32,7 @@ export function StackGrid({ items }: { items: StackItem[] }) {
 
   return (
     <div>
-      <div className="mb-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="[@media(hover:none)]:hidden">
           <span className="inline-block -rotate-[4deg] font-hand text-[18px] leading-none text-ink-muted">
             ( hover to play )
@@ -78,7 +78,7 @@ export function StackGrid({ items }: { items: StackItem[] }) {
         tabIndex={0}
         layout={!reduce}
       >
-        <ul className="flex flex-wrap gap-1.5">
+        <ul className="flex flex-wrap gap-2">
           <AnimatePresence initial={false} mode="popLayout">
             {visible.map((s) => (
               <motion.li
@@ -93,7 +93,7 @@ export function StackGrid({ items }: { items: StackItem[] }) {
                 }
                 transition={{ duration: reduce ? 0 : 0.2 }}
                 whileHover={reduce ? undefined : { rotate: [0, -4, 4, 0] }}
-                className="flex h-8 items-center gap-2 rounded-lg border border-line px-2.5 text-[14px] text-ink-muted"
+                className="flex h-8 items-center gap-2 rounded-lg border border-line px-3 text-[14px] text-ink-muted"
               >
                 <StackIcon slug={s.icon} />
                 {s.name}

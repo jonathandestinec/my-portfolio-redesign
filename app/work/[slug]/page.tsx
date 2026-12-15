@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </Intro>
 
-        <div className="col flex flex-col gap-8 pt-7">
+        <div className="col flex flex-col gap-8 pt-8">
           <div className="story">
             {project.story.map((p) => (
               <p key={p}>{p}</p>
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
       ))}
 
       {next ? (
-        <p className="col pt-16" data-reveal>
+        <p className="col pt-20" data-reveal>
           <a href={`/work/${next.slug}`} className="text-link">
             Next project: {next.name} →
           </a>
