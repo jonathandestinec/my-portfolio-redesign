@@ -486,6 +486,93 @@ body {
   }
 }
 
+/* Each hero link has its own colour; hovering a project shows a peek of it. */
+.lead__link--violet {
+  --tone: #6d28d9;
+}
+.lead__link--green {
+  --tone: #166534;
+}
+.lead__link--blue {
+  --tone: var(--accent);
+}
+.lead__link--teal {
+  --tone: #0f766e;
+}
+.lead__link--pink {
+  --tone: #be185d;
+}
+[data-theme="dark"] .lead__link--violet {
+  --tone: #a78bfa;
+}
+[data-theme="dark"] .lead__link--green {
+  --tone: #4ade80;
+}
+[data-theme="dark"] .lead__link--teal {
+  --tone: #5eead4;
+}
+[data-theme="dark"] .lead__link--pink {
+  --tone: #f9a8d4;
+}
+.lead__link[class*="lead__link--"] {
+  position: relative;
+  color: var(--tone);
+  text-decoration-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  transition:
+    color 0.12s,
+    opacity 0.2s,
+    text-decoration-color 0.12s;
+}
+.lead__link[class*="lead__link--"]:active {
+  color: var(--tone);
+  text-decoration-color: var(--tone);
+}
+.lead__peek {
+  position: absolute;
+  bottom: calc(100% + var(--space-12));
+  left: 50%;
+  z-index: 5;
+  width: 208px;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  box-shadow: 0 12px 32px -12px #17161440;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, var(--space-8)) scale(0.96);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.lead__peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: calc(var(--radius-m) - var(--space-4));
+}
+@media (hover: hover) {
+  .lead__link[class*="lead__link--"]:hover {
+    color: var(--tone);
+    text-decoration-color: var(--tone);
+  }
+  .lead__link:hover > .lead__peek,
+  .lead__link:focus-visible > .lead__peek {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  .lead:has(.lead__link:hover) .lead__link:not(:hover) {
+    opacity: 0.35;
+  }
+}
+@media (hover: none) {
+  .lead__peek {
+    display: none;
+  }
+}
+
 /* Sticker beside the hero greeting: a one-line-tall inline box, so the heading's
    line height and the gaps around it stay exactly as they are. */
 .hero-sticker {
@@ -1356,6 +1443,7 @@ body {
     animation: none;
   }
   .cta__live,
+  .lead__peek,
   .pixel > svg,
   .pixel [class*="px-"] {
     animation: none;

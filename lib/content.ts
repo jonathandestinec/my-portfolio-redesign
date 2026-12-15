@@ -2,6 +2,7 @@ import { projects } from '@/content/projects'
 import { site } from '@/content/site'
 import type {
   Img,
+  LinkTone,
   PlaygroundItem,
   Project,
   RichText,
@@ -34,18 +35,23 @@ export function homeSlides(): CarouselSlide[] {
  * without rewriting copy: the two newest are named and linked, and the last
  * line (with the hand note) points at everything else.
  */
+const PROJECT_TONES: LinkTone[] = ['violet', 'green', 'teal', 'pink']
+
 export function heroStatements(): RichText[] {
   const named = projects.slice(0, 2)
   const lately: RichText = ['Lately: ']
   named.forEach((p, i) => {
     if (i > 0) lately.push(', and ')
-    lately.push({ text: p.name, href: `/work/${p.slug}` }, `, ${p.blurb}`)
+    lately.push(
+      { text: p.name, href: `/work/${p.slug}`, tone: PROJECT_TONES[i % PROJECT_TONES.length], preview: p.cover },
+      `, ${p.blurb}`,
+    )
   })
   lately.push('.')
   return [
     [site.hero.intro],
     lately,
-    ['More on the way. ', { text: 'See all my work', href: '/works', note: 'my favourite bits :)' }],
+    ['More on the way. ', { text: 'See all my work', href: '/works', note: 'my favourite bits :)', tone: 'blue' }],
   ]
 }
 

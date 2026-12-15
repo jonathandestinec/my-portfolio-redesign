@@ -1,7 +1,12 @@
 export type Img = { src: string; alt: string; width?: number; height?: number }
 
-/** A link inside display text; `note` hangs a handwritten note (e.g. "my favourite bits :)") under it. */
-export type RichLink = { text: string; href: string; note?: string }
+/**
+ * A link inside display text; `note` hangs a handwritten note (e.g. "my favourite bits :)") under it,
+ * `tone` gives it its own colour and `preview` pops up a picture when hovered.
+ */
+export type RichLink = { text: string; href: string; note?: string; tone?: LinkTone; preview?: Img }
+
+export type LinkTone = 'violet' | 'green' | 'blue' | 'teal' | 'pink'
 
 export type RichText = Array<string | RichLink>
 
