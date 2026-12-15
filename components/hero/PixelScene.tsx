@@ -31,13 +31,19 @@ function currentKey(): string {
  *
  * `decorative` hides it from screen readers where it repeats (the footer).
  */
+/** "time|season|holiday" for this visitor, or null until the browser has it. */
+export function useSceneKey(): string | null {
+  return useSyncExternalStore<string | null>(subscribe, currentKey, () => null);
+}
+
+export function parseKey(key: string): SceneKey {
+  const [time, season, holiday] = key.split("|") as [SceneKey["time"], SceneKey["season"], SceneKey["holiday"]];
+  return { time, season, holiday };
+}
+
 export function PixelScene({ className, decorative = false }: { className?: string; decorative?: boolean }) {
-  const key = useSyncExternalStore<string | null>(subscribe, currentKey, () => null);
-  const scene = useMemo(() => {
-    if (!key) return null;
-    const [time, season, holiday] = key.split("|") as [SceneKey["time"], SceneKey["season"], SceneKey["holiday"]];
-    return buildScene({ time, season, holiday });
-  }, [key]);
+  const key = useSceneKey();
+  const scene = useMemo(() => (key ? buildScene(parseKey(key)) : null), [key]);
 
   return (
     <div className={className ? `pixel ${className}` : "pixel"} data-scene={key ?? undefined} aria-hidden={decorative || undefined}>

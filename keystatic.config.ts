@@ -92,6 +92,17 @@ export default config({
               "The “Lately: …” line is built from the first two projects (by their Order) and their one-line blurbs.",
           },
         ),
+        saver: fields.object(
+          {
+            place: text("Where I am", "Shown under my clock, e.g. Nigeria."),
+            timeZone: text("My time zone", "Like Africa/Lagos or Europe/London."),
+            spotifyShow: text("Spotify show id", "The part after open.spotify.com/show/ in the show's link."),
+          },
+          {
+            label: "Full-screen scene",
+            description: "Opens when someone taps the pixel scene: their time, my time and a Spotify player.",
+          },
+        ),
       },
     }),
 

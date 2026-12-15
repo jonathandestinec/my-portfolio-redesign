@@ -14,6 +14,7 @@ const PROJECT = ".slide__link, [data-cursor='project']";
  */
 export function DotCursor() {
   const ref = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -42,11 +43,15 @@ export function DotCursor() {
         el.dataset.shown = "true";
       }
       const t = e.target instanceof Element ? e.target : null;
+      const project = t?.closest(PROJECT);
+      if (project && labelRef.current) {
+        labelRef.current.textContent = project.getAttribute("data-cursor-label") ?? "View project ↗";
+      }
       el.dataset.state = !t
         ? "dot"
         : t.closest(TYPEABLE)
           ? "hidden"
-          : t.closest(PROJECT)
+          : project
             ? "project"
             : t.closest(PRESSABLE)
               ? "ring"
@@ -82,7 +87,9 @@ export function DotCursor() {
   return (
     <div ref={ref} className="cursor" data-state="dot" data-shown="false" aria-hidden="true">
       <span className="cursor__shape">
-        <span className="cursor__label">View project ↗</span>
+        <span ref={labelRef} className="cursor__label">
+          View project ↗
+        </span>
       </span>
     </div>
   );

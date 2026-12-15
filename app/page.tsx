@@ -23,7 +23,7 @@ export default async function Home() {
   return (
     <SiteShell current="/">
       <Intro narrow>
-        <PixelHeader status={site.hero.caption} />
+        <PixelHeader status={site.hero.caption} saver={site.saver} />
         <Lead
           title={
             <>

@@ -27,6 +27,14 @@ export type Site = {
     /** One line under the pixel scene on the home page: open to work, place, remote. */
     caption: string[]
   }
+  /** The full-screen pixel scene: where I am now, and the Spotify show it plays. */
+  saver: {
+    place: string
+    /** IANA time zone for my clock, e.g. Africa/Lagos. */
+    timeZone: string
+    /** Spotify show id, the part after open.spotify.com/show/. */
+    spotifyShow: string
+  }
 }
 
 export type Chapter = {

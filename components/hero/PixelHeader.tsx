@@ -1,14 +1,50 @@
 "use client";
 
+import { useCallback, useRef, useState } from "react";
 import { LocalTime } from "@/components/cta/LocalTime";
-import { PixelScene } from "./PixelScene";
+import type { Site } from "@/content/types";
+import { PixelScene, useSceneKey } from "./PixelScene";
+import { SceneSaver } from "./SceneSaver";
 
 /** The pixel scene at the top of the home page, with a one-line status under it. */
-export function PixelHeader({ status }: { status: string[] }) {
+export function PixelHeader({ status, saver }: { status: string[]; saver: Site["saver"] }) {
   const [place, remote] = status;
+  const key = useSceneKey();
+  const [open, setOpen] = useState(false);
+  const tile = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const origin = useCallback(() => tile.current?.querySelector(".pixel")?.getBoundingClientRect() ?? null, []);
+  const closed = useCallback(() => {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }, []);
+
   return (
     <div className="pixel-head">
-      <PixelScene />
+      <div ref={tile} className="pixel-tile" data-open={open || undefined}>
+        <PixelScene />
+        {key ? (
+          <button
+            ref={trigger}
+            type="button"
+            className="pixel-tile__open"
+            data-cursor="project"
+            data-cursor-label="Step inside"
+            aria-label="Open the pixel scene full screen"
+            onClick={() => setOpen(true)}
+          />
+        ) : null}
+      </div>
+      {open && key ? (
+        <SceneSaver
+          sceneKey={key}
+          origin={origin}
+          place={saver.place}
+          timeZone={saver.timeZone}
+          spotifyShow={saver.spotifyShow}
+          onClosed={closed}
+        />
+      ) : null}
       <p className="pixel-head__status">
         {place ? (
           <span className="pixel-head__item">
