@@ -20,6 +20,8 @@ const EASE = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
 const WHEEL_STEP = 30;
 /** A pause this long (ms) between wheel events starts a new gesture. */
 const WHEEL_GESTURE_GAP = 180;
+/** Least time (ms) between two slide moves from the wheel, about one slide's glide. */
+const WHEEL_COOLDOWN = 350;
 
 /**
  * Works strip, after the reference: a fixed blue frame and label sit in the
@@ -72,30 +74,46 @@ export function WorkCarousel({
   }, []);
 
   // Desktop scrolling: a horizontal trackpad swipe (or Shift + mouse wheel) moves
-  // one slide per gesture. Plain vertical wheel keeps scrolling the page.
+  // one slide per push, and keeps going while you keep swiping. Plain vertical
+  // wheel keeps scrolling the page.
+  //
+  // Trackpads keep sending fading "momentum" events after the fingers lift.
+  // Those must not move more slides, but a new swipe made while they are still
+  // arriving must. So after a move we wait for a short cooldown, then take the
+  // next event that is not fading (as strong or stronger than the one before) as
+  // a new push. A pause or a change of direction always starts a new push.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const w = { acc: 0, last: -Infinity, moved: false };
+    const w = { acc: 0, last: -Infinity, prev: 0, dir: 0, locked: false, movedAt: -Infinity };
     const onWheel = (e: WheelEvent) => {
       const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const delta = horizontal ? e.deltaX : e.shiftKey ? e.deltaY : 0;
-      if (!delta) return;
+      const raw = horizontal ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (!raw) return;
       e.preventDefault();
+      // Firefox can report lines or pages instead of pixels.
+      const delta = raw * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+      const mag = Math.abs(delta);
+      const dir = Math.sign(delta);
       const quiet = e.timeStamp - w.last > WHEEL_GESTURE_GAP;
-      w.last = e.timeStamp;
-      if (quiet) {
+      const turned = dir !== w.dir;
+      const settled = e.timeStamp - w.movedAt > WHEEL_COOLDOWN;
+      const pushing = mag > w.prev || (mag === w.prev && mag >= 40);
+      if (quiet || turned || (w.locked && settled && pushing)) {
+        w.locked = false;
         w.acc = 0;
-        w.moved = false;
       }
-      // One move per gesture: trackpad momentum keeps firing after the first step.
-      if (w.moved) return;
+      w.last = e.timeStamp;
+      w.prev = mag;
+      w.dir = dir;
+      if (w.locked) return;
       w.acc += delta;
       if (Math.abs(w.acc) >= WHEEL_STEP) {
         // Read the direction now: the updater runs later, after acc is reset.
-        const dir = Math.sign(w.acc);
-        setIndex((i) => clamp(i + dir));
-        w.moved = true;
+        const by = Math.sign(w.acc);
+        setIndex((i) => clamp(i + by));
+        w.locked = true;
+        w.movedAt = e.timeStamp;
         w.acc = 0;
       }
     };
