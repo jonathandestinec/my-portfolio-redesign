@@ -28,8 +28,6 @@ export function PixelHeader({ status, saver }: { status: string[]; saver: Site["
             ref={trigger}
             type="button"
             className="pixel-tile__open"
-            data-cursor="project"
-            data-cursor-label="Step inside"
             aria-label="Open the pixel scene full screen"
             onClick={() => setOpen(true)}
           />
