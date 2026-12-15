@@ -463,14 +463,13 @@ body {
   line-height: 20px;
 }
 .pixel-head__item {
-  display: inline-flex;
-  align-items: center;
   white-space: nowrap;
 }
 .pixel-head__icon {
   width: 14px;
   height: 14px;
   margin-right: var(--space-8);
+  vertical-align: -2px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.3;
