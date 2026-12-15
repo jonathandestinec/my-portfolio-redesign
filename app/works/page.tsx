@@ -20,12 +20,12 @@ function ItemList({ items, code }: { items: PlaygroundItem[]; code?: boolean }) 
     <ul className="list">
       {items.map((i) => (
         <li key={i.name} className="list__item">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <span>
-              <span className="medium">{i.name}</span>{" "}
-              <span className="muted">· {i.role}</span>
+          <div className="item-head">
+            <span className="item-head__title">
+              <span className="medium">{i.name}</span>
+              <span className="muted">{i.role}</span>
             </span>
-            <span className="actions !gap-x-4">
+            <span className="item-head__links">
               {i.url ? (
                 <a href={i.url} target="_blank" rel="noreferrer" className="text-link">
                   Visit ↗
