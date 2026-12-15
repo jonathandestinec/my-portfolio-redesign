@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { featured, waitForHydration } from "./helpers";
 
 // Order comes from the admin panel; the first two slides are what these tests move between.
-const [FIRST, SECOND] = featured();
+const [FIRST, SECOND, THIRD] = featured();
 
 const region = (page: Page) => page.getByRole("region", { name: "Selected work" });
 const label = (page: Page) => page.locator(".frame__label");
@@ -79,8 +79,8 @@ test("a horizontal trackpad swipe moves one slide; vertical wheel scrolls the pa
   await ready(page);
   const f = (await page.locator(".frame").boundingBox())!;
   await page.mouse.move(f.x + f.width / 2, f.y + f.height / 2);
-  // A long swipe with momentum still moves exactly one slide.
-  for (let i = 0; i < 12; i++) await page.mouse.wheel(40, 0);
+  // A swipe followed by its fading momentum moves exactly one slide.
+  for (const d of [40, 40, 36, 30, 24, 18, 12, 8, 5, 3, 2, 1]) await page.mouse.wheel(d, 0);
   await expect(label(page)).toHaveText(SECOND.name);
   await page.waitForTimeout(300);
   for (let i = 0; i < 6; i++) await page.mouse.wheel(-40, 0);
@@ -89,6 +89,22 @@ test("a horizontal trackpad swipe moves one slide; vertical wheel scrolls the pa
   await page.mouse.wheel(0, 300);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y0);
   await expect(label(page)).toHaveText(FIRST.name);
+});
+
+test("a second swipe during the first one's momentum moves another slide", async ({ page, isMobile }) => {
+  test.skip(isMobile, "wheel gestures are a desktop input");
+  await ready(page);
+  const f = (await page.locator(".frame").boundingBox())!;
+  await page.mouse.move(f.x + f.width / 2, f.y + f.height / 2);
+  for (const d of [20, 40]) await page.mouse.wheel(d, 0);
+  await expect(label(page)).toHaveText(SECOND.name);
+  // Momentum keeps arriving with no pause, then a new swipe builds up.
+  for (const d of [34, 28, 22, 16, 12]) {
+    await page.waitForTimeout(80);
+    await page.mouse.wheel(d, 0);
+  }
+  for (const d of [20, 40]) await page.mouse.wheel(d, 0);
+  await expect(label(page)).toHaveText(THIRD.name);
 });
 
 test("there are no carousel buttons", async ({ page }) => {
