@@ -88,7 +88,7 @@ export default function WorksPage() {
               <div className="card__body">
                 <div className="flex flex-col gap-0.5">
                   <h3 className="m-0 font-[inherit] text-[15px] font-medium">
-                    {p.name} <span className="muted font-normal">· {p.context}</span>
+                    {p.name}{" "}
                     <ProjectState status={p.status} live={Boolean(p.links.live)} />
                   </h3>
                   <p className="muted">{p.role} · {p.year}</p>
