@@ -398,6 +398,45 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* "Step inside": a small pill that rides on the mouse over the scene, in place
+   of the pointer, and sits in the middle when the scene has keyboard focus. */
+.pixel-tile__hint {
+  position: absolute;
+  top: var(--hint-y, 50%);
+  left: var(--hint-x, 50%);
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--pill);
+  color: var(--pill-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pixel-tile__open:hover {
+    cursor: none;
+  }
+  .pixel-tile__open:hover .pixel-tile__hint {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.pixel-tile__open:focus-visible .pixel-tile__hint {
+  --hint-x: 50%;
+  --hint-y: 50%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
 .pixel-tile[data-open] .pixel {
   visibility: hidden;
 }
@@ -1642,7 +1681,8 @@ body {
   .pixel [class*="px-"] {
     animation: none;
   }
-  .lead__peek {
+  .lead__peek,
+  .pixel-tile__hint {
     transition: none;
   }
   .entry[open] .entry__more,
