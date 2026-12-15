@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { projects } from '@/content/projects'
 import { getAllPosts } from '@/lib/posts'
-import { siteUrl } from '@/lib/site-url'
+import { CANONICAL_URL } from '@/lib/site-url'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = siteUrl()
+  const base = CANONICAL_URL
   const posts = await getAllPosts()
   return [
     { url: `${base}/` },

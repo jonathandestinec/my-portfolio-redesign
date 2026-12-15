@@ -3,7 +3,7 @@ import { Caveat, Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/googl
 import { NavVisibilityProvider } from "@/components/layout/nav-visibility";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
-import { siteUrl } from "@/lib/site-url";
+import { CANONICAL_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const display = Funnel_Display({
@@ -16,10 +16,10 @@ const hand = Caveat({ variable: "--font-hand-src", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono-src", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
+  metadataBase: new URL(CANONICAL_URL),
   applicationName: SITE_NAME,
   description: SITE_DESCRIPTION,
-  authors: [{ name: "Destine Jonathan", url: siteUrl() }],
+  authors: [{ name: "Destine Jonathan", url: CANONICAL_URL }],
   creator: "Destine Jonathan",
   keywords: [
     "Destine",

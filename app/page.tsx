@@ -18,13 +18,13 @@ import { heroStatements, homeSlides } from "@/lib/content";
 import { getContributions } from "@/lib/github-cached";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_DESCRIPTION, pageMeta } from "@/lib/seo";
-import { siteUrl } from "@/lib/site-url";
+import { CANONICAL_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
 
 /** Tells search engines who the site belongs to (schema.org Person and WebSite). */
 function personJsonLd() {
-  const url = siteUrl();
+  const url = CANONICAL_URL;
   return {
     "@context": "https://schema.org",
     "@graph": [
