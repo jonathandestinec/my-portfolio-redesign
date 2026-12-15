@@ -79,12 +79,28 @@ export default config({
           {
             lead: text("Greeting", "The first, bold line, e.g. Hi, I’m Destine."),
             intro: paragraph("Intro line"),
-            status: list("Status lines", "Line", "Small grey lines under the buttons."),
+            status: list("Status lines", "Line", "Small grey lines under the buttons (contact page)."),
+            caption: list(
+              "Line under the pixel scene",
+              "Part",
+              "Home page, in this order: place (my local time follows it), remote.",
+            ),
           },
           {
             label: "Hero",
             description:
               "The “Lately: …” line is built from the first two projects (by their Order) and their one-line blurbs.",
+          },
+        ),
+        saver: fields.object(
+          {
+            place: text("Where I am", "Shown under my clock, e.g. Nigeria."),
+            timeZone: text("My time zone", "Like Africa/Lagos or Europe/London."),
+            spotifyShow: text("Spotify show id", "The part after open.spotify.com/show/ in the show's link."),
+          },
+          {
+            label: "Full-screen scene",
+            description: "Opens when someone taps the pixel scene: their time, my time and a Spotify player.",
           },
         ),
       },

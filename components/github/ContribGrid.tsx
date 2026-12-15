@@ -63,7 +63,7 @@ export function ContribGrid({ cal }: { cal: Calendar }) {
           {n} contributions in the last year
           {cal.isSample ? <span className="text-ink-faint"> · sample data</span> : null}
         </span>
-        <span className="flex items-center gap-1.5 text-ink-faint" aria-hidden>
+        <span className="flex items-center gap-2 text-ink-faint" aria-hidden>
           Less
           {[0, 1, 2, 3, 4].map((l) => (
             <span

@@ -20,20 +20,21 @@ function ItemList({ items, code }: { items: PlaygroundItem[]; code?: boolean }) 
     <ul className="list">
       {items.map((i) => (
         <li key={i.name} className="list__item">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <span>
-              <span className="medium">{i.name}</span>{" "}
-              <span className="muted">· {i.role}</span>
+          <div className="item-head">
+            <span className="item-head__title">
+              <span className="medium">{i.name}</span>
+              <span className="muted">{i.role}</span>
             </span>
-            <span className="actions !gap-x-4">
-              {i.url ? (
-                <a href={i.url} target="_blank" rel="noreferrer" className="text-link">
-                  Visit ↗
-                </a>
-              ) : null}
+            <span className="item-head__links">
+              {/* Code first, so Visit always sits at the same right edge. */}
               {code && i.repo ? (
                 <a href={i.repo} target="_blank" rel="noreferrer" className="text-link">
                   Code ↗
+                </a>
+              ) : null}
+              {i.url ? (
+                <a href={i.url} target="_blank" rel="noreferrer" className="text-link">
+                  Visit ↗
                 </a>
               ) : null}
             </span>
@@ -88,7 +89,8 @@ export default function WorksPage() {
               <div className="card__body">
                 <div className="flex flex-col gap-0.5">
                   <h3 className="m-0 font-[inherit] text-[15px] font-medium">
-                    {p.name} <span className="muted font-normal">· {p.context}</span>
+                    {p.name}{" "}
+                    <ProjectState status={p.status} live={Boolean(p.links.live)} />
                   </h3>
                   <p className="muted">{p.role} · {p.year}</p>
                 </div>
@@ -134,5 +136,17 @@ export default function WorksPage() {
         <ItemList items={g.experiment} code />
       </Section>
     </SiteShell>
+  );
+}
+
+/** "Live", "In progress" or "Shipped", with a small dot, beside a project's name. */
+function ProjectState({ status, live }: { status: "in-progress" | "shipped"; live: boolean }) {
+  const state = status === "in-progress" ? "progress" : live ? "live" : "shipped";
+  const label = state === "progress" ? "In progress" : state === "live" ? "Live" : "Shipped";
+  return (
+    <span className={`state state--${state}`}>
+      <span className="state__dot" aria-hidden="true" />
+      {label}
+    </span>
   );
 }

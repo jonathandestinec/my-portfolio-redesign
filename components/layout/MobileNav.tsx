@@ -122,7 +122,7 @@ export function MobileNav({ current, back }: Pick<ShellNav, "current" | "back">)
                 Close
               </button>
             </div>
-            <div className="col flex flex-col gap-10 pb-12 pt-10">
+            <div className="col flex flex-col gap-12 pb-12 pt-12">
               <ul className="sheet__links">
                 {back ? (
                   <li>

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     "/**": ["./content/**/*"],
     // Fonts for the proposal PDFs (Noto Sans covers ₦).
     "/api/**": ["./lib/proposals/fonts/*"],
+    // The résumé PDF is set in the site's own fonts.
+    "/resume.pdf": ["./lib/resume/fonts/*"],
   },
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   turbopack: {

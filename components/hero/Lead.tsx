@@ -20,12 +20,29 @@ export function Note({ text }: { text: string }) {
   );
 }
 
+/** A small picture of the page a link goes to, shown above it on hover. */
+function Peek({ image }: { image: NonNullable<RichLink["preview"]> }) {
+  return (
+    <span className="lead__peek" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative preview, loaded lazily */}
+      <img src={image.src} alt="" loading="lazy" decoding="async" />
+    </span>
+  );
+}
+
 function LeadLink({ part }: { part: RichLink }) {
-  const cls = `lead__link${part.note ? " note__link" : ""}`;
+  const cls = [
+    "lead__link",
+    part.note ? "note__link" : "",
+    part.tone ? `lead__link--${part.tone}` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const inner = (
     <>
       {part.text}
       {part.note ? <Note text={part.note} /> : null}
+      {part.preview ? <Peek image={part.preview} /> : null}
     </>
   );
   if (isExternal(part.href)) {
