@@ -12,6 +12,7 @@ import {
   type PointerEvent,
 } from "react";
 import type { CarouselSlide } from "@/lib/content";
+import { followMouse } from "@/lib/hover-pill";
 
 const CLICK_SLOP = 6;
 const EASE = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -206,6 +207,7 @@ export function WorkCarousel({
                 draggable={false}
                 className="slide__link"
                 onClick={(e) => onSlideClick(e, i)}
+                onPointerMove={followMouse}
               >
                 <div className="slide__cover">
                   <Image
@@ -218,6 +220,10 @@ export function WorkCarousel({
                     className={s.phone ? "object-contain py-[6%]" : "object-cover object-top"}
                   />
                 </div>
+                {/* Follows the mouse over the framed slide, so people know it opens. */}
+                <span className="hover-pill" aria-hidden="true">
+                  View project ↗
+                </span>
               </Link>
             </div>
           ))}
