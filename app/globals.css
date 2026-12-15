@@ -398,12 +398,15 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* "Step inside": a small pill that rides on the mouse over the scene, in place
-   of the pointer, and sits in the middle when the scene has keyboard focus. */
-.pixel-tile__hint {
+/* Hover pill: a small label that rides on the mouse in place of the pointer,
+   so people know a thing opens ("Step inside" on the scene, "View project" on
+   the framed work slide). Mouse only; the scene's pill also sits in the middle
+   when the scene has keyboard focus. */
+.hover-pill {
   position: absolute;
   top: var(--hint-y, 50%);
   left: var(--hint-x, 50%);
+  z-index: 2;
   display: flex;
   align-items: center;
   height: 32px;
@@ -423,15 +426,17 @@ body {
     transform 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .pixel-tile__open:hover {
+  .pixel-tile__open:hover,
+  .track:not(.is-dragging) .slide.is-current .slide__link:hover {
     cursor: none;
   }
-  .pixel-tile__open:hover .pixel-tile__hint {
+  .pixel-tile__open:hover .hover-pill,
+  .track:not(.is-dragging) .slide.is-current .slide__link:hover .hover-pill {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
 }
-.pixel-tile__open:focus-visible .pixel-tile__hint {
+.pixel-tile__open:focus-visible .hover-pill {
   --hint-x: 50%;
   --hint-y: 50%;
   opacity: 1;
@@ -1378,6 +1383,7 @@ body {
   will-change: transform;
 }
 .slide__link {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -1682,7 +1688,7 @@ body {
     animation: none;
   }
   .lead__peek,
-  .pixel-tile__hint {
+  .hover-pill {
     transition: none;
   }
   .entry[open] .entry__more,

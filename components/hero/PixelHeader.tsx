@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { LocalTime } from "@/components/cta/LocalTime";
+import { followMouse } from "@/lib/hover-pill";
 import type { Site } from "@/content/types";
 import { PixelScene, useSceneKey } from "./PixelScene";
 import { SceneSaver } from "./SceneSaver";
@@ -30,15 +31,10 @@ export function PixelHeader({ status, saver }: { status: string[]; saver: Site["
             className="pixel-tile__open"
             aria-label="Open the pixel scene full screen"
             onClick={() => setOpen(true)}
-            onPointerMove={(e) => {
-              if (e.pointerType !== "mouse") return;
-              const r = e.currentTarget.getBoundingClientRect();
-              e.currentTarget.style.setProperty("--hint-x", `${e.clientX - r.left}px`);
-              e.currentTarget.style.setProperty("--hint-y", `${e.clientY - r.top}px`);
-            }}
+            onPointerMove={followMouse}
           >
             {/* Follows the mouse over the scene, so people know it opens. */}
-            <span className="pixel-tile__hint" aria-hidden="true">
+            <span className="hover-pill" aria-hidden="true">
               Step inside
             </span>
           </button>
