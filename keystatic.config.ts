@@ -83,7 +83,7 @@ export default config({
             caption: list(
               "Line under the pixel scene",
               "Part",
-              "Home page, in this order: open to work, place (my local time follows it), remote.",
+              "Home page, in this order: place (my local time follows it), remote.",
             ),
           },
           {
