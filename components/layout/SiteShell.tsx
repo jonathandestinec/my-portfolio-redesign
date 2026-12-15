@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Actions } from "@/components/cta/Actions";
 import { FooterSticker } from "@/components/hero/HeroSticker";
 import { Reveal } from "@/components/motion/Reveal";
+import { DotCursor } from "./DotCursor";
 import { MobileNav } from "./MobileNav";
 import { SideNav, type ShellNav } from "./SideNav";
 
@@ -46,6 +47,7 @@ export function SiteShell({
         </div>
       </footer>
       <Reveal />
+      <DotCursor />
     </>
   );
 }
