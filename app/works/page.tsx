@@ -26,14 +26,15 @@ function ItemList({ items, code }: { items: PlaygroundItem[]; code?: boolean }) 
               <span className="muted">{i.role}</span>
             </span>
             <span className="item-head__links">
-              {i.url ? (
-                <a href={i.url} target="_blank" rel="noreferrer" className="text-link">
-                  Visit ↗
-                </a>
-              ) : null}
+              {/* Code first, so Visit always sits at the same right edge. */}
               {code && i.repo ? (
                 <a href={i.repo} target="_blank" rel="noreferrer" className="text-link">
                   Code ↗
+                </a>
+              ) : null}
+              {i.url ? (
+                <a href={i.url} target="_blank" rel="noreferrer" className="text-link">
+                  Visit ↗
                 </a>
               ) : null}
             </span>
