@@ -84,7 +84,7 @@ const ROLE_SUMMARIES = 3
 export function ResumeDocument({ data }: { data: ResumeData }) {
   const { site, siteUrl, projects } = data
   const name = `${site.firstName} ${site.lastName}`.replace(/\b\w/g, (c) => c.toUpperCase())
-  const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
   return (
     <Document title={`${name} - Resume`} author={name}>
       <Page size="A4" style={s.page}>

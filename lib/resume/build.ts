@@ -4,7 +4,7 @@ import { achievements, education, experience } from '@/content/experience'
 import { projects } from '@/content/projects'
 import { site } from '@/content/site'
 import { stack } from '@/content/stack'
-import { siteUrl } from '@/lib/site-url'
+import { CANONICAL_URL } from '@/lib/site-url'
 import { ResumeDocument } from './ResumeDocument'
 
 /**
@@ -24,7 +24,7 @@ export function resumeData() {
   const skills = RESUME_SKILLS.flatMap((name) => stack.filter((i) => i.name === name))
   return {
     site,
-    siteUrl: siteUrl(),
+    siteUrl: CANONICAL_URL,
     experience,
     education: education.slice(0, 2),
     achievements: achievements.filter((a) => a.kind === 'award').slice(0, 2),
