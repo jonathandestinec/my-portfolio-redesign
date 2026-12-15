@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Section } from "@/components/blocks/Section";
 import { PostRows } from "@/components/blog/PostRow";
 import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { getAllPosts, groupByYear } from "@/lib/posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Writing",
-  description: "Notes on building fullstack apps and automations.",
-};
+  description: "Notes by Destine Jonathan on building full stack apps and the automations behind them.",
+  path: "/blog",
+});
 
 export default async function BlogIndex() {
   const groups = groupByYear(await getAllPosts());

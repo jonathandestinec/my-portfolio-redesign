@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { RoleList } from "@/components/blocks/Entries";
 import { Section } from "@/components/blocks/Section";
 import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { experience } from "@/content/experience";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Experience",
-  description: "Where I've worked as a frontend and fullstack developer, and what I did there.",
-};
+  description: "Destine Jonathan's work as a frontend and full stack developer: the teams, the roles and what was built.",
+  path: "/experience",
+});
 
 const stackCount = new Set(experience.flatMap((r) => r.stack)).size;
 

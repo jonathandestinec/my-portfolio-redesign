@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Facts } from "@/components/blocks/Facts";
 import { Section } from "@/components/blocks/Section";
 import { Cta } from "@/components/cta/Actions";
@@ -7,10 +8,11 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { resumeLink } from "@/components/layout/nav-links";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
-  description: "Book a call, send an email, or grab my résumé.",
-};
+  description: "Book a call with Destine Jonathan, a full stack developer in Nigeria, send an email, or download the résumé.",
+  path: "/contact",
+});
 
 const ext = { target: "_blank", rel: "noreferrer", className: "text-link" } as const;
 

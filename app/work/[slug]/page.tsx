@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { cache } from "react";
 import { notFound } from "next/navigation";
@@ -32,7 +33,7 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await load(slug);
-  return { title: project.name, description: project.summary };
+  return pageMeta({ title: project.name, description: project.summary, path: `/work/${slug}` });
 }
 
 function Shot({ img, phone, sizes }: { img: Img; phone?: boolean; sizes: string }) {

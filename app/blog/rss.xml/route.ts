@@ -1,12 +1,12 @@
 import { cacheLife } from 'next/cache'
 import { getAllPosts } from '@/lib/posts'
 import { buildRss } from '@/lib/rss'
-import { siteUrl } from '@/lib/site-url'
+import { CANONICAL_URL } from '@/lib/site-url'
 
 async function cachedFeed() {
   'use cache'
   cacheLife('max')
-  return buildRss(await getAllPosts(), siteUrl())
+  return buildRss(await getAllPosts(), CANONICAL_URL)
 }
 
 export async function GET() {

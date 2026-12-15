@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AchievementList, EducationList, RoleList } from "@/components/blocks/Entries";
 import { Bleed, Section } from "@/components/blocks/Section";
@@ -16,12 +17,51 @@ import { stack } from "@/content/stack";
 import { heroStatements, homeSlides } from "@/lib/content";
 import { getContributions } from "@/lib/github-cached";
 import { getAllPosts } from "@/lib/posts";
+import { SITE_DESCRIPTION, pageMeta } from "@/lib/seo";
+import { CANONICAL_URL } from "@/lib/site-url";
+
+export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
+
+/** Tells search engines who the site belongs to (schema.org Person and WebSite). */
+function personJsonLd() {
+  const url = CANONICAL_URL;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${url}/#person`,
+        name: "Destine Jonathan",
+        alternateName: "Destine",
+        jobTitle: "Full Stack Developer",
+        description: SITE_DESCRIPTION,
+        url,
+        email: `mailto:${site.email}`,
+        address: { "@type": "PostalAddress", addressCountry: "NG" },
+        sameAs: Object.values(site.socials),
+        knowsAbout: ["Full stack development", "Next.js", "React", "TypeScript", "PostgreSQL", "n8n", "Automation"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${url}/#website`,
+        name: "Destine Jonathan",
+        url,
+        publisher: { "@id": `${url}/#person` },
+      },
+    ],
+  };
+}
 
 export default async function Home() {
   const [cal, posts] = await Promise.all([getContributions(), getAllPosts()]);
 
   return (
     <SiteShell current="/">
+      <script
+        type="application/ld+json"
+        // JSON.stringify output, with "<" escaped so it can't close the tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()).replace(/</g, "\\u003c") }}
+      />
       <Intro narrow>
         <PixelHeader status={site.hero.caption} saver={site.saver} />
         <Lead

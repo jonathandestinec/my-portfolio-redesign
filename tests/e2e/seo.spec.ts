@@ -34,10 +34,25 @@ test('titles', async ({ page }) => {
   await page.goto('/experience')
   await expect(page).toHaveTitle('Experience — Destine Jonathan')
   await page.goto('/')
-  await expect(page).toHaveTitle('Destine Jonathan — FullStack Developer & Automation Engineer')
+  await expect(page).toHaveTitle('Destine Jonathan — Full Stack Developer in Nigeria')
 })
 test('og + rss link tags in head', async ({ page }) => {
   await page.goto('/work/agrohub')
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1)
   await expect(page.locator('link[type="application/rss+xml"]')).toHaveCount(1)
+})
+test('each page names its own canonical address', async ({ page }) => {
+  for (const p of ['/', '/works', '/work/agrohub', '/blog']) {
+    await page.goto(p)
+    const href = await page.locator('link[rel="canonical"]').getAttribute('href')
+    expect(new URL(href!).pathname).toBe(p)
+  }
+})
+test('home page describes the person for search engines', async ({ page }) => {
+  await page.goto('/')
+  const raw = await page.locator('script[type="application/ld+json"]').first().textContent()
+  const data = JSON.parse(raw!)
+  const person = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'Person')
+  expect(person.name).toBe('Destine Jonathan')
+  expect(person.sameAs).toContain('https://github.com/jonathandestinec')
 })

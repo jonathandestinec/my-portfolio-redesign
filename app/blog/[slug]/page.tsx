@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { Facts } from "@/components/blocks/Facts";
@@ -29,7 +30,7 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await load(slug);
-  return { title: post.title, description: post.summary };
+  return pageMeta({ title: post.title, description: post.summary, path: `/blog/${slug}` });
 }
 
 export default async function PostPage({ params }: Props) {

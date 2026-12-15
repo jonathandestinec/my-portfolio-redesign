@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Caveat, Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 import { NavVisibilityProvider } from "@/components/layout/nav-visibility";
 import { ThemeScript } from "@/components/layout/ThemeScript";
-import { site } from "@/content/site";
-import { siteUrl } from "@/lib/site-url";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
+import { CANONICAL_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const display = Funnel_Display({
@@ -16,13 +16,28 @@ const hand = Caveat({ variable: "--font-hand-src", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono-src", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
-  description: site.role,
+  metadataBase: new URL(CANONICAL_URL),
+  applicationName: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: "Destine Jonathan", url: CANONICAL_URL }],
+  creator: "Destine Jonathan",
+  keywords: [
+    "Destine",
+    "Destine Jonathan",
+    "full stack developer",
+    "full stack developer Nigeria",
+    "Next.js developer",
+    "automation engineer",
+    "n8n",
+  ],
   alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
   title: {
-    default: "Destine Jonathan — FullStack Developer & Automation Engineer",
+    default: SITE_TITLE,
     template: "%s — Destine Jonathan",
   },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_NG" },
+  twitter: { card: "summary_large_image", creator: "@destine0_" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
