@@ -19,24 +19,6 @@
         "Building interfaces with React",
         "Final project: a complete multi-page site"
       ]
-    },
-    {
-      "slug": "unizik",
-      "course": "Polymer and Textiles Engineering",
-      "institution": "Nnamdi Azikiwe University",
-      "institutionUrl": "https://unizik.edu.ng",
-      "logo": {
-        "image": "/logos/unizik.png",
-        "initials": ""
-      },
-      "date": "01/2023",
-      "location": "Awka",
-      "summary": "Engineering degree studies.",
-      "details": "Engineering studies in polymer and textile materials. The habits carried over to software: working from first principles, measuring before changing things, and writing up how something works so others can follow it.",
-      "highlights": [
-        "Engineering maths, materials science and process design",
-        "Lab work and technical reports"
-      ]
     }
   ]
 }
