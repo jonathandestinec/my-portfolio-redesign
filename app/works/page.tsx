@@ -89,6 +89,7 @@ export default function WorksPage() {
                 <div className="flex flex-col gap-0.5">
                   <h3 className="m-0 font-[inherit] text-[15px] font-medium">
                     {p.name} <span className="muted font-normal">· {p.context}</span>
+                    <ProjectState status={p.status} live={Boolean(p.links.live)} />
                   </h3>
                   <p className="muted">{p.role} · {p.year}</p>
                 </div>
@@ -134,5 +135,17 @@ export default function WorksPage() {
         <ItemList items={g.experiment} code />
       </Section>
     </SiteShell>
+  );
+}
+
+/** "Live", "In progress" or "Shipped", with a small dot, beside a project's name. */
+function ProjectState({ status, live }: { status: "in-progress" | "shipped"; live: boolean }) {
+  const state = status === "in-progress" ? "progress" : live ? "live" : "shipped";
+  const label = state === "progress" ? "In progress" : state === "live" ? "Live" : "Shipped";
+  return (
+    <span className={`state state--${state}`}>
+      <span className="state__dot" aria-hidden="true" />
+      {label}
+    </span>
   );
 }

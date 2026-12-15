@@ -573,6 +573,31 @@ body {
   }
 }
 
+/* Project state beside a name on the Works page: Live, In progress or Shipped. */
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: var(--space-8);
+  color: var(--ink-faint);
+  font-size: 13px;
+  font-weight: 400;
+  vertical-align: 1px;
+}
+.state__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.state--live .state__dot {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px #16a34a26;
+}
+.state--progress .state__dot {
+  background: var(--accent);
+}
+
 /* Sticker beside the hero greeting: a one-line-tall inline box, so the heading's
    line height and the gaps around it stay exactly as they are. */
 .hero-sticker {
