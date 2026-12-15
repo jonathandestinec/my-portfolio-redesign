@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Bleed, Section } from "@/components/blocks/Section";
@@ -10,10 +11,11 @@ import { projects } from "@/content/projects";
 import type { PlaygroundItem } from "@/content/types";
 import { groupPlayground, homeSlides } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Works",
-  description: "AgroHub, plus client sites and experiments I've built alone or with friends.",
-};
+  description: "Projects by Destine Jonathan, a full stack developer in Nigeria: AgroHub, Huddle, client sites and experiments.",
+  path: "/works",
+});
 
 function ItemList({ items, code }: { items: PlaygroundItem[]; code?: boolean }) {
   return (

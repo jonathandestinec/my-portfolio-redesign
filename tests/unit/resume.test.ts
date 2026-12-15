@@ -25,7 +25,7 @@ test('résumé links to the live site, not the old placeholder domain', () => {
   const before = process.env.NEXT_PUBLIC_SITE_URL
   delete process.env.NEXT_PUBLIC_SITE_URL
   try {
-    expect(resumeData().siteUrl).toBe('https://destinejc.vercel.app')
+    expect(resumeData().siteUrl).toBe('https://www.destine.dev')
   } finally {
     if (before !== undefined) process.env.NEXT_PUBLIC_SITE_URL = before
   }

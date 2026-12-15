@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { AchievementList, EducationList } from "@/components/blocks/Entries";
 import { Section } from "@/components/blocks/Section";
 import { Intro, Lead } from "@/components/hero/Lead";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { certificates, education } from "@/content/experience";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Education",
-  description: "Courses, studies and certifications behind my work as a developer.",
-};
+  description: "The courses and certifications behind Destine Jonathan's work as a full stack developer, including GIZ Tech4Youth AI training.",
+  path: "/education",
+});
 
 export default function EducationPage() {
   return (

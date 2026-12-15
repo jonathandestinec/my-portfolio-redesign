@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Facts } from "@/components/blocks/Facts";
 import { Section } from "@/components/blocks/Section";
 import { ContribGrid } from "@/components/github/ContribGrid";
@@ -8,10 +9,11 @@ import { StackGrid } from "@/components/stack/StackGrid";
 import { stack, stackCategories, stackNotes } from "@/content/stack";
 import { getContributions } from "@/lib/github-cached";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Stack",
-  description: "The tools I build with, and what I use each one for.",
-};
+  description: "The tools Destine Jonathan builds with as a full stack developer: Next.js, React, TypeScript, Postgres, Bun, n8n and more.",
+  path: "/stack",
+});
 
 export default async function StackPage() {
   const cal = await getContributions();
