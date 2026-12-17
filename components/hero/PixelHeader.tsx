@@ -35,7 +35,7 @@ export function PixelHeader({ status, saver }: { status: string[]; saver: Site["
           >
             {/* Follows the mouse over the scene, so people know it opens. */}
             <span className="hover-pill" aria-hidden="true">
-              Step inside
+              <span className="hover-pill__label">Step inside</span>
             </span>
           </button>
         ) : null}

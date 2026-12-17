@@ -12,8 +12,10 @@ const display = Funnel_Display({
   subsets: ["latin"],
 });
 const sans = Funnel_Sans({ variable: "--font-sans-src", subsets: ["latin"] });
-const hand = Caveat({ variable: "--font-hand-src", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-mono-src", subsets: ["latin"] });
+// Handwriting and code fonts only show in small notes and code, so they load
+// when used instead of competing with the page's main fonts on first paint.
+const hand = Caveat({ variable: "--font-hand-src", subsets: ["latin"], preload: false });
+const mono = Geist_Mono({ variable: "--font-mono-src", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_URL),
