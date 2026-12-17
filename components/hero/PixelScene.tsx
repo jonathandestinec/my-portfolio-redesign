@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { buildScene, H, W, type SceneKey } from "@/lib/pixel/scene";
 import { DEFAULT_SCENE, sceneFor, sceneFromQuery } from "@/lib/pixel/when";
 
@@ -41,31 +41,77 @@ export function parseKey(key: string): SceneKey {
   return { time, season, holiday };
 }
 
+/**
+ * Pauses the scene's moving parts while it is off screen or the tab is hidden,
+ * so a scene the visitor can't see never costs them a frame.
+ */
+function useOnScreen<T extends Element>(): [RefObject<T | null>, boolean] {
+  const ref = useRef<T>(null);
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    let seen = true;
+    const sync = () => setOn(seen && document.visibilityState === "visible");
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+  return [ref, on];
+}
+
 export function PixelScene({ className, decorative = false }: { className?: string; decorative?: boolean }) {
   const key = useSceneKey();
   const scene = useMemo(() => (key ? buildScene(parseKey(key)) : null), [key]);
+  const [ref, onScreen] = useOnScreen<HTMLDivElement>();
 
+  // Two stacked drawings of the same size: the still picture (about a
+  // thousand cells, painted once) and, over it, only the cells that move. The
+  // browser then repaints just the small moving drawing, never the whole scene.
   return (
-    <div className={className ? `pixel ${className}` : "pixel"} data-scene={key ?? undefined} aria-hidden={decorative || undefined}>
+    <div
+      ref={ref}
+      className={className ? `pixel ${className}` : "pixel"}
+      data-scene={key ?? undefined}
+      data-paused={onScreen ? undefined : ""}
+      aria-hidden={decorative || undefined}
+    >
       {scene ? (
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          shapeRendering="crispEdges"
-          preserveAspectRatio="xMidYMid slice"
-          role={decorative ? undefined : "img"}
-          aria-label={decorative ? undefined : scene.label}
-        >
-          {scene.base.map(([x, y, w, c]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={c} />
-          ))}
-          {scene.layers.map((layer) => (
-            <g key={layer.cls} className={layer.cls}>
-              {layer.runs.map(([x, y, w, c]) => (
-                <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={c} />
-              ))}
-            </g>
-          ))}
-        </svg>
+        <>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            shapeRendering="crispEdges"
+            preserveAspectRatio="xMidYMid slice"
+            role={decorative ? undefined : "img"}
+            aria-label={decorative ? undefined : scene.label}
+          >
+            {scene.base.map(([x, y, w, c]) => (
+              <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={c} />
+            ))}
+          </svg>
+          <svg
+            className="pixel__moving"
+            viewBox={`0 0 ${W} ${H}`}
+            shapeRendering="crispEdges"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            {scene.layers.map((layer) => (
+              <g key={layer.cls} className={layer.cls}>
+                {layer.runs.map(([x, y, w, c]) => (
+                  <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={c} />
+                ))}
+              </g>
+            ))}
+          </svg>
+        </>
       ) : null}
     </div>
   );

@@ -240,7 +240,7 @@ export function WorkCarousel({
                 </div>
                 {/* Follows the mouse over the framed slide, so people know it opens. */}
                 <span className="hover-pill" aria-hidden="true">
-                  View project ↗
+                  <span className="hover-pill__label">View project ↗</span>
                 </span>
               </Link>
             </div>
