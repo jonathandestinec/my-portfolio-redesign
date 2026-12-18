@@ -1,29 +1,31 @@
-"use client";
+import { PixelsAvatar } from "@winkfold/avatars/server";
 
-import { DogSticker } from "stick-it-up";
-
-/**
- * Decorative sticker slapped next to the hero greeting (stick-it-up, which uses
- * hooks without a "use client" banner, hence this wrapper). It sits in an
- * inline box one line tall so it never changes the heading's line height.
+/*
+ * Animated pixel stickers from Winkfold (MIT), drawn on the server as plain
+ * SVG with CSS animation: no JavaScript is sent for them. The Pixels set
+ * matches the pixel scene, and both picks use its blues, close to the site's
+ * own accent. Motion "auto" keeps them still for visitors who ask for
+ * reduced motion.
  */
+
+/** Sticker slapped next to the hero greeting. It sits in an inline box one
+ *  line tall so it never changes the heading's line height. */
 export function HeroSticker() {
   return (
     <span className="hero-sticker" aria-hidden="true">
-      {/* The sticker sets its own inline transform for the peel, so the
-          centring and tilt live on this wrapper instead. */}
+      {/* Centring and tilt live on this wrapper. */}
       <span className="hero-sticker__art">
-        <DogSticker size="100%" peel focusable="false" />
+        <PixelsAvatar avatar="pixels/spark" size="100%" motion="auto" />
       </span>
     </span>
   );
 }
 
-/** The same dog, small, sitting on the footer line. */
+/** A second one, small, sitting on the footer line. */
 export function FooterSticker() {
   return (
     <span className="footer-sticker" aria-hidden="true">
-      <DogSticker size="100%" peel focusable="false" />
+      <PixelsAvatar avatar="pixels/crown" size="100%" motion="auto" />
     </span>
   );
 }
