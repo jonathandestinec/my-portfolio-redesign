@@ -58,6 +58,7 @@ export function heroStatements(): RichText[] {
 export { filterStack } from '@/content/stack'
 
 export function rangeLabel(start: string, end: string): string {
+  if (!end) return `Since ${start}`
   return start === end ? start : `${start} – ${end}`
 }
 

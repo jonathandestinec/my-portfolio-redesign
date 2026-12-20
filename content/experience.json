@@ -27,7 +27,7 @@
       ]
     },
     {
-      "title": "Front-End Developer",
+      "title": "Freelance Partner",
       "company": "Nexorra Studio",
       "slug": "nexorra-studio",
       "companyUrl": "https://www.nexorrastudio.com",
@@ -35,11 +35,11 @@
         "image": "/logos/roles/2/logo/image.png"
       },
       "start": "Aug 2024",
-      "end": "Present",
-      "type": "Contract",
+      "end": "",
+      "type": "Freelance",
       "location": "Remote",
-      "summary": "Client web apps in React/Next.js/TypeScript; UI performance work; Zustand/Redux state and Socket.io realtime.",
-      "details": "Building client web apps for a design and development agency. Designers hand over Figma files and I turn them into fast, responsive interfaces, wire up state and realtime features, and keep them quick as they grow.",
+      "summary": "Front-end for client web apps in React, Next.js and TypeScript; UI performance, Zustand/Redux state and Socket.io realtime.",
+      "details": "I partner with a design and development agency as a freelancer, building client web apps. Designers hand over Figma files and I turn them into fast, responsive interfaces, wire up state and realtime features, and keep them quick as they grow.",
       "highlights": [
         "Turn Figma designs into production React and Next.js interfaces",
         "Manage app state with Zustand and Redux",
