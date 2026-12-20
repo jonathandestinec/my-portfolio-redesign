@@ -356,7 +356,7 @@ export default config({
         chapters: fields.array(
           fields.object({
             title: text("Title"),
-            id: text("Anchor", "Short id, lowercase with dashes, e.g. paid-on-delivery. Unique within the project."),
+            id: text("Anchor", "Short id, lowercase with dashes, e.g. selling-together. Unique within the project."),
             text: paragraph("Text"),
             images: fields.array(
               fields.object({
