@@ -72,6 +72,7 @@ test('every stack icon is a real simple-icons slug or a built-in', async () => {
 test('rangeLabel collapses identical start and end', () => {
   expect(rangeLabel('2025', '2025')).toBe('2025')
   expect(rangeLabel('Aug 2024', 'Present')).toBe('Aug 2024 – Present')
+  expect(rangeLabel('Aug 2024', '')).toBe('Since Aug 2024')
 })
 
 test('every role, course and achievement has a unique slug, a logo and drafted details', async () => {

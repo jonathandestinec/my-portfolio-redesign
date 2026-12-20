@@ -1,30 +1,6 @@
 {
   "roles": [
     {
-      "title": "Software Development Intern",
-      "company": "Welup Digital",
-      "slug": "welup-digital",
-      "companyUrl": "https://www.welupdigital.com",
-      "logo": {
-        "image": "/logos/roles/0/logo/image.png"
-      },
-      "start": "Aug 2026",
-      "end": "Present",
-      "type": "Internship",
-      "summary": "Ongoing software development internship.",
-      "details": "Working inside a small product team on Welup’s web platform for tech training and consulting. I pick up features end to end, from the UI to the API it talks to, and ship them through code review.",
-      "highlights": [
-        "Build and maintain pages and components for the learning platform",
-        "Work through tickets with code review and pull requests",
-        "Pair with senior engineers on backend and data work"
-      ],
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS"
-      ]
-    },
-    {
       "title": "AI & Automations Engineering",
       "company": "GIZ",
       "slug": "giz",
@@ -51,7 +27,7 @@
       ]
     },
     {
-      "title": "Front-End Developer",
+      "title": "Freelance Partner",
       "company": "Nexorra Studio",
       "slug": "nexorra-studio",
       "companyUrl": "https://www.nexorrastudio.com",
@@ -59,11 +35,11 @@
         "image": "/logos/roles/2/logo/image.png"
       },
       "start": "Aug 2024",
-      "end": "Present",
-      "type": "Contract",
+      "end": "",
+      "type": "Freelance",
       "location": "Remote",
-      "summary": "Client web apps in React/Next.js/TypeScript; UI performance work; Zustand/Redux state and Socket.io realtime.",
-      "details": "Building client web apps for a design and development agency. Designers hand over Figma files and I turn them into fast, responsive interfaces, wire up state and realtime features, and keep them quick as they grow.",
+      "summary": "Front-end for client web apps in React, Next.js and TypeScript; UI performance, Zustand/Redux state and Socket.io realtime.",
+      "details": "I partner with a design and development agency as a freelancer, building client web apps. Designers hand over Figma files and I turn them into fast, responsive interfaces, wire up state and realtime features, and keep them quick as they grow.",
       "highlights": [
         "Turn Figma designs into production React and Next.js interfaces",
         "Manage app state with Zustand and Redux",

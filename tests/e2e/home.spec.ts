@@ -66,14 +66,14 @@ test("experience cards have logos and open in place", async ({ page }) => {
   await page.goto("/");
   await waitForHydration(page);
   const first = page.locator("#experience details").first();
-  await expect(first).toContainText("Welup Digital");
+  await expect(first).toContainText("GIZ");
   await expect(first.locator(".logo-mark img")).toBeVisible();
   await expect(first.locator(".entry__more")).toBeHidden();
   await first.locator("summary").click();
   await expect(first.locator(".entry__more")).toBeVisible();
   await expect(first.getByRole("link", { name: /Full details/ })).toHaveAttribute(
     "href",
-    "/experience#welup-digital",
+    "/experience#giz",
   );
 });
 

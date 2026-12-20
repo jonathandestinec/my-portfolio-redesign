@@ -119,7 +119,7 @@ export default config({
             companyUrl: fields.url({ label: "Company website" }),
             logo: logo("Shown on the card."),
             start: text("Start", "e.g. Aug 2024"),
-            end: text("End", "e.g. Present"),
+            end: optionalText("End", "e.g. Present. Leave empty to show \"Since\" and the start date."),
             type: optionalText("Type", "e.g. Internship, Contract, Programme"),
             location: optionalText("Location", "e.g. Remote"),
             summary: paragraph("Summary", "One line, shown on the closed card."),
