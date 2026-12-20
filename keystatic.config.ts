@@ -185,7 +185,7 @@ export default config({
             slug: text("Anchor", "Short id for links, lowercase with dashes. Must be unique."),
             institutionUrl: fields.url({ label: "Institution website" }),
             logo: logo("Shown on the card."),
-            date: text("Date", "e.g. 05/2024"),
+            date: text("Date", "e.g. May 2024"),
             location: text("Location"),
             summary: paragraph("Summary"),
             details: paragraph("Details"),
@@ -275,7 +275,7 @@ export default config({
       format: { data: "json" },
       schema: {
         providerName: text("Your name", "As it appears on proposals and contracts."),
-        providerTitle: text("Your title", "e.g. Fullstack developer"),
+        providerTitle: text("Your title", "e.g. Full-stack developer"),
         validityDays: fields.integer({
           label: "Valid for (days)",
           description: "Default time a client has to sign after you send.",

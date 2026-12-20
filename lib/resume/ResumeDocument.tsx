@@ -74,9 +74,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   )
 }
 
-/** How many roles keep their one-line summary; the rest are title and dates only. */
-const ROLE_SUMMARIES = 3
-
 /**
  * One calm page in the site's look: lots of space, only what a reader needs,
  * and the rest left to the website.
@@ -107,7 +104,7 @@ export function ResumeDocument({ data }: { data: ResumeData }) {
         <Text style={s.intro}>{site.hero.intro}</Text>
 
         <Section title="Experience">
-          {data.experience.map((r, i) => (
+          {data.experience.map((r) => (
             <View key={`${r.company}-${r.title}`} style={s.item} wrap={false}>
               <View style={s.itemTop}>
                 <Text>
@@ -116,7 +113,7 @@ export function ResumeDocument({ data }: { data: ResumeData }) {
                 </Text>
                 <Text style={s.faint}>{rangeLabel(r.start, r.end)}</Text>
               </View>
-              {i < ROLE_SUMMARIES ? <Text style={s.muted}>{r.summary}</Text> : null}
+              <Text style={s.muted}>{r.summary}</Text>
             </View>
           ))}
         </Section>
