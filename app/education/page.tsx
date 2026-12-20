@@ -19,7 +19,7 @@ export default function EducationPage() {
         <Lead
           title="Education."
           statements={[
-            ["A frontend course that turned tinkering into shipping, then a four-month AI programme."],
+            ["A frontend course that turned tinkering into shipping, a four-month AI programme, and now software development training at Welup Digital."],
             ["Most of what I know now, I learned by building."],
           ]}
         />

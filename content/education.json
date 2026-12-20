@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "slug": "welup-digital",
+      "course": "Software development training",
+      "institution": "Welup Digital",
+      "institutionUrl": "https://www.welupdigital.com",
+      "logo": {
+        "image": "/logos/education/0/logo/image.png"
+      },
+      "date": "08/2026 – Present",
+      "location": "Benin City",
+      "summary": "Hands-on training in building and shipping web software.",
+      "details": "A software development training at Welup Digital, a tech training and consulting company. I build features end to end, from the interface to the API behind it, and ship them through code review.",
+      "highlights": [
+        "Build pages and components on a real web platform",
+        "Work through tickets with code review and pull requests",
+        "Learn backend and data work alongside senior engineers"
+      ]
+    },
+    {
       "slug": "aptech",
       "course": "Frontend development course",
       "institution": "Aptech Computer Education",
