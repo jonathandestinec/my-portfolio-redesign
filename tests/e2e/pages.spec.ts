@@ -13,7 +13,7 @@ test("agrohub case study follows the reference case layout", async ({ page, isMo
     "href",
     "https://agro-hub.com.ng",
   );
-  for (const t of ["Selling together", "Paid on delivery", "Built for phones"])
+  for (const t of ["Selling together", "Built on trust", "Built for phones"])
     await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
   await expect(page.getByRole("link", { name: `Next project: ${nextOf("agrohub").name} →` })).toHaveAttribute("href", `/work/${nextOf("agrohub").slug}`);
   await expect(page.getByText("How it's shipping")).toHaveCount(0);

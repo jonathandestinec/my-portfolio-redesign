@@ -51,7 +51,7 @@ AgroHub is the only major project and the only one featured on the home page. Th
 
 | Project | Repo | What it is | Stack | Live URL |
 |---|---|---|---|---|
-| **AgroHub** (in progress) | `agrohub` | Phone-first platform where Nigerian farmer cooperatives sell members' harvests to bulk buyers. Buyers pay upfront; the money is held until delivery is confirmed, then split automatically to the cooperative and each farmer. Roles: farmer, officer, buyer, admin, board. i18n (English first; Pidgin, Hausa, Yoruba, Igbo planned). | Next.js, Prisma + Postgres (Neon), better-auth (2FA), next-intl, Paystack, S3 storage, Resend, Docker Compose, Vitest + Playwright | https://agro-hub.com.ng |
+| **AgroHub** (in progress) | `agrohub` | Phone-first platform that helps Nigerian farmer cooperatives sell members' harvests to bulk buyers. | Next.js, Prisma + Postgres (Neon), better-auth (2FA), next-intl, Paystack, S3 storage, Resend, Docker Compose, Vitest + Playwright | https://agro-hub.com.ng |
 
 Carousel slides (captured from the live site):
 
@@ -93,7 +93,7 @@ Every URL loads (HTTP 200) and was visited with Playwright at 1440×900. Each si
 
 | Site | Matches? | Notes for the portfolio |
 |---|---|---|
-| AgroHub | Yes | Strong hero ("Sell together. Get paid on delivery."). Good cover. |
+| AgroHub | Yes | Strong hero. Good cover. |
 | Rossyz | Yes | Bespoke clothing, Benin City; editorial serif hero. Good cover. |
 | RefillRx | Yes | Pharmacy refill for Mani, Benin City; illustrated dark hero. Good cover. |
 | FASCO | Yes | Storefront in ₦ with brand strip. **The live site still shows "Lorem ipsum" filler text** in Deals and New Arrivals — worth fixing before recruiters click through. |
