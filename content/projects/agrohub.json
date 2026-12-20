@@ -4,14 +4,14 @@
   "blurb": "where farmer cooperatives in Nigeria sell their harvests together",
   "tagline": "farmer cooperatives sell together, from their phones",
   "context": "In progress",
-  "summary": "A phone-first platform that helps farmer cooperatives in Nigeria sell their members’ harvests to bulk buyers. I’m building it alone, end to end, and it is in progress.",
+  "summary": "A phone-first platform that helps farmer cooperatives in Nigeria sell their members’ harvests to bulk buyers. It began as a group project in the GIZ Tech4Youth training, where I’m the lead developer, and it is in progress.",
   "cover": {
     "image": "/work/agrohub/cover/image.png",
     "alt": "AgroHub landing page"
   },
   "story": [
     "AgroHub is a phone-first platform that helps farmer cooperatives in Nigeria sell their members’ harvests to bulk buyers, in one place, without relying on a handshake.",
-    "I’m building it alone, end to end: product, design, the Next.js app, the database, payments and the tests. It is in progress."
+    "It began as a group project in the GIZ Tech4Youth training. I’m the lead developer and lead the build: product, design, the Next.js app, the database, payments and the tests. It is in progress."
   ],
   "chapters": [
     {
@@ -56,7 +56,7 @@
       ]
     }
   ],
-  "role": "Solo · fullstack",
+  "role": "Lead developer · group project",
   "stack": [
     "Next.js",
     "Prisma + Postgres (Neon)",
