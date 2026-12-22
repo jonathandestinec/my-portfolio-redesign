@@ -155,7 +155,9 @@ test.describe("proposal lifecycle", () => {
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByText("Saved.")).toBeVisible();
     await page.getByRole("link", { name: "Done" }).click();
-    const path = (await page.getByRole("link", { name: "Open the page" }).getAttribute("href"))!;
+    const link = (await page.getByRole("link", { name: "Open the page" }).getAttribute("href"))!;
+    expect(new URL(link).origin).toBe(new URL(page.url()).origin);
+    const path = new URL(link).pathname;
     expect(path).toMatch(/^\/for\/e2e-bakes-[0-9A-Za-z]{22}$/);
     await page.getByRole("button", { name: "Mark as sent" }).click();
     await expect(page.getByText("Not opened yet.")).toBeVisible();

@@ -8,7 +8,7 @@ import { IntroMark } from "@/components/proposals/IntroMark";
 import { ago } from "@/lib/proposals/ago";
 import { proposalsConfigured } from "@/lib/proposals/db";
 import { foundLabel, INTRO_STATUS_LABEL, introductionGaps, introStatus, PAGE_LINK, webUrl } from "@/lib/proposals/introduction-types";
-import { getIntroduction, introductionPath, introductionUrl } from "@/lib/proposals/introductions";
+import { getIntroduction, introductionUrl } from "@/lib/proposals/introductions";
 import { currentOwner } from "@/lib/proposals/owner";
 import { formatDate } from "@/lib/proposals/snapshot";
 import { introductionSentAction, proposalFromIntroductionAction } from "../../actions";
@@ -124,7 +124,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
               <Head title="The page they see" sub="Private. Only people with the link can open it." />
               <div className="actions">
                 <CopyButton text={url} label="Copy link" />
-                <a href={introductionPath(r)} className="text-link" target="_blank" rel="noreferrer">
+                <a href={url} className="text-link" target="_blank" rel="noreferrer">
                   Open the page
                 </a>
                 <Link href={`/desk/introductions/${id}/edit`} className="text-link">
