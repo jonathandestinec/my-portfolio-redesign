@@ -90,7 +90,7 @@
   "year": "2026",
   "status": "shipped",
   "links": {
-    "live": "https://huddleplat.vercel.app",
+    "live": "https://huddle.destine.dev",
     "repo": "https://github.com/jonathandestinec/huddle-app"
   },
   "tags": [

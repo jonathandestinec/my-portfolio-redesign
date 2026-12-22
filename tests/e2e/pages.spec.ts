@@ -24,7 +24,7 @@ test("agrohub case study follows the reference case layout", async ({ page, isMo
 test("royal beads edo case study", async ({ page }) => {
   await page.goto("/work/royal-beads-edo");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Royal Beads Edo: coral beads, tried on before they’re bought/);
-  await expect(page.getByRole("link", { name: "royal-beads-edo.vercel.app" })).toHaveAttribute("href", "https://royal-beads-edo.vercel.app");
+  await expect(page.getByRole("link", { name: "royalbeads.destine.dev" })).toHaveAttribute("href", "https://royalbeads.destine.dev");
   for (const t of ["Sets for every occasion", "See it on you before you buy", "Build your wedding set", "Every enquiry, sorted"])
     await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
   await expect(page.getByRole("link", { name: `Next project: ${nextOf("royal-beads-edo").name} →` })).toHaveAttribute("href", `/work/${nextOf("royal-beads-edo").slug}`);
@@ -43,7 +43,7 @@ test("melissa branded case study", async ({ page }) => {
   await page.goto("/work/melissa-branded");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Melissa Branded: branding prices, before the budget talk/);
   await expect(page.locator(".facts")).toContainText("Lead developer · group project");
-  await expect(page.getByRole("link", { name: "melissa-branded.vercel.app" })).toHaveAttribute("href", "https://melissa-branded.vercel.app");
+  await expect(page.getByRole("link", { name: "melissa.destine.dev" })).toHaveAttribute("href", "https://melissa.destine.dev");
   for (const t of ["Packages, with starting prices only", "An advisor that’s honest about budgets", "Enquiries that arrive ready to act on"])
     await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
 });
@@ -51,9 +51,9 @@ test("melissa branded case study", async ({ page }) => {
 test("huddle case study", async ({ page }) => {
   await page.goto("/work/huddle");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Huddle: where organisations bring their people together/);
-  await expect(page.getByRole("link", { name: "huddleplat.vercel.app" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "huddle.destine.dev" })).toHaveAttribute(
     "href",
-    "https://huddleplat.vercel.app",
+    "https://huddle.destine.dev",
   );
   for (const t of ["Functions, mixed per event", "One link, no passwords", "Money goes straight to the organisation"])
     await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
