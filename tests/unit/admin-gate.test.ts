@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, test } from 'vitest'
-import { decide, gateEnabled, isAdminPath, isOwnBrowser, isProposalPath } from '@/lib/admin-gate'
+import { decide, deviceMark, gateEnabled, isAdminPath, isOwnBrowser, isOwnDevice, isProposalPath, openTicket, ticketValid } from '@/lib/admin-gate'
 
 const env = { entryPath: '/studio-abc12345', token: 'x'.repeat(48) }
 
@@ -48,4 +48,26 @@ test('my own browser is the one holding the gate token', () => {
   expect(isOwnBrowser('wrong', env)).toBe(false)
   expect(isOwnBrowser(undefined, env)).toBe(false)
   expect(isOwnBrowser('short', { ...env, token: 'short' })).toBe(false)
+})
+
+test('a device mark says it’s my device and never opens the desk', () => {
+  const mark = deviceMark(env)!
+  expect(isOwnDevice(mark, env)).toBe(true)
+  expect(mark).not.toContain(env.token)
+  expect(decide('/desk', mark, env)).toEqual({ kind: 'not-found' })
+  for (const bad of [undefined, '', 'wrong', env.token]) expect(isOwnDevice(bad, env)).toBe(false)
+  // Nothing counts as mine while the gate is off.
+  expect(deviceMark({})).toBeNull()
+  expect(isOwnDevice(mark, {})).toBe(false)
+})
+
+test('the desk’s ticket marks a device for one page, for a day', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const ticket = openTicket('acme-abc', env, now)!
+  expect(ticketValid(ticket, 'acme-abc', env, now + 60_000)).toBe(true)
+  expect(ticketValid(ticket, 'other-abc', env, now)).toBe(false)
+  expect(ticketValid(ticket, 'acme-abc', env, now + 25 * 60 * 60 * 1000)).toBe(false)
+  expect(ticketValid(ticket.replace(/^\d+/, (n) => String(Number(n) + 1e9)), 'acme-abc', env, now)).toBe(false)
+  for (const bad of [null, '', 'x', '9999999999999.', deviceMark(env)]) expect(ticketValid(bad, 'acme-abc', env, now)).toBe(false)
+  expect(openTicket('acme-abc', {}, now)).toBeNull()
 })

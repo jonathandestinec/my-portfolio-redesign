@@ -4,10 +4,10 @@ import { cookies, headers } from "next/headers";
 import { after, connection } from "next/server";
 import { IntroductionView } from "@/components/proposals/IntroductionView";
 import { Unavailable } from "@/components/proposals/Notice";
-import { GATE_COOKIE, isOwnBrowser } from "@/lib/admin-gate";
+import { DEVICE_COOKIE, GATE_COOKIE, gateEnv, isOwnBrowser, isOwnDevice } from "@/lib/admin-gate";
 import { workCatalog } from "@/lib/proposals/content";
 import { proposalsConfigured } from "@/lib/proposals/db";
-import { isPreviewBot } from "@/lib/proposals/introduction-types";
+import { isAheadOfTime, isPreviewBot } from "@/lib/proposals/introduction-types";
 import { getIntroductionByKey, introductionPath, recordIntroductionView } from "@/lib/proposals/introductions";
 import { clientIp, ipHash } from "@/lib/proposals/security";
 import { SITE_NAME } from "@/lib/seo";
@@ -36,14 +36,13 @@ async function ClientIntroduction({ params }: Props) {
   const row = await getIntroductionByKey(key);
   if (!row) return <Unavailable what="page" />;
 
-  // Count it only once it's sent, and only when it's them: not me checking it, nor an app drawing a link preview.
+  // Count it only once it's sent, and only when it's them: not me checking it, nor software loading it.
   const h = await headers();
   const agent = h.get("user-agent");
-  const mine = isOwnBrowser((await cookies()).get(GATE_COOKIE)?.value, {
-    entryPath: process.env.ADMIN_ENTRY_PATH,
-    token: process.env.ADMIN_GATE_TOKEN,
-  });
-  if (row.sentAt && !mine && !isPreviewBot(agent)) {
+  const jar = await cookies();
+  const env = gateEnv();
+  const mine = isOwnBrowser(jar.get(GATE_COOKIE)?.value, env) || isOwnDevice(jar.get(DEVICE_COOKIE)?.value, env);
+  if (row.sentAt && !mine && !isPreviewBot(agent) && !isAheadOfTime(h)) {
     after(() => recordIntroductionView(row.id, ipHash(clientIp(h)), agent));
   }
 

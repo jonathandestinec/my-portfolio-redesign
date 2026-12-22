@@ -144,7 +144,17 @@ export function introStatus(r: { sentAt: Date | null; proposalId: string | null 
   return views > 0 ? "opened" : "sent";
 }
 
-/** Apps that fetch a link to draw its preview, WhatsApp included. They aren't the client. */
+/**
+ * Fetches made by software, not a person: link previews (WhatsApp included), scripts and
+ * assistants, and Google's read-aloud, which loads a page again right after someone opens it.
+ * Browsers all start with "Mozilla/" (Opera Mini with "Opera/"); fetchers posing as one say "compatible;".
+ */
 export function isPreviewBot(userAgent: string | null): boolean {
-  return !userAgent || /^WhatsApp\/|bot\b|crawler|spider|facebookexternalhit|preview|slack|telegram|discord|headless|curl|wget/i.test(userAgent);
+  if (!userAgent || !/^(Mozilla|Opera)\//.test(userAgent)) return true;
+  return /compatible;|bot\b|crawler|spider|facebookexternalhit|preview|slack|telegram|discord|headless/i.test(userAgent);
+}
+
+/** The browser is loading the page in case it's wanted. Nobody has seen it. */
+export function isAheadOfTime(h: Headers): boolean {
+  return /prefetch|prerender|preview/i.test([h.get("sec-purpose"), h.get("purpose"), h.get("x-purpose")].join(" "));
 }

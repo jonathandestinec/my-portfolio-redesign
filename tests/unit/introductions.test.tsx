@@ -7,6 +7,7 @@ import {
   foundLabel,
   introductionGaps,
   introStatus,
+  isAheadOfTime,
   isPreviewBot,
   PAGE_LINK,
   replyLink,
@@ -74,6 +75,31 @@ test('link previews don’t count as the client opening it', () => {
   for (const ua of [null, 'WhatsApp/2.23.20.0 A', 'facebookexternalhit/1.1', 'TelegramBot (like TwitterBot)', 'Slackbot-LinkExpanding 1.0']) expect(isPreviewBot(ua)).toBe(true)
   expect(isPreviewBot('Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36')).toBe(false)
   expect(isPreviewBot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')).toBe(false)
+})
+
+test('automatic fetches don’t count as the client opening it', () => {
+  for (const ua of [
+    'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; SomeAssistant-User/1.0)',
+    'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+    'node',
+    'python-requests/2.32.0',
+  ])
+    expect(isPreviewBot(ua)).toBe(true)
+  // People reading inside an app are still people.
+  for (const ua of [
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 350.0.0.0',
+    'Mozilla/5.0 (Linux; Android 14; SM-A146B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0 Mobile Safari/537.36',
+    'Opera/9.80 (Android; Opera Mini/82.0/191.0; U; en) Presto/2.12.423 Version/12.16',
+  ])
+    expect(isPreviewBot(ua)).toBe(false)
+})
+
+test('a page a browser loads ahead of time isn’t an open', () => {
+  expect(isAheadOfTime(new Headers({ 'sec-purpose': 'prefetch;prerender' }))).toBe(true)
+  expect(isAheadOfTime(new Headers({ purpose: 'prefetch' }))).toBe(true)
+  expect(isAheadOfTime(new Headers({ 'x-purpose': 'preview' }))).toBe(true)
+  expect(isAheadOfTime(new Headers())).toBe(false)
 })
 
 describe('the page they see', () => {

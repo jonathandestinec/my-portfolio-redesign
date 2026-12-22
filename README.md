@@ -113,8 +113,8 @@ To apply migrations, in order: `DATABASE_URL=... bun scripts/migrate.ts db/migra
 For a business you haven't spoken to yet: a private page at `/for/<business>-<random>` that opens with their logo and an idea, then what you noticed as a customer, what you'd propose, what changes for them, similar work and one button to message you on WhatsApp. It asks for nothing and shows no price. The page, the research, the photo card and the message that goes with it live together at `/desk/introductions`.
 
 1. **New introduction**, then fill in the words and upload their logo and the photo card. The desk lists what is still missing.
-2. **Copy link** and check the page. Your own visits aren't counted.
-3. Send the card and the message yourself, then **Mark as sent**. From then on the desk shows when the page is opened (link previews drawn by WhatsApp and other apps are ignored).
+2. **Open the page** to check it. Your own visits aren't counted on any phone or computer where you've opened the desk (or tapped **Open the page**): a cookie that opens nothing else remembers the device for about a year. On a new device, or in a private window, open your private entry address once first.
+3. Send the card and the message yourself, then **Mark as sent**. From then on the desk shows when the page is opened (link previews, scripts and pages a browser loads ahead of time are ignored). An open means someone with the link opened it on a device that isn't yours; it can't say who.
 4. When they reply, **Start a proposal** carries over the business, the contact, the logo, the similar work and your findings. Replace the findings with their own words before you send it.
 
 The words are in Neon and the pictures in the private Blob store, like proposals: never put a business's name or research in this public repo. Pages send `noindex` and `no-store` and stay out of the sitemap. Pixel scenes are chosen per page and live in `lib/pixel/`.
