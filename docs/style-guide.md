@@ -52,6 +52,7 @@ Section titles are body size at weight 500. Emphasis comes from weight and ink, 
 - **Handwritten note:** Caveat with a small drawn arrow, at most one per screen (`Lead.tsx`).
 - **Client pages:** wordmark × client logo at the top, then the same lead text and sections (`ProposalView.tsx`).
 - **Introductions:** the first hello to a business (`IntroductionView.tsx`). Their logo in a 56px-high white tile, level with my wordmark, with "made for you :)", a pixel scene that fits their trade, one idea in lead text, bordered lists, and one 44px button. No price and no chasing.
+- **Photo cards for WhatsApp:** square, 1080 × 1080, because WhatsApp trims taller pictures in the chat. Words 80px from the sides and 72px from the top, sticker clear of every edge, and nothing important in the bottom-left corner, where WhatsApp puts its HD badge.
 
 ## Pixel art and stickers
 
