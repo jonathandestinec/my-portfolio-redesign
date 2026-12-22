@@ -76,11 +76,34 @@ test.describe("proposal lifecycle", () => {
     const { admin, path } = await createAndSend(page, "E2E Options Co");
     expect(path).toMatch(/^\/p\/e2e-options-co-[0-9A-Za-z]{22}$/);
 
-    const phone = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
+    const base = page.url().split("/desk")[0];
+    // Checking it myself leaves it "sent": from a device that has used the desk, and from "Open" alone.
+    const mine = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: base });
+    await mine.request.get(ENTRY);
+    await mine.clearCookies({ name: "__studio" });
+    const fresh = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: base });
+    const ticket = await page.locator('input[name="ticket"]').inputValue();
+    await fresh.request.post(`/api${path}/mine`, { form: { ticket } });
+    for (const ctx of [mine, fresh]) {
+      const me = await ctx.newPage();
+      await me.goto(path);
+      await expect(me.getByRole("heading", { name: /Proposal for E2E Options Co/ })).toBeVisible();
+    }
+    await page.waitForTimeout(1500); // views are written after the page is served
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Sent", exact: true })).toBeVisible();
+    await mine.close();
+    await fresh.close();
+
+    const phone = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: base });
     const client = await phone.newPage();
     const res = await client.goto(path);
     expect(res!.headers()["x-robots-tag"]).toContain("noindex");
     await expect(client.getByRole("heading", { name: /Proposal for E2E Options Co/ })).toBeVisible();
+    await expect(async () => {
+      await page.reload();
+      await expect(page.getByRole("heading", { name: "Viewed", exact: true })).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
     await expect(client.getByRole("heading", { name: "In your words" })).toBeVisible();
     await expect(client.getByText("We lose orders in WhatsApp")).toBeVisible();
     await expect(client.getByRole("heading", { name: "Not included" })).toBeVisible();

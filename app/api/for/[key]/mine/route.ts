@@ -1,19 +1,6 @@
-import { NextResponse } from "next/server";
-import { deviceCookie, deviceMark, gateEnv, ticketValid } from "@/lib/admin-gate";
+import { rememberAndShow } from "@/lib/proposals/visits";
 
-/** The desk's "Open the page": remembers this device as mine, then shows the page. Without a good ticket it only shows the page. */
+/** The desk's "Open": this device is mine, so its visits to the page aren't counted. */
 export async function POST(request: Request, ctx: RouteContext<"/api/for/[key]/mine">) {
-  const { key } = await ctx.params;
-  const ticket = await request.formData().then(
-    (f) => f.get("ticket"),
-    () => null,
-  );
-  // A relative address, so it stays on whichever host was asked.
-  const res = new NextResponse(null, { status: 303, headers: { Location: `/for/${encodeURIComponent(key)}` } });
-  const env = gateEnv();
-  const mark = deviceMark(env);
-  if (mark && typeof ticket === "string" && ticketValid(ticket, key, env)) {
-    res.cookies.set(deviceCookie(mark, new URL(request.url).protocol === "https:"));
-  }
-  return res;
+  return rememberAndShow(request, "/for", (await ctx.params).key);
 }

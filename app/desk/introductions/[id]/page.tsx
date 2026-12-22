@@ -12,6 +12,7 @@ import { foundLabel, INTRO_STATUS_LABEL, introductionGaps, introStatus, PAGE_LIN
 import { getIntroduction, introductionUrl } from "@/lib/proposals/introductions";
 import { currentOwner } from "@/lib/proposals/owner";
 import { formatDate } from "@/lib/proposals/snapshot";
+import { openAsMe } from "@/lib/proposals/visits";
 import { introductionSentAction, proposalFromIntroductionAction } from "../../actions";
 
 export const instant = false;
@@ -125,7 +126,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
               <Head title="The page they see" sub="Private. Only people with the link can open it." />
               <div className="actions">
                 <CopyButton text={url} label="Copy link" />
-                <OpenPage url={url} />
+                <OpenPage {...openAsMe(url)} label="Open the page" />
                 <Link href={`/desk/introductions/${id}/edit`} className="text-link">
                   Edit the words
                 </Link>

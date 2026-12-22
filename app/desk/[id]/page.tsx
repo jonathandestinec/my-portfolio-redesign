@@ -10,6 +10,7 @@ import { getBusiness, hasBankDetails, invoiceState, listInvoices, workingDaysLat
 import { invoiceUrl } from "@/lib/proposals/payments";
 import { getProposal, getSignatures, getVersion, getViews, hasUnsentChanges } from "@/lib/proposals/repo";
 import { clientUrl } from "@/lib/proposals/service";
+import { openAsMe } from "@/lib/proposals/visits";
 import { effectiveStatus } from "@/lib/proposals/status";
 import { WORK_TAGS } from "@/lib/proposals/tags";
 
@@ -64,6 +65,7 @@ async function EditProposal({ params }: PageProps<"/desk/[id]">) {
           url: invoiceUrl(inv),
         }))}
         link={row.version > 0 ? clientUrl(row) : null}
+        open={row.version > 0 ? openAsMe(clientUrl(row)) : null}
         logoUrl={row.content.clientLogoKey ? file(row.content.clientLogoKey) : null}
         catalog={workCatalog().map(({ key, name, summary, tags }) => ({ key, name, summary, tags }))}
         contracts={loadContracts()}

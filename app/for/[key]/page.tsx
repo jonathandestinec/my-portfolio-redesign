@@ -1,15 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
 import { after, connection } from "next/server";
 import { IntroductionView } from "@/components/proposals/IntroductionView";
 import { Unavailable } from "@/components/proposals/Notice";
-import { DEVICE_COOKIE, GATE_COOKIE, gateEnv, isOwnBrowser, isOwnDevice } from "@/lib/admin-gate";
 import { workCatalog } from "@/lib/proposals/content";
 import { proposalsConfigured } from "@/lib/proposals/db";
-import { isAheadOfTime, isPreviewBot } from "@/lib/proposals/introduction-types";
 import { getIntroductionByKey, introductionPath, recordIntroductionView } from "@/lib/proposals/introductions";
-import { clientIp, ipHash } from "@/lib/proposals/security";
+import { clientVisit } from "@/lib/proposals/visits";
 import { SITE_NAME } from "@/lib/seo";
 
 // A private page per business: rendered per request, never cached or indexed.
@@ -37,14 +34,8 @@ async function ClientIntroduction({ params }: Props) {
   if (!row) return <Unavailable what="page" />;
 
   // Count it only once it's sent, and only when it's them: not me checking it, nor software loading it.
-  const h = await headers();
-  const agent = h.get("user-agent");
-  const jar = await cookies();
-  const env = gateEnv();
-  const mine = isOwnBrowser(jar.get(GATE_COOKIE)?.value, env) || isOwnDevice(jar.get(DEVICE_COOKIE)?.value, env);
-  if (row.sentAt && !mine && !isPreviewBot(agent) && !isAheadOfTime(h)) {
-    after(() => recordIntroductionView(row.id, ipHash(clientIp(h)), agent));
-  }
+  const visit = row.sentAt ? await clientVisit() : null;
+  if (visit) after(() => recordIntroductionView(row.id, visit.ipHash, visit.userAgent));
 
   const catalog = new Map(workCatalog().map((w) => [w.key, w]));
   const work = row.content.work.flatMap((w) => {
