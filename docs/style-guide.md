@@ -51,7 +51,7 @@ Section titles are body size at weight 500. Emphasis comes from weight and ink, 
 - **Cards and lists:** 1px `--line` border, 14px corners, no shadow.
 - **Handwritten note:** Caveat with a small drawn arrow, at most one per screen (`Lead.tsx`).
 - **Client pages:** wordmark × client logo at the top, then the same lead text and sections (`ProposalView.tsx`).
-- **Introductions:** the first hello to a business (`IntroductionView.tsx`). Their logo in a 96px white tile with "made for you :)", a pixel scene that fits their trade, one idea in lead text, bordered lists, and one 44px button. No price and no chasing.
+- **Introductions:** the first hello to a business (`IntroductionView.tsx`). Their logo in a 56px-high white tile, level with my wordmark, with "made for you :)", a pixel scene that fits their trade, one idea in lead text, bordered lists, and one 44px button. No price and no chasing.
 
 ## Pixel art and stickers
 
