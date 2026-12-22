@@ -1,15 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { GATE_COOKIE, GATE_MAX_AGE, decide, isProposalPath } from "@/lib/admin-gate";
+import { DEVICE_COOKIE, GATE_COOKIE, GATE_MAX_AGE, decide, deviceCookie, deviceMark, gateEnv, isOwnDevice, isProposalPath } from "@/lib/admin-gate";
 
 const NO_INDEX = "noindex, nofollow, noarchive";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const decision = decide(pathname, request.cookies.get(GATE_COOKIE)?.value, {
-    entryPath: process.env.ADMIN_ENTRY_PATH,
-    token: process.env.ADMIN_GATE_TOKEN,
-    dev: process.env.NODE_ENV === "development",
-  });
+  const env = gateEnv();
+  const decision = decide(pathname, request.cookies.get(GATE_COOKIE)?.value, { ...env, dev: process.env.NODE_ENV === "development" });
+  const secure = request.nextUrl.protocol === "https:";
+  // Using the desk is what makes a device mine: its visits to client pages stop counting.
+  const rememberDevice = (res: NextResponse) => {
+    const mark = deviceMark(env);
+    if (mark && !isOwnDevice(request.cookies.get(DEVICE_COOKIE)?.value, env)) res.cookies.set(deviceCookie(mark, secure));
+  };
 
   switch (decision.kind) {
     case "pass": {
@@ -25,11 +28,12 @@ export function proxy(request: NextRequest) {
       const res = NextResponse.redirect(new URL("/keystatic", request.url));
       res.cookies.set(GATE_COOKIE, decision.token, {
         httpOnly: true,
-        secure: request.nextUrl.protocol === "https:",
+        secure,
         sameSite: "lax",
         path: "/",
         maxAge: GATE_MAX_AGE,
       });
+      rememberDevice(res);
       res.headers.set("X-Robots-Tag", NO_INDEX);
       res.headers.set("Cache-Control", "no-store");
       return res;
@@ -40,6 +44,7 @@ export function proxy(request: NextRequest) {
         pathname.startsWith("/keystatic/")
           ? NextResponse.rewrite(new URL("/keystatic", request.url))
           : NextResponse.next();
+      rememberDevice(res);
       res.headers.set("X-Robots-Tag", NO_INDEX);
       res.headers.set("Cache-Control", "no-store");
       return res;

@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { CopyButton } from "@/components/proposals/CopyButton";
 import { DeskHeader, NotSetUp, SignInFirst } from "@/components/proposals/DeskChrome";
 import { IntroMark } from "@/components/proposals/IntroMark";
+import { OpenPage } from "@/components/proposals/OpenPage";
 import { ago } from "@/lib/proposals/ago";
 import { proposalsConfigured } from "@/lib/proposals/db";
 import { foundLabel, INTRO_STATUS_LABEL, introductionGaps, introStatus, PAGE_LINK, webUrl } from "@/lib/proposals/introduction-types";
@@ -124,9 +125,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
               <Head title="The page they see" sub="Private. Only people with the link can open it." />
               <div className="actions">
                 <CopyButton text={url} label="Copy link" />
-                <a href={url} className="text-link" target="_blank" rel="noreferrer">
-                  Open the page
-                </a>
+                <OpenPage url={url} />
                 <Link href={`/desk/introductions/${id}/edit`} className="text-link">
                   Edit the words
                 </Link>
@@ -202,6 +201,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
                   <p className="m-0 muted" role="status">
                     {r.views ? `Opened ${r.views} time${r.views === 1 ? "" : "s"}, last ${ago(r.lastViewedAt!)}.` : "Not opened yet."}
                   </p>
+                  <p className="m-0 field__hint">Your own visits aren’t counted on any phone or computer where you’ve opened the desk.</p>
                   <form action={introductionSentAction.bind(null, id, false)}>
                     <button type="submit" className="text-link desk-plain">
                       It hasn’t gone yet

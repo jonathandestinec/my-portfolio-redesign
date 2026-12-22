@@ -155,9 +155,12 @@ test.describe("proposal lifecycle", () => {
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByText("Saved.")).toBeVisible();
     await page.getByRole("link", { name: "Done" }).click();
-    const link = (await page.getByRole("link", { name: "Open the page" }).getAttribute("href"))!;
-    expect(new URL(link).origin).toBe(new URL(page.url()).origin);
-    const path = new URL(link).pathname;
+    const [mine] = await Promise.all([page.context().waitForEvent("page"), page.getByRole("button", { name: "Open the page" }).click()]);
+    await mine.waitForURL(/\/for\//);
+    expect(new URL(mine.url()).origin).toBe(new URL(page.url()).origin);
+    const path = new URL(mine.url()).pathname;
+    expect(new URL(mine.url()).search).toBe("");
+    await mine.close();
     expect(path).toMatch(/^\/for\/e2e-bakes-[0-9A-Za-z]{22}$/);
     await page.getByRole("button", { name: "Mark as sent" }).click();
     await expect(page.getByText("Not opened yet.")).toBeVisible();
@@ -165,6 +168,10 @@ test.describe("proposal lifecycle", () => {
     const phone = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
     // The app drawing the link preview doesn't count, the person does.
     await phone.request.get(path, { headers: { "user-agent": "WhatsApp/2.23.20.0 A" } });
+    await phone.request.get(path, { headers: { "sec-purpose": "prefetch" } });
+    // A made-up ticket shows the page but doesn't make the device mine.
+    const forged = await phone.request.post(`/api${path}/mine`, { form: { ticket: "9999999999999.x" }, maxRedirects: 0 });
+    expect([forged.status(), forged.headers()["set-cookie"]]).toEqual([303, undefined]);
     const client = await phone.newPage();
     const res = await client.goto(path);
     expect(res!.headers()["x-robots-tag"]).toContain("noindex");
@@ -175,6 +182,22 @@ test.describe("proposal lifecycle", () => {
     const wide = await client.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(wide).toBe(false);
     await phone.close();
+
+    // My own visits don't count, even after the desk's cookie has run out.
+    const old = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
+    await old.request.get(ENTRY);
+    await old.clearCookies({ name: "__studio" });
+    expect((await old.cookies()).map((c) => c.name)).toContain("__mine");
+    expect((await old.request.get("/desk")).status()).toBe(404);
+    await (await old.newPage()).goto(path);
+    await old.close();
+    // The same from "Open the page" alone, when this address has never seen the desk.
+    const fresh = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
+    const ticket = await page.locator('input[name="ticket"]').inputValue();
+    await fresh.request.post(`/api${path}/mine`, { form: { ticket } });
+    expect((await fresh.cookies()).map((c) => c.name)).toEqual(["__mine"]);
+    await (await fresh.newPage()).goto(path);
+    await fresh.close();
 
     await expect(async () => {
       await page.reload();
