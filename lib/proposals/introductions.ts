@@ -33,7 +33,7 @@ const contentSchema = z.object({
   logoKey: file,
   markKey: file,
   cardKey: file,
-  scene: z.enum(["river", "cake", "lake"]).default("river"),
+  scene: z.enum(["river", "cake", "lake", "bench", "shop", "feast"]).default("river"),
   idea: t(400),
   opening: t(2000),
   noticed: z.array(z.object({ title: t(200), text: t(1000), seenIn: t(300), answer: t(500) })).max(8).default([]),

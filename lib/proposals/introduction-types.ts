@@ -8,6 +8,9 @@ export const SCENES = [
   { value: "river", label: "River (follows their time of day)" },
   { value: "cake", label: "Cake on an island" },
   { value: "lake", label: "Cakes by a lake" },
+  { value: "bench", label: "Cakes on a bench, with order cards" },
+  { value: "shop", label: "Cake shop by a river" },
+  { value: "feast", label: "Food under a canopy, with a scooter" },
 ] as const;
 export type IntroScene = (typeof SCENES)[number]["value"];
 
