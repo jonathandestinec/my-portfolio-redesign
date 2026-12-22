@@ -21,7 +21,7 @@ Uses [Bun](https://bun.sh).
 Copy `.env.example` to `.env.local`.
 
 - `GITHUB_TOKEN` (optional): a read-only token with no scopes, used for the GraphQL contribution calendar. Without it (or if that call fails) the site reads the public calendar at `github.com/users/<login>/contributions`. Only if both fail does the grid show data labelled "sample data" (cached for minutes only, so it recovers quickly).
-- `NEXT_PUBLIC_SITE_URL`: the public origin, no trailing slash. Drives the résumé PDF links, canonical URLs, sitemap, robots, RSS and OG URLs. Defaults to `https://www.destine.dev` when empty.
+- `NEXT_PUBLIC_SITE_URL` (optional, local only): e.g. `http://localhost:3000`, so links made in the desk open on your computer. Any other value is ignored: links to clients, payment returns, emails, canonical URLs, the sitemap, RSS and the résumé always use `https://www.destine.dev` (`lib/site-url.ts`).
 
 ## Editing content: the admin panel
 
@@ -123,7 +123,7 @@ Needs `db/migrations/0003_introductions.sql`, applied like the others.
 
 ## Before deploying
 
-- [x] Site URL: defaults to `https://www.destine.dev` (`lib/site-url.ts`), the address destine.dev settles on; set `NEXT_PUBLIC_SITE_URL` only to change it.
+- [x] Site URL: defaults to `https://www.destine.dev` (`lib/site-url.ts`), the address destine.dev settles on; change it there if the domain ever changes.
 - [ ] Review the two blog posts (Writing in the admin panel), or tick *Draft* on them.
 - [ ] Confirm the drafted experience, education, stack notes and case-study text in the admin panel.
 - [ ] Clean the test lot on the live AgroHub `/lots` page, run `bun run capture agrohub`, and upload the new screenshots in the admin panel.

@@ -13,6 +13,7 @@ export default defineConfig({
       // Proposals: treat the gated visitor as the owner (ignored on Vercel), and let
       // Node's fetch use the sandbox proxy where one is set. DATABASE_URL comes from
       // .env.local and must point at a non-production branch.
+      NEXT_PUBLIC_SITE_URL: "http://localhost:3100",
       PROPOSALS_TEST_OWNER: "1",
       PROPOSALS_EMAIL_DISABLED: "1",
       NODE_USE_ENV_PROXY: "1",

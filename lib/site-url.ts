@@ -1,13 +1,12 @@
-/** Public origin of the site: the address destine.dev settles on. Set NEXT_PUBLIC_SITE_URL to override. */
-export const DEFAULT_SITE_URL = 'https://www.destine.dev'
-
-export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
-}
+/** The live address, and the only one search engines, sharing cards and clients are given. */
+export const CANONICAL_URL = 'https://www.destine.dev'
 
 /**
- * The address search engines and sharing cards should use: always the live
- * domain, whatever NEXT_PUBLIC_SITE_URL says, so previews and an old value in
- * the environment can't point Google at another host.
+ * Origin for links that leave the site: client pages, invoices, payment returns, emails.
+ * Always the live domain, so an old address in the environment can't reach a client.
+ * NEXT_PUBLIC_SITE_URL only counts when it points at this computer.
  */
-export const CANONICAL_URL = 'https://www.destine.dev'
+export function siteUrl(): string {
+  const local = process.env.NEXT_PUBLIC_SITE_URL
+  return local && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(local) ? local.replace(/\/$/, '') : CANONICAL_URL
+}
