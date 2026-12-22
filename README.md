@@ -97,7 +97,7 @@ Editing after sending is fine: save, then **Send update**. The client can only s
 
 **Local development.** Put a Neon *dev branch* URL in `.env.local` as `DATABASE_URL` (never production: the tests write to it). Without `ADMIN_GITHUB_ID`, `next dev` lets you into `/desk` without signing in. Files go to `.data/` when there is no Blob token. In a sandbox behind a proxy, run Node with `NODE_USE_ENV_PROXY=1`.
 
-To apply migrations, in order: `DATABASE_URL=... bun scripts/migrate.ts db/migrations/0001_proposals.sql`, then `0002_options_invoices_discovery.sql`.
+To apply migrations, in order: `DATABASE_URL=... bun scripts/migrate.ts db/migrations/0001_proposals.sql`, then `0002_options_invoices_discovery.sql` and `0003_introductions.sql`.
 
 | Variable | Where | Purpose |
 | --- | --- | --- |
@@ -107,6 +107,19 @@ To apply migrations, in order: `DATABASE_URL=... bun scripts/migrate.ts db/migra
 | `BLOB_READ_WRITE_TOKEN` | Vercel (added by connecting the Blob store) | Private file storage |
 | `RESEND_API_KEY`, `PROPOSALS_NOTIFY_EMAIL` | Vercel | Opened, signed and paid emails to you |
 | `PAYSTACK_SECRET_KEY` | Vercel (you add it) | Online invoice payments |
+
+## Introductions
+
+For a business you haven't spoken to yet: a private page at `/for/<business>-<random>` that opens with their logo and an idea, then what you noticed as a customer, what you'd propose, what changes for them, similar work and one button to message you on WhatsApp. It asks for nothing and shows no price. The page, the research, the photo card and the message that goes with it live together at `/desk/introductions`.
+
+1. **New introduction**, then fill in the words and upload their logo and the photo card. The desk lists what is still missing.
+2. **Copy link** and check the page. Your own visits aren't counted.
+3. Send the card and the message yourself, then **Mark as sent**. From then on the desk shows when the page is opened (link previews drawn by WhatsApp and other apps are ignored).
+4. When they reply, **Start a proposal** carries over the business, the contact, the logo, the similar work and your findings. Replace the findings with their own words before you send it.
+
+The words are in Neon and the pictures in the private Blob store, like proposals: never put a business's name or research in this public repo. Pages send `noindex` and `no-store` and stay out of the sitemap. Pixel scenes are chosen per page and live in `lib/pixel/`.
+
+Needs `db/migrations/0003_introductions.sql`, applied like the others.
 
 ## Before deploying
 

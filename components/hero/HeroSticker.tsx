@@ -10,22 +10,22 @@ import { PixelsAvatar } from "@winkfold/avatars/server";
 
 /** Sticker slapped next to the hero greeting. It sits in an inline box one
  *  line tall so it never changes the heading's line height. */
-export function HeroSticker() {
+export function HeroSticker({ avatar = "pixels/spark" }: { avatar?: "pixels/spark" | "pixels/crown" }) {
   return (
     <span className="hero-sticker" aria-hidden="true">
       {/* Centring and tilt live on this wrapper. */}
       <span className="hero-sticker__art">
-        <PixelsAvatar avatar="pixels/spark" size="100%" motion="auto" />
+        <PixelsAvatar avatar={avatar} size="100%" motion="auto" />
       </span>
     </span>
   );
 }
 
 /** A second one, small, sitting on the footer line. */
-export function FooterSticker() {
+export function FooterSticker({ avatar = "pixels/crown" }: { avatar?: "pixels/spark" | "pixels/crown" }) {
   return (
     <span className="footer-sticker" aria-hidden="true">
-      <PixelsAvatar avatar="pixels/crown" size="100%" motion="auto" />
+      <PixelsAvatar avatar={avatar} size="100%" motion="auto" />
     </span>
   );
 }

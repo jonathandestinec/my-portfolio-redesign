@@ -1,10 +1,11 @@
 import { sql } from "drizzle-orm";
 import { bigint, integer, jsonb, pgTable, primaryKey, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import type { DiscoveryNotes } from "./discovery-types";
+import type { IntroductionContent } from "./introduction-types";
 import type { InvoiceDetails } from "./invoice-types";
 import type { ProposalContent, Snapshot, StoredStatus } from "./types";
 
-// Mirrors db/migrations/0001_proposals.sql.
+// Mirrors db/migrations/.
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 
@@ -112,5 +113,26 @@ export const discoveries = pgTable("discoveries", {
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
 
+export const introductions = pgTable("introductions", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  business: text("business").notNull().default(""),
+  slug: text("slug").notNull(),
+  token: text("token").notNull().unique(),
+  content: jsonb("content").$type<IntroductionContent>().notNull(),
+  sentAt: ts("sent_at"),
+  proposalId: uuid("proposal_id").references(() => proposals.id, { onDelete: "set null" }),
+  createdAt: ts("created_at").notNull().defaultNow(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+export const introductionViews = pgTable("introduction_views", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  introductionId: uuid("introduction_id").notNull().references(() => introductions.id, { onDelete: "cascade" }),
+  viewedAt: ts("viewed_at").notNull().defaultNow(),
+  ipHash: text("ip_hash"),
+  userAgent: text("user_agent"),
+});
+
+export type IntroductionRow = typeof introductions.$inferSelect;
 export type InvoiceRow = typeof invoices.$inferSelect;
 export type DiscoveryRow = typeof discoveries.$inferSelect;

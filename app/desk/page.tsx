@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { DeskHeader, DeskTabs, NotSetUp, SignInFirst } from "@/components/proposals/DeskChrome";
 import { proposalsConfigured } from "@/lib/proposals/db";
+import { ago } from "@/lib/proposals/ago";
 import { formatMoney } from "@/lib/proposals/money";
 import { currentOwner } from "@/lib/proposals/owner";
 import { listProposals } from "@/lib/proposals/repo";
@@ -11,14 +12,6 @@ import { STATUS_LABEL } from "@/lib/proposals/status";
 import { createAction } from "./actions";
 
 export const instant = false;
-
-const ago = (d: Date) => {
-  const mins = Math.round((Date.now() - d.getTime()) / 60000);
-  if (mins < 60) return `${Math.max(mins, 1)} min ago`;
-  const hours = Math.round(mins / 60);
-  if (hours < 48) return `${hours} h ago`;
-  return formatDate(d);
-};
 
 async function DeskHome() {
   await connection(); // always per request, even when no cookie or header is read
