@@ -5,7 +5,7 @@ import { z } from "zod";
 import { siteUrl } from "@/lib/site-url";
 import { db, schema } from "./db";
 import { getBusiness } from "./invoices";
-import { emptyIntroduction, type IntroductionContent } from "./introduction-types";
+import { CITIES, emptyIntroduction, fillCity, type IntroductionContent } from "./introduction-types";
 import type { IntroductionRow } from "./schema";
 import { readFile, saveFile } from "./storage";
 import { newToken, proposalKey, slugify, tokenFromKey } from "./tokens";
@@ -44,6 +44,7 @@ const contentSchema = z.object({
   work: z.array(z.object({ key: z.string().max(120), note: t(500), kind: t(60) })).max(4).default([]),
   about: t(2000),
   closing: t(1000),
+  basedIn: z.enum(CITIES).default("Abuja"),
   replyTo: t(40),
   message: t(2000),
 });
@@ -134,7 +135,7 @@ export const introductionUrl = (r: Pick<IntroductionRow, "slug" | "token">) => `
  * spoken.
  */
 export function seedFromIntroduction(r: Pick<IntroductionRow, "business" | "content">): Partial<ProposalContent> {
-  const c = r.content;
+  const c = fillCity(r.content);
   const found = c.noticed.filter((n) => n.title.trim()).map((n) => [n.title.trim(), n.text.trim()].filter(Boolean).join(": "));
   return {
     clientName: r.business.trim(),

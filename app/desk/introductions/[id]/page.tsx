@@ -8,7 +8,7 @@ import { IntroMark } from "@/components/proposals/IntroMark";
 import { OpenPage } from "@/components/proposals/OpenPage";
 import { ago } from "@/lib/proposals/ago";
 import { proposalsConfigured } from "@/lib/proposals/db";
-import { foundLabel, INTRO_STATUS_LABEL, introductionGaps, introStatus, PAGE_LINK, webUrl } from "@/lib/proposals/introduction-types";
+import { fillCity, foundLabel, INTRO_STATUS_LABEL, introductionGaps, introStatus, PAGE_LINK, webUrl } from "@/lib/proposals/introduction-types";
 import { getIntroduction, introductionUrl } from "@/lib/proposals/introductions";
 import { currentOwner } from "@/lib/proposals/owner";
 import { formatDate } from "@/lib/proposals/snapshot";
@@ -44,7 +44,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
   const { id } = await params;
   const r = await getIntroduction(id);
   if (!r) notFound();
-  const c = r.content;
+  const c = fillCity(r.content);
   const status = introStatus(r, r.views);
   const gaps = introductionGaps(r.business, c);
   const url = introductionUrl(r);

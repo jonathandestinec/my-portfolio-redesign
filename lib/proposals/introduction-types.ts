@@ -10,6 +10,10 @@ export const SCENES = [
 ] as const;
 export type IntroScene = (typeof SCENES)[number]["value"];
 
+/** Where I say I'm based. Abuja is home; Benin City is for businesses there. */
+export const CITIES = ["Abuja", "Benin City"] as const;
+export type City = (typeof CITIES)[number];
+
 /** One thing seen as a customer. `seenIn` and `answer` are notes for the desk; the client never sees them. */
 export type Noticed = { title: string; text: string; seenIn: string; answer: string };
 export type IntroStep = { title: string; text: string };
@@ -48,6 +52,8 @@ export type IntroductionContent = {
   work: IntroWork[];
   about: string;
   closing: string;
+  /** The city that MY_CITY becomes, chosen per business. */
+  basedIn: City;
   /** Your own WhatsApp number: where the button on their page goes. */
   replyTo: string;
   /** The text sent under the card. PAGE_LINK becomes the real link when copied. */
@@ -55,6 +61,21 @@ export type IntroductionContent = {
 };
 
 export const PAGE_LINK = "[page link]";
+/** Type this anywhere in the words, and it becomes the city chosen for that business. */
+export const MY_CITY = "[my city]";
+
+/** The words as they go out: every MY_CITY replaced. Words that name a city themselves are left alone. */
+export function fillCity(c: IntroductionContent): IntroductionContent {
+  const fill = (v: unknown): unknown =>
+    typeof v === "string"
+      ? v.replaceAll(MY_CITY, c.basedIn)
+      : Array.isArray(v)
+        ? v.map(fill)
+        : v && typeof v === "object"
+          ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))
+          : v;
+  return fill(c) as IntroductionContent;
+}
 
 export const emptyIntroduction = (): IntroductionContent => ({
   shortName: "",
@@ -79,8 +100,9 @@ export const emptyIntroduction = (): IntroductionContent => ({
   work: [],
   about: "I’m a full-stack developer. I start with how a business really runs, then build only what it needs.",
   closing: "Send me a message whenever it suits you. Tell me how things run today and what you’d change, and we’ll take it from there.",
+  basedIn: "Abuja",
   replyTo: "",
-  message: `Hello. I’m Destine, a developer in Nigeria. I put together an idea for your business.\n\nIt’s all here: ${PAGE_LINK}\n\nIf it interests you, message me whenever it suits you.`,
+  message: `Hello. I’m Destine, a developer in ${MY_CITY}. I put together an idea for your business.\n\nIt’s all here: ${PAGE_LINK}\n\nIf it interests you, message me whenever it suits you.`,
 });
 
 /** A phone number as wa.me wants it: country code first, digits only. Local 0-numbers are Nigerian. Null when it can't be one. */

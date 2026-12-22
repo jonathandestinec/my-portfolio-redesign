@@ -4,11 +4,13 @@ import { IntroductionView } from '@/components/proposals/IntroductionView'
 import { CAKE_H, CAKE_LAYERS, CAKE_W } from '@/lib/pixel/cake'
 import {
   emptyIntroduction,
+  fillCity,
   foundLabel,
   introductionGaps,
   introStatus,
   isAheadOfTime,
   isPreviewBot,
+  MY_CITY,
   PAGE_LINK,
   replyLink,
   waNumber,
@@ -61,6 +63,24 @@ test('the desk says what is missing, and nothing once it’s ready', () => {
   expect(introductionGaps('', emptyIntroduction()).length).toBeGreaterThan(5)
   expect(introductionGaps('Acme Foods', full)).toEqual([])
   expect(introductionGaps('Acme Foods', { ...full, message: 'Hello' }).join()).toContain(PAGE_LINK)
+})
+
+describe('the city I say I’m in', () => {
+  const c = { ...full, opening: `I’m Destine, a developer in ${MY_CITY}.`, gains: [`Made in ${MY_CITY}`] }
+  test('is Abuja unless I pick another, everywhere it’s mentioned', () => {
+    expect(emptyIntroduction().basedIn).toBe('Abuja')
+    expect(fillCity(c).opening).toBe('I’m Destine, a developer in Abuja.')
+    expect(fillCity(c).message).toContain('a developer in Abuja.')
+    const benin = fillCity({ ...c, basedIn: 'Benin City' })
+    expect(benin.opening).toBe('I’m Destine, a developer in Benin City.')
+    expect(benin.gains).toEqual(['Made in Benin City'])
+    expect(JSON.stringify(benin)).not.toContain(MY_CITY)
+    expect(benin.message).toContain(PAGE_LINK)
+  })
+  test('words typed with a city in them stay exactly as they were', () => {
+    const typed = { ...full, opening: 'I’m Destine, a developer in Benin City.', message: 'I’m in Benin City. [page link]' }
+    expect(fillCity(typed)).toEqual(typed)
+  })
 })
 
 test('status follows what happened', () => {

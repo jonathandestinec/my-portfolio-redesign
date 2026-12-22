@@ -168,6 +168,9 @@ test.describe("proposal lifecycle", () => {
     await page.getByLabel("Short name").fill("E2E Bakes");
     await page.getByLabel("Speak to").fill("Ada");
     await page.getByLabel("The idea").fill("I have an idea for E2E Bakes.");
+    await expect(page.getByLabel("You’re based in")).toHaveValue("Abuja");
+    await page.getByLabel("You’re based in").selectOption("Benin City");
+    await page.getByLabel(/^Hello/).fill("I’m Destine, a developer in [my city].");
     await page.getByLabel("Pixel scene").selectOption("cake");
     await page.getByRole("button", { name: "Add something" }).click();
     await page.getByLabel("What you noticed, 1").fill("Prices are spread out");
@@ -199,6 +202,7 @@ test.describe("proposal lifecycle", () => {
     const res = await client.goto(path);
     expect(res!.headers()["x-robots-tag"]).toContain("noindex");
     await expect(client.getByRole("heading", { name: "Hi Ada." })).toBeVisible();
+    await expect(client.getByText("I’m Destine, a developer in Benin City.")).toBeVisible();
     await expect(client.getByText("Seen in captions")).toHaveCount(0);
     await expect(client.getByRole("link", { name: "Message me on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/2348000000000\?text=/);
     expect((await client.request.get(path.replace("/for/", "/api/for/") + "/logo")).headers()["content-type"]).toBe("image/jpeg");

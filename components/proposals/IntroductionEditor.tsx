@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { deleteIntroductionAction, saveIntroductionAction } from "@/app/desk/actions";
-import { fileKey, introductionGaps, PAGE_LINK, SCENES, type IntroductionContent, type IntroFile, type IntroScene } from "@/lib/proposals/introduction-types";
+import { CITIES, type City, fileKey, introductionGaps, MY_CITY, PAGE_LINK, SCENES, type IntroductionContent, type IntroFile, type IntroScene } from "@/lib/proposals/introduction-types";
 import { Field, move, Panel, RowTools, TextList } from "./fields";
 
 type Work = { key: string; name: string; summary: string };
@@ -124,6 +124,16 @@ export function IntroductionEditor({ id, initialBusiness, initial, catalog }: { 
             {text("foundOn", "Found on", "e.g. Instagram")}
             {text("foundUrl", "Address of that page", "Starts with https://")}
             {text("checkedOn", "Last checked", "e.g. 22 Dec 2026")}
+            <Field
+              label="You’re based in"
+              hint={JSON.stringify(c).includes(MY_CITY) ? `${MY_CITY} in your words becomes this.` : `Your words don’t use ${MY_CITY}, so this changes nothing.`}
+            >
+              <select className="field__input" value={c.basedIn} onChange={(e) => set("basedIn", e.target.value as City)}>
+                {CITIES.map((city) => (
+                  <option key={city}>{city}</option>
+                ))}
+              </select>
+            </Field>
           </div>
         </Panel>
 
@@ -166,7 +176,7 @@ export function IntroductionEditor({ id, initialBusiness, initial, catalog }: { 
 
         <Panel title="Opening">
           {text("idea", "The idea", "One sentence, in large type under the greeting.")}
-          {area("opening", "Hello", 4, "Who you are and why you’re writing. Blank lines start new paragraphs.")}
+          {area("opening", "Hello", 4, `Who you are and why you’re writing. ${MY_CITY} becomes the city you picked. Blank lines start new paragraphs.`)}
         </Panel>
 
         <Panel title="What you noticed" sub="Kind and true: things you saw, not guesses. They see the title and the text; the rest is for you.">
@@ -245,7 +255,7 @@ export function IntroductionEditor({ id, initialBusiness, initial, catalog }: { 
         </Panel>
 
         <Panel title="The message">
-          {area("message", "Sent under the card", 8, `${PAGE_LINK} becomes the real link when you copy it.`)}
+          {area("message", "Sent under the card", 8, `${PAGE_LINK} becomes the real link when you copy it, and ${MY_CITY} the city you picked.`)}
         </Panel>
       </div>
 
