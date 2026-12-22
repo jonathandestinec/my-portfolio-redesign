@@ -22,6 +22,7 @@ import { STATUS_LABEL, isEditable } from "@/lib/proposals/status";
 import { placeholders } from "@/lib/proposals/template";
 import { emptyOption, type ProposalContent, type ProposalOption, type Status } from "@/lib/proposals/types";
 import { Field, move, Panel, RowTools, TextList } from "./fields";
+import { OpenPage } from "./OpenPage";
 import { SignaturePad, type SignatureMethod, type SignaturePadHandle } from "./SignaturePad";
 
 const KNOWN = new Set([
@@ -201,6 +202,8 @@ export function ProposalEditor(props: {
   expiresAt: string | null;
   acceptedAt: string | null;
   link: string | null;
+  /** For opening their page as me: from openAsMe(). */
+  open: { action: string; ticket: string } | null;
   logoUrl: string | null;
   discoveryUrl: string | null;
   catalog: CatalogEntry[];
@@ -545,7 +548,7 @@ export function ProposalEditor(props: {
                 {msg.text}
               </p>
             ) : null}
-            {props.link ? <CopyLink link={props.link} label="Client link" /> : null}
+            {props.link ? <CopyLink link={props.link} label="Client link" open={props.open} /> : null}
             {props.expiresAt && status !== "signed" ? <p className="m-0 muted text-[14px]">Valid until {fmt(props.expiresAt)}</p> : null}
           </Panel>
 
@@ -723,7 +726,7 @@ function InvoicesPanel({ id, invoices, accepted, businessReady }: { id: string; 
   );
 }
 
-function CopyLink({ link, label }: { link: string; label: string }) {
+function CopyLink({ link, label, open }: { link: string; label: string; open?: { action: string; ticket: string } | null }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="desk-link">
@@ -740,10 +743,15 @@ function CopyLink({ link, label }: { link: string; label: string }) {
         >
           {copied ? "Copied" : "Copy link"}
         </button>
-        <a href={link} className="text-link" target="_blank" rel="noreferrer">
-          Open
-        </a>
+        {open ? (
+          <OpenPage {...open} label="Open" />
+        ) : (
+          <a href={link} className="text-link" target="_blank" rel="noreferrer">
+            Open
+          </a>
+        )}
       </div>
+      {open ? <p className="m-0 field__hint">Your own visits aren’t counted on any phone or computer where you’ve opened the desk.</p> : null}
     </div>
   );
 }

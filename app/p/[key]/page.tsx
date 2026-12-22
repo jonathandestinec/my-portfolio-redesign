@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { after, connection } from "next/server";
 import { Notice, Unavailable } from "@/components/proposals/Notice";
 import { ProposalView } from "@/components/proposals/ProposalView";
@@ -9,11 +9,11 @@ import { UnlockForm } from "@/components/proposals/UnlockForm";
 import { proposalsConfigured } from "@/lib/proposals/db";
 import { notifyOwner } from "@/lib/proposals/email";
 import { getSignatures, recordView } from "@/lib/proposals/repo";
-import { clientIp, ipHash } from "@/lib/proposals/security";
 import { formatDate } from "@/lib/proposals/snapshot";
 import { formatMoney } from "@/lib/proposals/money";
 import { invoiceKey, invoiceState, listInvoices, type InvoiceRow } from "@/lib/proposals/invoices";
 import { clientAccess, clientApi, clientUrl, signedBy } from "@/lib/proposals/service";
+import { clientVisit } from "@/lib/proposals/visits";
 
 // A private page per client: rendered per request, never cached or indexed.
 export const instant = false;
@@ -45,17 +45,20 @@ async function ClientProposalPage({ params }: Props) {
   }
 
   const { row, snapshot, status, contentSha256 } = access;
-  const h = await headers();
+  // Only their visits count: mine don't mark it viewed or send the "Opened" email.
+  const visit = await clientVisit();
   const firstView = row.status === "sent";
-  after(async () => {
-    await recordView(row, ipHash(clientIp(h)), h.get("user-agent"));
-    if (firstView) {
-      await notifyOwner({
-        subject: `Opened: proposal for ${snapshot.client.name}`,
-        text: `${snapshot.client.name} opened their proposal (version ${snapshot.version}).\n\n${clientUrl(row)}`,
-      });
-    }
-  });
+  if (visit) {
+    after(async () => {
+      await recordView(row, visit.ipHash, visit.userAgent);
+      if (firstView) {
+        await notifyOwner({
+          subject: `Opened: proposal for ${snapshot.client.name}`,
+          text: `${snapshot.client.name} opened their proposal (version ${snapshot.version}).\n\n${clientUrl(row)}`,
+        });
+      }
+    });
+  }
 
   const [sigs, invoices] = await Promise.all([getSignatures(row.id, row.version), status === "signed" ? listInvoices(row.id) : []]);
   return (
