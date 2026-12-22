@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, test, vi } from 'vitest'
 import { IntroductionView } from '@/components/proposals/IntroductionView'
+import { BENCH } from '@/lib/pixel/bench'
 import { CAKE } from '@/lib/pixel/cake'
+import { FEAST } from '@/lib/pixel/feast'
 import { LAKE } from '@/lib/pixel/lake'
+import { SHOP } from '@/lib/pixel/shop'
 import { STILL_H, STILL_W } from '@/lib/pixel/still'
 import {
   emptyIntroduction,
@@ -136,11 +139,15 @@ describe('the page they see', () => {
     expect(screen.queryByText(/Our answer/)).toBeNull()
     expect(screen.getByText('I build full stack applications and the automations behind them.')).toBeInTheDocument()
   })
-  test('each scene shows its own picture', () => {
-    const { rerender } = render(<IntroductionView business="Acme Foods" content={{ ...full, scene: 'lake' }} work={[]} logoUrl={null} />)
-    expect(screen.getByRole('img', { name: LAKE.label })).toBeInTheDocument()
-    rerender(<IntroductionView business="Acme Foods" content={{ ...full, scene: 'cake' }} work={[]} logoUrl={null} />)
-    expect(screen.getByRole('img', { name: CAKE.label })).toBeInTheDocument()
+  test.each([
+    ['cake', CAKE],
+    ['lake', LAKE],
+    ['bench', BENCH],
+    ['shop', SHOP],
+    ['feast', FEAST],
+  ] as const)('the %s scene shows its own picture', (scene, still) => {
+    render(<IntroductionView business="Acme Foods" content={{ ...full, scene }} work={[]} logoUrl={null} />)
+    expect(screen.getByRole('img', { name: still.label })).toBeInTheDocument()
   })
   test('an empty one still opens, with no dead button', () => {
     render(<IntroductionView business="" content={emptyIntroduction()} work={[]} logoUrl={null} />)
@@ -149,7 +156,7 @@ describe('the page they see', () => {
   })
 })
 
-test.each([CAKE, LAKE])('$src: the moving cells stay inside the frame', (still) => {
+test.each([CAKE, LAKE, BENCH, SHOP, FEAST])('$src: the moving cells stay inside the frame', (still) => {
   for (const [x, y, w] of still.layers.flatMap((l) => l.runs)) {
     expect(x).toBeGreaterThanOrEqual(0)
     expect(x + w).toBeLessThanOrEqual(STILL_W)
