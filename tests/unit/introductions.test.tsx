@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, test, vi } from 'vitest'
 import { IntroductionView } from '@/components/proposals/IntroductionView'
-import { CAKE_H, CAKE_LAYERS, CAKE_W } from '@/lib/pixel/cake'
+import { CAKE } from '@/lib/pixel/cake'
+import { LAKE } from '@/lib/pixel/lake'
+import { STILL_H, STILL_W } from '@/lib/pixel/still'
 import {
   emptyIntroduction,
   fillCity,
@@ -134,6 +136,12 @@ describe('the page they see', () => {
     expect(screen.queryByText(/Our answer/)).toBeNull()
     expect(screen.getByText('I build full stack applications and the automations behind them.')).toBeInTheDocument()
   })
+  test('each scene shows its own picture', () => {
+    const { rerender } = render(<IntroductionView business="Acme Foods" content={{ ...full, scene: 'lake' }} work={[]} logoUrl={null} />)
+    expect(screen.getByRole('img', { name: LAKE.label })).toBeInTheDocument()
+    rerender(<IntroductionView business="Acme Foods" content={{ ...full, scene: 'cake' }} work={[]} logoUrl={null} />)
+    expect(screen.getByRole('img', { name: CAKE.label })).toBeInTheDocument()
+  })
   test('an empty one still opens, with no dead button', () => {
     render(<IntroductionView business="" content={emptyIntroduction()} work={[]} logoUrl={null} />)
     expect(screen.queryByRole('heading', { name: 'What I noticed' })).toBeNull()
@@ -141,10 +149,10 @@ describe('the page they see', () => {
   })
 })
 
-test('the cake scene draws inside its frame', () => {
-  for (const [x, y, w] of CAKE_LAYERS.flatMap((l) => l.runs)) {
+test.each([CAKE, LAKE])('$src: the moving cells stay inside the frame', (still) => {
+  for (const [x, y, w] of still.layers.flatMap((l) => l.runs)) {
     expect(x).toBeGreaterThanOrEqual(0)
-    expect(x + w).toBeLessThanOrEqual(CAKE_W)
-    expect(y).toBeLessThan(CAKE_H)
+    expect(x + w).toBeLessThanOrEqual(STILL_W)
+    expect(y).toBeLessThan(STILL_H)
   }
 })

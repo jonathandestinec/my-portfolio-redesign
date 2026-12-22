@@ -57,7 +57,7 @@ Section titles are body size at weight 500. Emphasis comes from weight and ink, 
 ## Pixel art and stickers
 
 - **Pixel scene:** palms and a house by a river, drawn in cells from `lib/pixel/scene.ts`. It follows the visitor's time of day, season and holidays. New scenes reuse its palettes.
-- **Scenes for introductions:** a still picture with one pixel per cell in `public/pixel/`, scaled up without smoothing, and only the moving cells drawn over it (`lib/pixel/cake.ts`).
+- **Scenes for introductions:** a still picture with one pixel per cell in `public/pixel/`, scaled up without smoothing, and only the moving cells drawn over it (`lib/pixel/still.ts`). Cake on an island for bakeries, cakes by a lake for cakes made to order.
 - **Stickers:** the Pixels set from [Winkfold](https://winkfold.akoder.xyz) (MIT, `@winkfold/avatars`). Spark sits beside the hero greeting, tilted -8 degrees. Crown sits on the footer line, tilted 6 degrees. On an introduction they swap: Crown is the business, Spark is me on the footer line.
 - One sticker per spot. Stick to the Pixels set so stickers and scenes look like one hand drew them.
 

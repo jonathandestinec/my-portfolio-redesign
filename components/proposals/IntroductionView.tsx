@@ -1,16 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CakeScene } from "@/components/hero/CakeScene";
 import { FooterSticker, HeroSticker } from "@/components/hero/HeroSticker";
 import { PixelScene } from "@/components/hero/PixelScene";
+import { StillScene } from "@/components/hero/StillScene";
 import { Wordmark } from "@/components/layout/Wordmark";
+import { CAKE } from "@/lib/pixel/cake";
+import { LAKE } from "@/lib/pixel/lake";
+import type { Still } from "@/lib/pixel/still";
 import { paragraphs } from "@/lib/proposals/blocks";
-import { replyLink, type IntroductionContent, type IntroWork } from "@/lib/proposals/introduction-types";
+import { replyLink, type IntroductionContent, type IntroScene, type IntroWork } from "@/lib/proposals/introduction-types";
 import type { CatalogItem } from "@/lib/proposals/snapshot";
 import { SITE_NAME } from "@/lib/seo";
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
+const STILLS: Partial<Record<IntroScene, Still>> = { cake: CAKE, lake: LAKE };
 const COUNT = ["", "One project", "Two projects", "Three projects", "Four projects"];
 
 function Section({ id, title, sub, children }: { id: string; title: string; sub?: string; children: ReactNode }) {
@@ -64,6 +68,7 @@ export function IntroductionView({
   const steps = c.steps.filter((s) => s.title.trim());
   const gains = c.gains.filter((g) => g.trim());
   const reply = replyLink(c);
+  const still = STILLS[c.scene];
 
   return (
     <main id="content" className="pp">
@@ -94,7 +99,7 @@ export function IntroductionView({
             </span>
           </span>
         </div>
-        {c.scene === "cake" ? <CakeScene /> : <PixelScene />}
+        {still ? <StillScene scene={still} /> : <PixelScene />}
         <div className="lead">
           <h1>
             <span className="hl">Hi{c.contactName.trim() ? ` ${c.contactName.trim()}` : ""}.</span>

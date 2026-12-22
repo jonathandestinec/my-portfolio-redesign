@@ -1,15 +1,5 @@
 import type { Run } from './scene'
-
-/**
- * "A cake on an island": a second pixel scene, in the day palette of
- * lib/pixel/scene, for introductions to bakeries. The still part is a small
- * picture (public/pixel/cake.png, one pixel per cell); only the cells that
- * move are drawn here, over it.
- */
-export const CAKE_W = 216
-export const CAKE_H = 96
-export const CAKE_STILL = '/pixel/cake.png'
-export const CAKE_LABEL = 'Pixel scene: a three-tier cake standing on a small island between two palm trees'
+import type { Still } from './still'
 
 const clouds: Run[] = [
   [172, 6, 10, '#ffffff'], [169, 7, 18, '#ffffff'], [16, 8, 10, '#ffffff'], [167, 8, 24, '#ffffff'],
@@ -41,7 +31,12 @@ const ripples: Run[] = [
   [107, 94, 8, '#8fb6e4'], [161, 95, 4, '#8fb6e4'], [167, 95, 4, '#8fb6e4'], [197, 95, 10, '#8fb6e4'],
 ]
 
-export const CAKE_LAYERS: { cls: string; runs: Run[] }[] = [
-  { cls: 'px-cloud', runs: clouds },
-  { cls: 'px-rip', runs: ripples },
-]
+/** "A cake on an island": one tall cake between two palms, for bakeries. */
+export const CAKE: Still = {
+  src: '/pixel/cake.png',
+  label: 'Pixel scene: a three-tier cake standing on a small island between two palm trees',
+  layers: [
+    { cls: 'px-cloud', runs: clouds },
+    { cls: 'px-rip', runs: ripples },
+  ],
+}
