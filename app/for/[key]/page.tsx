@@ -5,6 +5,7 @@ import { IntroductionView } from "@/components/proposals/IntroductionView";
 import { Unavailable } from "@/components/proposals/Notice";
 import { workCatalog } from "@/lib/proposals/content";
 import { proposalsConfigured } from "@/lib/proposals/db";
+import { fillCity } from "@/lib/proposals/introduction-types";
 import { getIntroductionByKey, introductionPath, recordIntroductionView } from "@/lib/proposals/introductions";
 import { clientVisit } from "@/lib/proposals/visits";
 import { SITE_NAME } from "@/lib/seo";
@@ -38,14 +39,15 @@ async function ClientIntroduction({ params }: Props) {
   if (visit) after(() => recordIntroductionView(row.id, visit.ipHash, visit.userAgent));
 
   const catalog = new Map(workCatalog().map((w) => [w.key, w]));
-  const work = row.content.work.flatMap((w) => {
+  const content = fillCity(row.content);
+  const work = content.work.flatMap((w) => {
     const item = catalog.get(w.key);
     return item ? [{ ...w, item }] : [];
   });
   return (
     <IntroductionView
       business={row.business}
-      content={row.content}
+      content={content}
       work={work}
       logoUrl={row.content.logoKey ? `/api${introductionPath(row)}/logo` : null}
     />
