@@ -100,7 +100,7 @@
   "year": "2026",
   "status": "shipped",
   "links": {
-    "live": "https://melissa-branded.vercel.app",
+    "live": "https://melissa.destine.dev",
     "repo": "https://github.com/jonathandestinec/melissa-branded"
   },
   "tags": [

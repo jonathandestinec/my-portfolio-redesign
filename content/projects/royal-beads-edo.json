@@ -12,7 +12,7 @@
   "story": [
     "Royal Beads Edo strings coral beads and makes traditional attire for weddings, chieftaincy titles and festivals in Benin City. The owner’s biggest problem was simple: a set that looked right in a photo often looked different on the customer, and the only way to know was to come to the shop.",
     "The site, under the brand Taoué, tells the story of Edo coral, shows sets by occasion with real price ranges, and lets a customer see a set on their own face before they enquire. Every enquiry lands in one place, sorted, with an alert on the owner’s phone.",
-    "I built it end to end as my capstone for the Tech4Youth AG Southern AI Class: the site, the in-browser try-on, the regalia builder, the enquiry automation and the chatbot. It scored 100 out of 100, and it’s live at royal-beads-edo.vercel.app."
+    "I built it end to end as my capstone for the Tech4Youth AG Southern AI Class: the site, the in-browser try-on, the regalia builder, the enquiry automation and the chatbot. It scored 100 out of 100, and it’s live at royalbeads.destine.dev."
   ],
   "chapters": [
     {
@@ -105,7 +105,7 @@
   "year": "2026",
   "status": "shipped",
   "links": {
-    "live": "https://royal-beads-edo.vercel.app",
+    "live": "https://royalbeads.destine.dev",
     "repo": "https://github.com/jonathandestinec/royal-beads-edo"
   },
   "tags": [

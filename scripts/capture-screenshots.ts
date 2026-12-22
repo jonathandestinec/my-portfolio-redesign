@@ -27,7 +27,7 @@ type Shot = {
 /** `jpg`: photo-heavy sites, where PNG screenshots are several MB. */
 const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> = {
   'melissa-branded': {
-    base: 'https://melissa-branded.vercel.app',
+    base: 'https://melissa.destine.dev',
     jpg: true,
     shots: [
       { name: 'landing', route: '/' },
@@ -52,7 +52,7 @@ const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> =
     ],
   },
   'royal-beads-edo': {
-    base: 'https://royal-beads-edo.vercel.app',
+    base: 'https://royalbeads.destine.dev',
     jpg: true,
     shots: [
       { name: 'landing', route: '/' },
@@ -81,7 +81,7 @@ const projects: Record<string, { base: string; shots: Shot[]; jpg?: boolean }> =
     ],
   },
   huddle: {
-    base: 'https://huddleplat.vercel.app',
+    base: 'https://huddle.destine.dev',
     shots: [
       { name: 'landing', route: '/' },
       { name: 'features', route: '/', scrollTo: '#features' },
