@@ -19,6 +19,15 @@ test('og images', async ({ request }) => {
     expect(r.headers()['content-type']).toBe('image/png')
   }
 })
+test('every page has one link preview picture', async ({ page }) => {
+  for (const p of ['/', '/works', '/experience', '/education', '/stack', '/contact', '/blog']) {
+    await page.goto(p)
+    for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(tag)).toHaveCount(1)
+      expect(new URL((await page.locator(tag).getAttribute('content'))!).pathname).toBe('/opengraph-image')
+    }
+  }
+})
 test('og images 404 for unknown slugs', async ({ request }) => {
   for (const u of ['/work/nope/opengraph-image', '/blog/nope/opengraph-image']) {
     expect((await request.get(u)).status()).toBe(404)

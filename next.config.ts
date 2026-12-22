@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     "/api/**": ["./lib/proposals/fonts/*"],
     // The résumé PDF is set in the site's own fonts.
     "/resume.pdf": ["./lib/resume/fonts/*"],
+    // So is the site's link preview picture, with the Spark sticker beside my name.
+    "/opengraph-image": ["./lib/resume/fonts/*", "./lib/pixel/spark-sticker.png"],
   },
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   turbopack: {
