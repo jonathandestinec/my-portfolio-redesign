@@ -86,6 +86,14 @@ export async function getIntroduction(id: string): Promise<IntroductionListItem 
   return (await withViews(rows.map(up)))[0] ?? null;
 }
 
+/** How many introductions there are, and how many were marked as sent. */
+export async function countIntroductions(): Promise<{ total: number; sent: number }> {
+  const [row] = await db()
+    .select({ total: sql<number>`count(*)::int`, sent: sql<number>`count(${introductions.sentAt})::int` })
+    .from(introductions);
+  return row;
+}
+
 /** The page a business opens. The random part of the link is the only way in. */
 export async function getIntroductionByKey(key: string): Promise<IntroductionRow | null> {
   const token = tokenFromKey(key);
