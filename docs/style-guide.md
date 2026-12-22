@@ -51,11 +51,13 @@ Section titles are body size at weight 500. Emphasis comes from weight and ink, 
 - **Cards and lists:** 1px `--line` border, 14px corners, no shadow.
 - **Handwritten note:** Caveat with a small drawn arrow, at most one per screen (`Lead.tsx`).
 - **Client pages:** wordmark × client logo at the top, then the same lead text and sections (`ProposalView.tsx`).
+- **Introductions:** the first hello to a business (`IntroductionView.tsx`). Their logo in a 96px white tile with "made for you :)", a pixel scene that fits their trade, one idea in lead text, bordered lists, and one 44px button. No price and no chasing.
 
 ## Pixel art and stickers
 
 - **Pixel scene:** palms and a house by a river, drawn in cells from `lib/pixel/scene.ts`. It follows the visitor's time of day, season and holidays. New scenes reuse its palettes.
-- **Stickers:** the Pixels set from [Winkfold](https://winkfold.akoder.xyz) (MIT, `@winkfold/avatars`). Spark sits beside the hero greeting, tilted -8 degrees. Crown sits on the footer line, tilted 6 degrees.
+- **Scenes for introductions:** a still picture with one pixel per cell in `public/pixel/`, scaled up without smoothing, and only the moving cells drawn over it (`lib/pixel/cake.ts`).
+- **Stickers:** the Pixels set from [Winkfold](https://winkfold.akoder.xyz) (MIT, `@winkfold/avatars`). Spark sits beside the hero greeting, tilted -8 degrees. Crown sits on the footer line, tilted 6 degrees. On an introduction they swap: Crown is the business, Spark is me on the footer line.
 - One sticker per spot. Stick to the Pixels set so stickers and scenes look like one hand drew them.
 
 ## Motion

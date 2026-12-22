@@ -16,6 +16,7 @@ test("visitors can’t reach the proposals admin, and unknown links reveal nothi
   expect((await request.get("/api/p/acme-AAAAAAAAAAAAAAAAAAAAAA/pdf")).status()).toBe(404);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).not.toContain("/p/");
+  expect(sitemap).not.toContain("/for/");
   expect(sitemap).not.toContain("/desk");
 });
 
@@ -133,6 +134,54 @@ test.describe("proposal lifecycle", () => {
     const again = await client.request.post(path.replace("/p/", "/api/p/") + "/sign", { data: {} });
     expect(again.status()).toBe(409);
     await phone.close();
+  });
+
+  test("an introduction: write it, open it on a phone, mark it sent, count the visit, start a proposal", async ({ page, browser, playwright }) => {
+    await page.goto(ENTRY);
+    await page.goto("/desk/introductions");
+    await page.getByRole("button", { name: "New introduction" }).click();
+    await page.waitForURL(/\/desk\/introductions\/[0-9a-f-]{36}\/edit$/);
+    await page.getByLabel("Business name").fill("E2E Bakes by Ada");
+    await page.getByLabel("Short name").fill("E2E Bakes");
+    await page.getByLabel("Speak to").fill("Ada");
+    await page.getByLabel("The idea").fill("I have an idea for E2E Bakes.");
+    await page.getByLabel("Pixel scene").selectOption("cake");
+    await page.getByRole("button", { name: "Add something" }).click();
+    await page.getByLabel("What you noticed, 1").fill("Prices are spread out");
+    await page.getByLabel("Where you saw it, 1").fill("Seen in captions");
+    await page.getByLabel("Your WhatsApp number").fill("0800 000 0000");
+    await page.getByLabel("Their logo").setInputFiles("public/work/skyflo-cafe/cover/image.jpg");
+    await expect(page.getByText("Uploaded. Save to keep it.")).toBeVisible();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page.getByText("Saved.")).toBeVisible();
+    await page.getByRole("link", { name: "Done" }).click();
+    const path = (await page.getByRole("link", { name: "Open the page" }).getAttribute("href"))!;
+    expect(path).toMatch(/^\/for\/e2e-bakes-[0-9A-Za-z]{22}$/);
+    await page.getByRole("button", { name: "Mark as sent" }).click();
+    await expect(page.getByText("Not opened yet.")).toBeVisible();
+
+    const phone = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
+    // The app drawing the link preview doesn't count, the person does.
+    await phone.request.get(path, { headers: { "user-agent": "WhatsApp/2.23.20.0 A" } });
+    const client = await phone.newPage();
+    const res = await client.goto(path);
+    expect(res!.headers()["x-robots-tag"]).toContain("noindex");
+    await expect(client.getByRole("heading", { name: "Hi Ada." })).toBeVisible();
+    await expect(client.getByText("Seen in captions")).toHaveCount(0);
+    await expect(client.getByRole("link", { name: "Message me on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/2348000000000\?text=/);
+    expect((await client.request.get(path.replace("/for/", "/api/for/") + "/logo")).headers()["content-type"]).toBe("image/jpeg");
+    const wide = await client.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(wide).toBe(false);
+    await phone.close();
+
+    await expect(async () => {
+      await page.reload();
+      await expect(page.getByText(/Opened 1 time,/)).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start a proposal" }).click();
+    await page.waitForURL(/\/desk\/[0-9a-f-]{36}$/);
+    await expect(page.getByLabel("Client name")).toHaveValue("E2E Bakes by Ada");
+    await expect(page.getByLabel("In your words")).toHaveValue(/From my research/);
   });
 
   test("discovery notes start a proposal in the client’s words", async ({ page }) => {

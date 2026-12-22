@@ -2472,6 +2472,177 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Introductions: a first hello to a business ---------- */
+
+.pixel--cake {
+  aspect-ratio: 9 / 4;
+}
+.pixel__still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.intro-head {
+  gap: var(--space-32);
+}
+.intro-head .pp-brands {
+  gap: var(--space-12);
+}
+/* Their logo keeps its own colours, so it always sits on white. */
+.intro-logo {
+  display: flex;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+.intro-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.intro-note {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding-top: var(--space-24);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.intro-note > span {
+  transform: rotate(-4deg);
+}
+.intro-note svg {
+  flex: none;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (width <= 359px) {
+  .intro-note {
+    display: none;
+  }
+}
+.intro-point {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-16);
+}
+.intro-point__n {
+  width: 16px;
+  flex: none;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.intro-work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+.intro-work__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.intro-work__head > .muted {
+  white-space: nowrap;
+}
+.lead .intro-talk {
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+}
+/* The one thing to press on the page: a full-size target on a phone. */
+.intro-reply {
+  height: 44px;
+  padding: 0 var(--space-24);
+  font-size: 15px;
+}
+.intro-foot {
+  padding-top: calc(var(--space-80) + var(--space-16));
+}
+.intro-foot__line {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* In the desk */
+.intro-row,
+.intro-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+.intro-row {
+  padding: var(--space-16);
+}
+/* On a phone the status drops under the name instead of squeezing it. */
+.intro-who {
+  flex-wrap: wrap;
+}
+.intro-who__text {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.intro-found-on {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.intro-row .desk-status,
+.intro-who .desk-status {
+  flex: none;
+}
+.intro-mark {
+  padding: var(--space-4);
+}
+.intro-found {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.intro-found > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-24);
+}
+.intro-found > li + li {
+  border-top: 1px solid var(--line);
+}
+.intro-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+}
+.intro-step + .intro-step {
+  border-top: 1px solid var(--line);
+}
+.intro-message {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Project films ---------- */
 
 .case-film {

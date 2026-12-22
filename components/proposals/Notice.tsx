@@ -18,9 +18,9 @@ export function Notice({ title, children }: { title: string; children?: ReactNod
   );
 }
 
-export function Unavailable() {
+export function Unavailable({ what = "proposal" }: { what?: "proposal" | "page" }) {
   return (
-    <Notice title="This proposal is no longer available.">
+    <Notice title={`This ${what} is no longer available.`}>
       <div className="cta">
         <p className="m-0 muted">It may have expired or been replaced. Get in touch and I’ll send you a fresh link.</p>
         <div className="actions">

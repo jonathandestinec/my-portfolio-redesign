@@ -45,7 +45,7 @@ export function parseKey(key: string): SceneKey {
  * Pauses the scene's moving parts while it is off screen or the tab is hidden,
  * so a scene the visitor can't see never costs them a frame.
  */
-function useOnScreen<T extends Element>(): [RefObject<T | null>, boolean] {
+export function useOnScreen<T extends Element>(): [RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [on, setOn] = useState(true);
   useEffect(() => {

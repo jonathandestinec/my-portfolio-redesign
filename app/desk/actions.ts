@@ -5,6 +5,17 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { requireOwner } from "@/lib/proposals/owner";
 import { createDiscovery, deleteDiscovery, getDiscovery, linkDiscovery, parseDiscovery, saveDiscovery, seedFromDiscovery } from "@/lib/proposals/discovery";
+import {
+  copyLogoToProposal,
+  createIntroduction,
+  deleteIntroduction,
+  getIntroduction,
+  linkIntroduction,
+  parseIntroduction,
+  saveIntroduction,
+  seedFromIntroduction,
+  setIntroductionSent,
+} from "@/lib/proposals/introductions";
 import type { BusinessSettings } from "@/lib/proposals/invoice-types";
 import { createBalanceInvoice, createDepositInvoice, markAccepted, markInvoicePaid, saveBusiness, voidInvoice } from "@/lib/proposals/invoices";
 import { paidEmail } from "@/lib/proposals/payments";
@@ -199,5 +210,51 @@ export async function proposalFromDiscoveryAction(id: string) {
   if (d.proposalId && (await getProposal(d.proposalId))) redirect(`/desk/${d.proposalId}`);
   const pid = await createProposal(seedFromDiscovery(d));
   await linkDiscovery(id, pid);
+  redirect(`/desk/${pid}`);
+}
+
+// ---------- Introductions ----------
+
+export async function createIntroductionAction() {
+  await requireOwner();
+  const id = await createIntroduction();
+  redirect(`/desk/introductions/${id}/edit`);
+}
+
+export async function saveIntroductionAction(id: string, business: string, content: unknown): Promise<ActionResult> {
+  await requireOwner();
+  try {
+    await saveIntroduction(id, business.trim().slice(0, 120), parseIntroduction(content));
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function introductionSentAction(id: string, sent: boolean): Promise<void> {
+  await requireOwner();
+  await setIntroductionSent(id, sent);
+  refresh();
+}
+
+export async function deleteIntroductionAction(id: string) {
+  await requireOwner();
+  await deleteIntroduction(id);
+  redirect("/desk/introductions");
+}
+
+/** They replied: starts a proposal with the business, the findings, the work and the logo, and links the two. */
+export async function proposalFromIntroductionAction(id: string) {
+  await requireOwner();
+  const r = await getIntroduction(id);
+  if (!r) throw new Error("Not found");
+  if (r.proposalId && (await getProposal(r.proposalId))) redirect(`/desk/${r.proposalId}`);
+  const pid = await createProposal(seedFromIntroduction(r));
+  await linkIntroduction(id, pid);
+  // The proposal is worth having even if the logo can't be copied.
+  const clientLogoKey = await copyLogoToProposal(r.content.logoKey, pid).catch(() => null);
+  const p = clientLogoKey ? await getProposal(pid) : null;
+  if (p) await saveContent(pid, { ...p.content, clientLogoKey });
   redirect(`/desk/${pid}`);
 }

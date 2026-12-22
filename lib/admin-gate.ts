@@ -31,9 +31,9 @@ export function isAdminPath(pathname: string): boolean {
   return ADMIN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-/** Client proposal and invoice pages and their files: public to whoever has the link, but never indexed or cached. */
+/** Client proposal, invoice and introduction pages and their files: public to whoever has the link, but never indexed or cached. */
 export function isProposalPath(pathname: string): boolean {
-  return ["/p/", "/api/p/", "/i/", "/api/i/"].some((p) => pathname.startsWith(p));
+  return ["/p/", "/api/p/", "/i/", "/api/i/", "/for/", "/api/for/"].some((p) => pathname.startsWith(p));
 }
 
 /** The gate is on only with a real entry path and a long random token. */
@@ -51,6 +51,11 @@ function sameToken(a: string | undefined, b: string): boolean {
   const x = Buffer.from(a);
   const y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
+}
+
+/** Whether this browser has been through the gate: the owner's own, so their visits aren't counted as a client's. */
+export function isOwnBrowser(cookie: string | undefined, env: GateEnv): boolean {
+  return gateEnabled(env) && sameToken(cookie, env.token);
 }
 
 export function decide(pathname: string, cookie: string | undefined, env: GateEnv): GateDecision {

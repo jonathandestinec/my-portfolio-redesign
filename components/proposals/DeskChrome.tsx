@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 const TABS = [
   { href: "/desk", label: "Proposals" },
+  { href: "/desk/introductions", label: "Introductions" },
   { href: "/desk/discovery", label: "Discovery" },
   { href: "/desk/settings", label: "Settings" },
 ] as const;

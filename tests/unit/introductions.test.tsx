@@ -1,0 +1,104 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, test, vi } from 'vitest'
+import { IntroductionView } from '@/components/proposals/IntroductionView'
+import { CAKE_H, CAKE_LAYERS, CAKE_W } from '@/lib/pixel/cake'
+import {
+  emptyIntroduction,
+  foundLabel,
+  introductionGaps,
+  introStatus,
+  isPreviewBot,
+  PAGE_LINK,
+  replyLink,
+  waNumber,
+  webUrl,
+  type IntroductionContent,
+} from '@/lib/proposals/introduction-types'
+
+vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => <span role="img" aria-label={alt} data-src={src} /> }))
+
+const full: IntroductionContent = {
+  ...emptyIntroduction(),
+  shortName: 'Acme',
+  contactName: 'Ada',
+  foundUrl: 'https://www.instagram.com/acmebakes/',
+  logoKey: 'introductions/00000000-0000-0000-0000-000000000000/logo-1.png',
+  cardKey: 'introductions/00000000-0000-0000-0000-000000000000/card-1.png',
+  scene: 'cake',
+  idea: 'I have an idea for Acme.',
+  opening: 'Hello there.\n\nSecond paragraph.',
+  noticed: [{ title: 'Prices are spread out', text: 'One post at a time.', seenIn: 'Seen in captions', answer: 'one page' }],
+  proposal: 'One order page.',
+  steps: [{ title: 'They choose', text: 'From one menu.' }],
+  gains: ['One list of orders'],
+  replyTo: '+234 800 000 0000',
+}
+
+describe('phone numbers for wa.me', () => {
+  test('local, international and spaced numbers come out the same', () => {
+    for (const n of ['0800 000 0000', '+234 800 000 0000', '00234 800 000 0000', '234-800-000-0000']) expect(waNumber(n)).toBe('2348000000000')
+    expect(waNumber('+1 (404) 555-0100')).toBe('14045550100')
+  })
+  test('anything that can’t be a number gives no link', () => {
+    for (const n of ['', 'call me', '0800', '+1']) expect(waNumber(n)).toBeNull()
+    expect(replyLink({ replyTo: '', shortName: 'Acme' })).toBeNull()
+  })
+  test('the reply names the business', () => {
+    expect(decodeURIComponent(replyLink(full)!)).toBe('https://wa.me/2348000000000?text=Hi Destine, I read your idea for Acme.')
+  })
+})
+
+test('only web addresses become links', () => {
+  expect(webUrl('https://www.instagram.com/acme/')).toBe('https://www.instagram.com/acme/')
+  expect(webUrl('javascript:alert(1)')).toBeNull()
+  expect(webUrl('acme')).toBeNull()
+  expect(foundLabel(full)).toBe('Instagram, acmebakes')
+  expect(foundLabel({ foundOn: 'Instagram', foundUrl: '' })).toBe('Instagram')
+})
+
+test('the desk says what is missing, and nothing once it’s ready', () => {
+  expect(introductionGaps('', emptyIntroduction()).length).toBeGreaterThan(5)
+  expect(introductionGaps('Acme Foods', full)).toEqual([])
+  expect(introductionGaps('Acme Foods', { ...full, message: 'Hello' }).join()).toContain(PAGE_LINK)
+})
+
+test('status follows what happened', () => {
+  const sentAt = new Date()
+  expect(introStatus({ sentAt: null, proposalId: null }, 0)).toBe('draft')
+  expect(introStatus({ sentAt, proposalId: null }, 0)).toBe('sent')
+  expect(introStatus({ sentAt, proposalId: null }, 2)).toBe('opened')
+  expect(introStatus({ sentAt, proposalId: 'x' }, 2)).toBe('proposal')
+})
+
+test('link previews don’t count as the client opening it', () => {
+  for (const ua of [null, 'WhatsApp/2.23.20.0 A', 'facebookexternalhit/1.1', 'TelegramBot (like TwitterBot)', 'Slackbot-LinkExpanding 1.0']) expect(isPreviewBot(ua)).toBe(true)
+  expect(isPreviewBot('Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36')).toBe(false)
+  expect(isPreviewBot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')).toBe(false)
+})
+
+describe('the page they see', () => {
+  test('shows their side and keeps the desk notes private', () => {
+    render(<IntroductionView business="Acme Foods" content={full} work={[]} logoUrl="/logo" />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi Ada.')
+    expect(screen.getByText('I have an idea for Acme.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Prices are spread out' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Message me on WhatsApp' })).toHaveAttribute('href', replyLink(full))
+    expect(screen.getByRole('img', { name: 'Acme Foods logo' })).toBeInTheDocument()
+    expect(screen.queryByText(/Seen in captions/)).toBeNull()
+    expect(screen.queryByText(/Our answer/)).toBeNull()
+    expect(screen.getByText('I build full stack applications and the automations behind them.')).toBeInTheDocument()
+  })
+  test('an empty one still opens, with no dead button', () => {
+    render(<IntroductionView business="" content={emptyIntroduction()} work={[]} logoUrl={null} />)
+    expect(screen.queryByRole('heading', { name: 'What I noticed' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Message me on WhatsApp' })).toBeNull()
+  })
+})
+
+test('the cake scene draws inside its frame', () => {
+  for (const [x, y, w] of CAKE_LAYERS.flatMap((l) => l.runs)) {
+    expect(x).toBeGreaterThanOrEqual(0)
+    expect(x + w).toBeLessThanOrEqual(CAKE_W)
+    expect(y).toBeLessThan(CAKE_H)
+  }
+})

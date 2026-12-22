@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, test } from 'vitest'
-import { decide, gateEnabled, isAdminPath, isProposalPath } from '@/lib/admin-gate'
+import { decide, gateEnabled, isAdminPath, isOwnBrowser, isProposalPath } from '@/lib/admin-gate'
 
 const env = { entryPath: '/studio-abc12345', token: 'x'.repeat(48) }
 
@@ -14,6 +14,8 @@ test('admin paths are Studio (/keystatic) and the proposals admin (/desk) only',
 test('client proposal pages are recognised for noindex headers', () => {
   expect(isProposalPath('/p/acme-abc')).toBe(true)
   expect(isProposalPath('/api/p/acme-abc/sign')).toBe(true)
+  expect(isProposalPath('/for/acme-abc')).toBe(true)
+  expect(isProposalPath('/api/for/acme-abc/logo')).toBe(true)
   expect(isProposalPath('/projects')).toBe(false)
   expect(isProposalPath('/p')).toBe(false)
 })
@@ -39,4 +41,11 @@ test('without a valid gate config the panel is closed in production and open onl
   }
   // An unset gate never turns some other page into an entry address.
   expect(decide('/studio-abc12345', undefined, {})).toEqual({ kind: 'pass' })
+})
+
+test('my own browser is the one holding the gate token', () => {
+  expect(isOwnBrowser(env.token, env)).toBe(true)
+  expect(isOwnBrowser('wrong', env)).toBe(false)
+  expect(isOwnBrowser(undefined, env)).toBe(false)
+  expect(isOwnBrowser('short', { ...env, token: 'short' })).toBe(false)
 })
