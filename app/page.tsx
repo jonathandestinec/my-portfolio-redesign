@@ -20,7 +20,7 @@ import { getAllPosts } from "@/lib/posts";
 import { SITE_DESCRIPTION, pageMeta } from "@/lib/seo";
 import { CANONICAL_URL } from "@/lib/site-url";
 
-export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
+export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/", ownImage: true });
 
 /** Tells search engines who the site belongs to (schema.org Person and WebSite). */
 function personJsonLd() {

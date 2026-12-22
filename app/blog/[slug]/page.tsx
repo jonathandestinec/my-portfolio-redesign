@@ -30,7 +30,7 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await load(slug);
-  return pageMeta({ title: post.title, description: post.summary, path: `/blog/${slug}` });
+  return pageMeta({ title: post.title, description: post.summary, path: `/blog/${slug}`, ownImage: true });
 }
 
 export default async function PostPage({ params }: Props) {
