@@ -11,7 +11,7 @@ type Work = { key: string; name: string; summary: string };
 const FILES: { kind: IntroFile; label: string; hint: string }[] = [
   { kind: "logo", label: "Their logo", hint: "Shown on their page, on white." },
   { kind: "mark", label: "Small logo", hint: "Optional. A simpler version for your list." },
-  { kind: "card", label: "Photo card", hint: "The picture you send on WhatsApp." },
+  { kind: "card", label: "Photo card", hint: "The picture you send on WhatsApp. The link shows it too." },
 ];
 
 /** Rows of titled text: what you noticed, and the steps you'd propose. */

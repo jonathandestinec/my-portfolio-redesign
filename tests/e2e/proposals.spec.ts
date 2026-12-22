@@ -178,6 +178,10 @@ test.describe("proposal lifecycle", () => {
     await page.getByLabel("Your WhatsApp number").fill("0800 000 0000");
     await page.getByLabel("Their logo").setInputFiles("public/work/skyflo-cafe/cover/image.jpg");
     await expect(page.getByText("Uploaded. Save to keep it.")).toBeVisible();
+    await Promise.all([
+      page.waitForResponse((r) => r.url().includes("/file?kind=card") && r.ok()),
+      page.getByLabel("Photo card").setInputFiles("public/work/skyflo-cafe/cover/image.jpg"),
+    ]);
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByText("Saved.")).toBeVisible();
     await page.getByRole("link", { name: "Done" }).click();
@@ -193,7 +197,16 @@ test.describe("proposal lifecycle", () => {
 
     const phone = await browser.newContext({ ...playwright.devices["iPhone 13"], baseURL: page.url().split("/desk")[0] });
     // The app drawing the link preview doesn't count, the person does.
-    await phone.request.get(path, { headers: { "user-agent": "WhatsApp/2.23.20.0 A" } });
+    const shared = await (await phone.request.get(path, { headers: { "user-agent": "WhatsApp/2.23.20.0 A" } })).text();
+    const head = shared.slice(0, shared.indexOf("</head>"));
+    expect(head).toContain('property="og:title" content="An idea for E2E Bakes, from Destine Jonathan"');
+    expect(head).toMatch(/name="robots" content="noindex/);
+    const picture = new URL(/property="og:image" content="([^"]+)"/.exec(head)![1].replaceAll("&amp;", "&"));
+    expect(picture.pathname).toBe(`/api${path}/card`);
+    const card = await phone.request.get(picture.pathname + picture.search, { headers: { "user-agent": "WhatsApp/2.23.20.0 A" } });
+    expect(card.headers()).toMatchObject({ "content-type": "image/jpeg", "x-robots-tag": expect.stringContaining("noindex") });
+    expect((await card.body()).length).toBeLessThan(600_000);
+    expect((await phone.request.get("/api/for/e2e-bakes-AAAAAAAAAAAAAAAAAAAAAA/card")).status()).toBe(404);
     await phone.request.get(path, { headers: { "sec-purpose": "prefetch" } });
     // A made-up ticket shows the page but doesn't make the device mine.
     const forged = await phone.request.post(`/api${path}/mine`, { form: { ticket: "9999999999999.x" }, maxRedirects: 0 });
