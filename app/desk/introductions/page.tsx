@@ -40,8 +40,8 @@ async function IntroductionList() {
                 <Link href={`/desk/introductions/${r.id}`} className="list__row-link intro-row">
                   <IntroMark row={r} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="medium truncate">{r.business || "Unnamed business"}</span>
-                    <span className="muted text-[14px] truncate">
+                    <span className="medium">{r.business || "Unnamed business"}</span>
+                    <span className="muted text-[14px]">
                       {[r.content.where, n ? `${n} thing${n === 1 ? "" : "s"} noticed` : "", r.lastViewedAt ? `opened ${ago(r.lastViewedAt)}` : ""]
                         .filter(Boolean)
                         .join(" · ") || "Nothing written yet"}

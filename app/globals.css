@@ -2595,6 +2595,18 @@ body {
 .intro-row {
   padding: var(--space-16);
 }
+/* On a phone the status drops under the name instead of squeezing it. */
+.intro-who {
+  flex-wrap: wrap;
+}
+.intro-who__text {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.intro-found-on {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .intro-row .desk-status,
 .intro-who .desk-status {
   flex: none;

@@ -3,7 +3,7 @@
 import { CAKE_H, CAKE_LABEL, CAKE_LAYERS, CAKE_STILL, CAKE_W } from "@/lib/pixel/cake";
 import { useOnScreen } from "./PixelScene";
 
-/** The cake island. The still picture scales up crisply; clouds and ripples drift over it, and rest while off screen. */
+/** A cake on an island. The still picture scales up crisply; clouds and ripples drift over it, and rest while off screen. */
 export function CakeScene() {
   const [ref, onScreen] = useOnScreen<HTMLDivElement>();
   return (

@@ -56,7 +56,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
     [
       "Found on",
       foundUrl ? (
-        <a href={foundUrl} className="text-link" target="_blank" rel="noreferrer">
+        <a href={foundUrl} className="text-link intro-found-on" target="_blank" rel="noreferrer">
           {found}
         </a>
       ) : c.foundUrl ? (
@@ -78,7 +78,7 @@ async function Introduction({ params }: PageProps<"/desk/introductions/[id]">) {
             <div className="card__body">
               <div className="intro-who">
                 <IntroMark row={r} />
-                <div className="min-w-0 flex-1">
+                <div className="intro-who__text">
                   <Head title={r.business || "Unnamed business"} sub={c.offers || undefined} />
                 </div>
                 <span className={`desk-status${status === "opened" ? " desk-status--viewed" : ""}`}>{INTRO_STATUS_LABEL[status]}</span>

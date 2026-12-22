@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { CakeScene } from "@/components/hero/CakeScene";
 import { FooterSticker, HeroSticker } from "@/components/hero/HeroSticker";
@@ -196,9 +197,9 @@ export function IntroductionView({
               Message me on WhatsApp
             </a>
           ) : null}
-          <a href="/" className="text-link" {...ext}>
+          <Link href="/" className="text-link" {...ext}>
             See my portfolio
-          </a>
+          </Link>
         </div>
       </section>
 
