@@ -5,19 +5,13 @@ import { FooterSticker, HeroSticker } from "@/components/hero/HeroSticker";
 import { PixelScene } from "@/components/hero/PixelScene";
 import { StillScene } from "@/components/hero/StillScene";
 import { Wordmark } from "@/components/layout/Wordmark";
-import { BENCH } from "@/lib/pixel/bench";
-import { CAKE } from "@/lib/pixel/cake";
-import { FEAST } from "@/lib/pixel/feast";
-import { LAKE } from "@/lib/pixel/lake";
-import { SHOP } from "@/lib/pixel/shop";
-import type { Still } from "@/lib/pixel/still";
+import { STILLS } from "@/lib/pixel/stills";
 import { paragraphs } from "@/lib/proposals/blocks";
-import { replyLink, type IntroductionContent, type IntroScene, type IntroWork } from "@/lib/proposals/introduction-types";
+import { foundPage, replyLink, type IntroductionContent, type IntroWork } from "@/lib/proposals/introduction-types";
 import type { CatalogItem } from "@/lib/proposals/snapshot";
 import { SITE_NAME } from "@/lib/seo";
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
-const STILLS: Partial<Record<IntroScene, Still>> = { cake: CAKE, lake: LAKE, bench: BENCH, shop: SHOP, feast: FEAST };
 const COUNT = ["", "One project", "Two projects", "Three projects", "Four projects"];
 
 function Section({ id, title, sub, children }: { id: string; title: string; sub?: string; children: ReactNode }) {
@@ -71,7 +65,7 @@ export function IntroductionView({
   const steps = c.steps.filter((s) => s.title.trim());
   const gains = c.gains.filter((g) => g.trim());
   const reply = replyLink(c);
-  const still = STILLS[c.scene];
+  const still = c.scene === "river" ? null : STILLS[c.scene];
 
   return (
     <main id="content" className="pp">
@@ -118,7 +112,7 @@ export function IntroductionView({
       </header>
 
       {noticed.length ? (
-        <Section id="noticed" title="What I noticed" sub={`From your ${c.foundOn.trim() ? `${c.foundOn.trim()} ` : ""}page, looking as a customer.`}>
+        <Section id="noticed" title="What I noticed" sub={`From your ${foundPage(c.foundOn)}, looking as a customer.`}>
           <Points items={noticed} />
           <p className="section__sub">You know your business best. If I read any of this wrong, I’d like to hear it.</p>
         </Section>

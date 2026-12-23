@@ -11,8 +11,12 @@ export const SCENES = [
   { value: "bench", label: "Cakes on a bench, with order cards" },
   { value: "shop", label: "Cake shop by a river" },
   { value: "feast", label: "Food under a canopy, with a scooter" },
+  { value: "hall", label: "Event hall, the day before" },
+  { value: "gifts", label: "Gift list, with a gift for each name" },
+  { value: "class", label: "Cake class, with a board and a phone filming" },
 ] as const;
 export type IntroScene = (typeof SCENES)[number]["value"];
+export const SCENE_VALUES = SCENES.map((s) => s.value);
 
 /** Where I say I'm based. Abuja is home; Benin City is for businesses there. */
 export const CITIES = ["Abuja", "Benin City"] as const;
@@ -133,6 +137,12 @@ export function webUrl(raw: string): string | null {
   } catch {
     return null;
   }
+}
+
+/** "Instagram page", or just "website": how their page names the place I looked. */
+export function foundPage(foundOn: string): string {
+  const found = foundOn.trim();
+  return /website$/i.test(found) ? found : [found, "page"].filter(Boolean).join(" ");
 }
 
 /** "Instagram, acmefoods" from the page's address. */
