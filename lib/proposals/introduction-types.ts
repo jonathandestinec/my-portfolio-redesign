@@ -13,6 +13,7 @@ export const SCENES = [
   { value: "feast", label: "Food under a canopy, with a scooter" },
   { value: "hall", label: "Event hall, the day before" },
   { value: "gifts", label: "Gift list, with a gift for each name" },
+  { value: "class", label: "Cake class, with a board and a phone filming" },
 ] as const;
 export type IntroScene = (typeof SCENES)[number]["value"];
 export const SCENE_VALUES = SCENES.map((s) => s.value);

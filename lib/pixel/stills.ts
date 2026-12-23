@@ -1,6 +1,7 @@
 import type { IntroScene } from '@/lib/proposals/introduction-types'
 import { BENCH } from './bench'
 import { CAKE } from './cake'
+import { CLASS } from './class'
 import { FEAST } from './feast'
 import { GIFTS } from './gifts'
 import { HALL } from './hall'
@@ -17,4 +18,5 @@ export const STILLS: Record<Exclude<IntroScene, 'river'>, Still> = {
   feast: FEAST,
   hall: HALL,
   gifts: GIFTS,
+  class: CLASS,
 }
