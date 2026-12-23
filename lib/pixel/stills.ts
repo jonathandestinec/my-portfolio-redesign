@@ -8,6 +8,7 @@ import { HALL } from './hall'
 import { LAKE } from './lake'
 import { SHOP } from './shop'
 import type { Still } from './still'
+import { TABLE } from './table'
 
 /** The drawing behind each scene. The river is drawn live, so it isn't here. */
 export const STILLS: Record<Exclude<IntroScene, 'river'>, Still> = {
@@ -19,4 +20,5 @@ export const STILLS: Record<Exclude<IntroScene, 'river'>, Still> = {
   hall: HALL,
   gifts: GIFTS,
   class: CLASS,
+  table: TABLE,
 }
