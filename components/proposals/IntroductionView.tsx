@@ -7,7 +7,7 @@ import { StillScene } from "@/components/hero/StillScene";
 import { Wordmark } from "@/components/layout/Wordmark";
 import { STILLS } from "@/lib/pixel/stills";
 import { paragraphs } from "@/lib/proposals/blocks";
-import { replyLink, type IntroductionContent, type IntroWork } from "@/lib/proposals/introduction-types";
+import { foundPage, replyLink, type IntroductionContent, type IntroWork } from "@/lib/proposals/introduction-types";
 import type { CatalogItem } from "@/lib/proposals/snapshot";
 import { SITE_NAME } from "@/lib/seo";
 
@@ -112,7 +112,7 @@ export function IntroductionView({
       </header>
 
       {noticed.length ? (
-        <Section id="noticed" title="What I noticed" sub={`From your ${c.foundOn.trim() ? `${c.foundOn.trim()} ` : ""}page, looking as a customer.`}>
+        <Section id="noticed" title="What I noticed" sub={`From your ${foundPage(c.foundOn)}, looking as a customer.`}>
           <Points items={noticed} />
           <p className="section__sub">You know your business best. If I read any of this wrong, I’d like to hear it.</p>
         </Section>

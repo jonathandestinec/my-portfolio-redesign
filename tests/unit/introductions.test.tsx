@@ -7,6 +7,7 @@ import {
   emptyIntroduction,
   fillCity,
   foundLabel,
+  foundPage,
   introductionGaps,
   introStatus,
   isAheadOfTime,
@@ -58,6 +59,12 @@ test('only web addresses become links', () => {
   expect(webUrl('acme')).toBeNull()
   expect(foundLabel(full)).toBe('Instagram, acmebakes')
   expect(foundLabel({ foundOn: 'Instagram', foundUrl: '' })).toBe('Instagram')
+})
+
+test('their page names the place I looked, without saying “website page”', () => {
+  expect(foundPage('Instagram')).toBe('Instagram page')
+  expect(foundPage(' website ')).toBe('website')
+  expect(foundPage('')).toBe('page')
 })
 
 test('the desk says what is missing, and nothing once it’s ready', () => {
