@@ -11,8 +11,10 @@ export const SCENES = [
   { value: "bench", label: "Cakes on a bench, with order cards" },
   { value: "shop", label: "Cake shop by a river" },
   { value: "feast", label: "Food under a canopy, with a scooter" },
+  { value: "hall", label: "Event hall, the day before" },
 ] as const;
 export type IntroScene = (typeof SCENES)[number]["value"];
+export const SCENE_VALUES = SCENES.map((s) => s.value);
 
 /** Where I say I'm based. Abuja is home; Benin City is for businesses there. */
 export const CITIES = ["Abuja", "Benin City"] as const;

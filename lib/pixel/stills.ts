@@ -1,0 +1,18 @@
+import type { IntroScene } from '@/lib/proposals/introduction-types'
+import { BENCH } from './bench'
+import { CAKE } from './cake'
+import { FEAST } from './feast'
+import { HALL } from './hall'
+import { LAKE } from './lake'
+import { SHOP } from './shop'
+import type { Still } from './still'
+
+/** The drawing behind each scene. The river is drawn live, so it isn't here. */
+export const STILLS: Record<Exclude<IntroScene, 'river'>, Still> = {
+  cake: CAKE,
+  lake: LAKE,
+  bench: BENCH,
+  shop: SHOP,
+  feast: FEAST,
+  hall: HALL,
+}

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { siteUrl } from "@/lib/site-url";
 import { db, schema } from "./db";
 import { getBusiness } from "./invoices";
-import { CITIES, emptyIntroduction, fillCity, type IntroductionContent } from "./introduction-types";
+import { CITIES, emptyIntroduction, fillCity, SCENE_VALUES, type IntroductionContent } from "./introduction-types";
 import type { IntroductionRow } from "./schema";
 import { readFile, saveFile } from "./storage";
 import { newToken, proposalKey, slugify, tokenFromKey } from "./tokens";
@@ -33,7 +33,7 @@ const contentSchema = z.object({
   logoKey: file,
   markKey: file,
   cardKey: file,
-  scene: z.enum(["river", "cake", "lake", "bench", "shop", "feast"]).default("river"),
+  scene: z.enum(SCENE_VALUES).default("river"),
   idea: t(400),
   opening: t(2000),
   noticed: z.array(z.object({ title: t(200), text: t(1000), seenIn: t(300), answer: t(500) })).max(8).default([]),
